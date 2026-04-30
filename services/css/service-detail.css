@@ -1,0 +1,223 @@
+.service-intelligence {
+  background:
+    linear-gradient(180deg, rgba(249, 250, 251, 0.88), rgba(255, 255, 255, 0.96)),
+    radial-gradient(circle at 12% 16%, rgba(99, 91, 255, 0.12), transparent 30%);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-insight,
+.deliverable-card,
+.outcome-card,
+.blueprint-stage {
+  border: 1px solid rgba(10, 37, 64, 0.08);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.service-insight {
+  min-height: 210px;
+  padding: 28px;
+}
+
+.service-insight span,
+.deliverable-card span,
+.outcome-card span {
+  display: inline-flex;
+  margin-bottom: 16px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.service-insight h3,
+.deliverable-card h3,
+.outcome-card h3,
+.blueprint-stage h3 {
+  color: var(--primary-dark);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.service-insight p,
+.deliverable-card p,
+.outcome-card p,
+.blueprint-stage p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.blueprint {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.blueprint::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  opacity: 0.3;
+}
+
+.blueprint-stage {
+  position: relative;
+  padding: 28px;
+}
+
+.blueprint-stage strong {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: 0 16px 32px rgba(99, 91, 255, 0.24);
+}
+
+.deliverables-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.service-visual-panel {
+  min-height: 100%;
+  padding: 34px;
+  border-radius: var(--radius);
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.24), transparent 36%),
+    linear-gradient(135deg, var(--primary-dark), var(--primary));
+  box-shadow: 0 34px 78px rgba(10, 37, 64, 0.18);
+}
+
+.service-visual-panel h3 {
+  color: #ffffff;
+  font-size: 28px;
+}
+
+.service-visual-panel p {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.service-visual-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 0;
+}
+
+.service-visual-list li {
+  list-style: none;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.deliverable-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.deliverable-card,
+.outcome-card {
+  padding: 24px;
+}
+
+.outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.outcome-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.outcome-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.outcome-card strong {
+  display: block;
+  color: var(--primary);
+  font-family: "Oswald", sans-serif;
+  font-size: 38px;
+  line-height: 1;
+}
+
+body.dark .service-intelligence {
+  background: #0b1220;
+}
+
+body.dark .service-insight,
+body.dark .deliverable-card,
+body.dark .outcome-card,
+body.dark .blueprint-stage {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(17, 24, 39, 0.86);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+}
+
+body.dark .service-insight h3,
+body.dark .deliverable-card h3,
+body.dark .outcome-card h3,
+body.dark .blueprint-stage h3,
+body.dark .outcome-card strong {
+  color: #ffffff;
+}
+
+@media (max-width: 992px) {
+  .service-grid,
+  .blueprint,
+  .outcome-grid,
+  .deliverables-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .blueprint::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .deliverable-list {
+    grid-template-columns: 1fr;
+  }
+
+  .service-insight,
+  .deliverable-card,
+  .outcome-card,
+  .blueprint-stage,
+  .service-visual-panel {
+    padding: 22px;
+  }
+}

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Banking fraud detection and risk intelligence use case powered by Sachak Data Platform."
+    >
+    <title>Banking Use Case | SDP</title>
+
+    <link rel="icon" type="image/svg+xml" href="../images/icon/sdp_icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/banking.css">
+    <link rel="stylesheet" href="css/usecase-detail.css">
+    <!-- Apply saved theme immediately to prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div id="progressBar" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <div class="container nav">
+        <a class="logo" href="../index.html#home" aria-label="Sachak Data Platform home">
+          <img src="../images/logo/sdp_logo.png" alt="Sachak Data Platform">
+        </a>
+
+        <nav class="nav-links" aria-label="Banking page navigation">
+          <a href="#capabilities">Overview</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#workflow">How It Works</a>
+          <a href="#technology">Tech Stack</a>
+          
+          <div class="nav-item has-submenu">
+            <a href="#" class="nav-parent">More Use Cases<span class="dropdown-icon">▼</span></a>
+            <div class="submenu" aria-label="Other use cases submenu">
+              <a href="insurance.html">Insurance</a>
+              <a href="telecom.html">Telecom</a>
+              <a href="../index.html#usecases">View All</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"></path>
+              </svg>
+            </span>
+          </button>
+          <a class="nav-action" href="../index.html">Back Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Banking Use Case</p>
+            <h1>Real-Time Fraud Detection &amp; Risk Intelligence</h1>
+            <p class="subtitle">
+              Detect suspicious behavior in milliseconds, reduce financial loss, and strengthen
+              compliance with scalable streaming data and AI architecture.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#architecture">View Architecture</a>
+              <a class="btn btn-outline" href="#contact">Talk to Sachak</a>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="Banking performance metrics">
+            <div class="metric-card">
+              <strong>-35%</strong>
+              <span>Fraud Loss</span>
+            </div>
+            <div class="metric-card">
+              <strong>+50%</strong>
+              <span>Detection Accuracy</span>
+            </div>
+            <div class="metric-card">
+              <strong>&lt;1s</strong>
+              <span>Response Time</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section overview-section">
+        <div class="container split-layout">
+          <div>
+            <p class="section-kicker">Overview</p>
+            <h2>Intelligence for Modern Banking Operations</h2>
+          </div>
+          <p class="lead">
+            Modern banking teams need fast, explainable decisions across transactions, customer
+            behavior, regulatory monitoring, and risk controls. This solution combines streaming
+            data pipelines, analytics, and machine learning to detect anomalies and trigger action
+            before fraud becomes expensive.
+          </p>
+        </div>
+      </section>
+
+      <section class="section usecase-intel">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Risk Signals</p>
+            <h2>What the Platform Watches</h2>
+          </div>
+
+          <div class="signal-grid">
+            <article class="signal-card">
+              <span>Transaction</span>
+              <h3>Payment behavior</h3>
+              <p>Amount, channel, merchant, velocity, timing, location, and unusual transfer patterns.</p>
+            </article>
+            <article class="signal-card">
+              <span>Customer</span>
+              <h3>Account profile changes</h3>
+              <p>New devices, login anomalies, beneficiary changes, risk segment shifts, and activity spikes.</p>
+            </article>
+            <article class="signal-card">
+              <span>Network</span>
+              <h3>Relationship patterns</h3>
+              <p>Shared accounts, linked entities, circular transfers, mule behavior, and AML graph signals.</p>
+            </article>
+            <article class="signal-card">
+              <span>Operations</span>
+              <h3>Alert and case status</h3>
+              <p>Queue volume, analyst action, false positives, escalation trends, and confirmed outcomes.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Core Capabilities</p>
+            <h2>Built for Detection, Investigation, and Response</h2>
+          </div>
+
+          <div class="capabilities-carousel" aria-label="Banking capability carousel">
+            <button class="carousel-control prev" type="button" aria-label="Previous capability">&lsaquo;</button>
+
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <article class="image-card carousel-slide is-active">
+                  <img src="images/capabilities/bank_fraud.png" alt="Fraud detection dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Fraud Detection</h3>
+                    <p>Score transactions in real time and highlight unusual behavior.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview fraud detection image">+</button>
+                </article>
+
+                <article class="image-card carousel-slide">
+                  <img src="images/capabilities/bank_risk.png" alt="Risk analytics dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Risk Analytics</h3>
+                    <p>Prioritize accounts, segments, and events by risk exposure.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview risk analytics image">+</button>
+                </article>
+
+                <article class="image-card carousel-slide">
+                  <img src="images/capabilities/bank_streaming.png" alt="Streaming monitoring dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Streaming Monitoring</h3>
+                    <p>Monitor events, alerts, and response status continuously.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview streaming monitoring image">+</button>
+                </article>
+              </div>
+            </div>
+
+            <button class="carousel-control next" type="button" aria-label="Next capability">&rsaquo;</button>
+
+            <div class="carousel-dots" aria-label="Select capability slide">
+              <button class="is-active" type="button" aria-label="Show fraud detection slide"></button>
+              <button type="button" aria-label="Show risk analytics slide"></button>
+              <button type="button" aria-label="Show streaming monitoring slide"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Architecture</p>
+            <h2>Banking Data &amp; AI Architecture</h2>
+          </div>
+
+          <div class="arch-grid">
+            <article class="arch-layer">
+              <h3>Data Ingestion</h3>
+              <ul>
+                <li><strong>Core Banking</strong> — Core banking systems, payment switches, ATM/POS networks</li>
+                <li><strong>Transaction Streams</strong> — Real-time card payments, wire transfers, ACH events</li>
+                <li><strong>Digital Channels</strong> — Mobile app, online banking, API gateway events</li>
+                <li><strong>External Sources</strong> — Credit bureaus, fraud databases, watchlists</li>
+              </ul>
+            </article>
+            <article class="arch-layer">
+              <h3>Stream Processing</h3>
+              <ul>
+                <li><strong>Kafka</strong> — High-throughput event streaming for transaction data</li>
+                <li><strong>Flink</strong> — Real-time windowed aggregations, pattern detection</li>
+                <li><strong>Feature Store</strong> — Rolling window features, velocity metrics, risk scores</li>
+              </ul>
+            </article>
+            <article class="arch-layer">
+              <h3>AI &amp; Analytics</h3>
+              <ul>
+                <li><strong>Fraud Models</strong> — Gradient boosting, neural networks for transaction scoring</li>
+                <li><strong>Graph Analytics</strong> — Entity resolution, relationship mapping for mule detection</li>
+                <li><strong>Rules Engine</strong> — Configurable business rules, threshold management</li>
+                <li><strong>Model Monitoring</strong> — Drift detection, performance tracking, A/B testing</li>
+              </ul>
+            </article>
+            <article class="arch-layer">
+              <h3>Action &amp; Integration</h3>
+              <ul>
+                <li><strong>Case Management</strong> — Alert routing to fraud analysts, workflow integration</li>
+                <li><strong>Core Banking</strong> — Block transactions, hold accounts, trigger investigations</li>
+                <li><strong>Reporting</strong> — SAR filing, regulatory dashboards, BSA/AML compliance</li>
+                <li><strong>Feedback Loop</strong> — Confirmed fraud labels back to model training</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Workflow</p>
+            <h2>How It Works</h2>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <span>01</span>
+              <h3>Collect Data</h3>
+              <p>Stream transaction, account, device, and customer events from core banking systems.</p>
+            </article>
+            <article class="step">
+              <span>02</span>
+              <h3>Analyze Behavior</h3>
+              <p>Use rules, features, and AI models to detect unusual behavior patterns.</p>
+            </article>
+            <article class="step">
+              <span>03</span>
+              <h3>Trigger Alerts</h3>
+              <p>Route suspicious activity to analysts, automated controls, or downstream case tools.</p>
+            </article>
+            <article class="step">
+              <span>04</span>
+              <h3>Improve Models</h3>
+              <p>Feed confirmed outcomes back into model training and monitoring workflows.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Decision Flow</p>
+            <h2>From Banking Event to Risk Action</h2>
+          </div>
+
+          <div class="decision-flow">
+            <article class="decision-step">
+              <strong>01</strong>
+              <h3>Capture Event</h3>
+              <p>Transaction, login, device, account, and customer events enter the streaming layer.</p>
+            </article>
+            <article class="decision-step">
+              <strong>02</strong>
+              <h3>Score Risk</h3>
+              <p>Rules, features, behavioral models, and graph patterns calculate risk level.</p>
+            </article>
+            <article class="decision-step">
+              <strong>03</strong>
+              <h3>Prioritize</h3>
+              <p>High-risk events are ranked by exposure, customer value, and confidence.</p>
+            </article>
+            <article class="decision-step">
+              <strong>04</strong>
+              <h3>Act</h3>
+              <p>Block, step-up verify, route to analyst, open a case, or continue monitoring.</p>
+            </article>
+            <article class="decision-step">
+              <strong>05</strong>
+              <h3>Learn</h3>
+              <p>Confirmed outcomes tune thresholds, rules, dashboards, and model monitoring.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="application" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Applications</p>
+            <h2>Key Banking Use Cases</h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Transaction Fraud</h3>
+              <p>Detect suspicious card, transfer, payment, and digital wallet activity instantly.</p>
+            </article>
+            <article class="card">
+              <h3>AML Monitoring</h3>
+              <p>Identify money laundering patterns through graph, rules, and behavioral analytics.</p>
+            </article>
+            <article class="card">
+              <h3>Credit Risk</h3>
+              <p>Predict repayment risk using customer behavior, historical data, and model scoring.</p>
+            </article>
+            <article class="card">
+              <h3>Customer Intelligence</h3>
+              <p>Segment customers and personalize products while keeping risk controls visible.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section usecase-intel">
+        <div class="container stakeholder-layout">
+          <div class="stakeholder-panel">
+            <p class="section-kicker">Who Uses It</p>
+            <h3>One view for risk, operations, and leadership</h3>
+            <p>Banking intelligence works best when analysts, compliance, fraud teams, and executives can see the same trusted risk picture at different levels of detail.</p>
+          </div>
+          <div class="stakeholder-list">
+            <article class="stakeholder-card">
+              <span>Fraud Team</span>
+              <h3>Investigate alerts</h3>
+              <p>Review suspicious activity, evidence, decision history, and recommended action.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span>Compliance</span>
+              <h3>Monitor AML patterns</h3>
+              <p>Track suspicious networks, thresholds, case status, and regulatory indicators.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span>Operations</span>
+              <h3>Manage queues</h3>
+              <p>See alert volume, service levels, escalations, and analyst workload.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span>Executives</span>
+              <h3>Track exposure</h3>
+              <p>Measure loss avoided, risk trends, operational efficiency, and control health.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Expected Impact</p>
+            <h2>How Banking Teams Benefit</h2>
+          </div>
+
+          <div class="impact-grid">
+            <article class="impact-card">
+              <span>Loss</span>
+              <strong>Lower</strong>
+              <p>Fraud exposure through faster detection and better event prioritization.</p>
+            </article>
+            <article class="impact-card">
+              <span>Speed</span>
+              <strong>Faster</strong>
+              <p>Risk response across digital channels, transfers, cards, and account activity.</p>
+            </article>
+            <article class="impact-card">
+              <span>Quality</span>
+              <strong>Fewer</strong>
+              <p>False positives through feedback loops, better features, and model monitoring.</p>
+            </article>
+            <article class="impact-card">
+              <span>Control</span>
+              <strong>Clear</strong>
+              <p>Visibility into rules, alerts, cases, outcomes, and governance.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="technology" class="section section-light tech-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Technology Stack</p>
+            <h2>Banking Architecture Powered By</h2>
+          </div>
+
+          <div class="tech-scroll" aria-label="Technology stack">
+            <div class="tech-track row1">
+              <div class="track-inner">
+                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/python.svg" alt="" loading="lazy">
+                    <p>Python</p>
+                  </div>
+                </a>
+                <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/apache_kafka.svg" alt="" loading="lazy">
+                    <p>Kafka</p>
+                  </div>
+                </a>
+                <a href="https://flink.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/apache_flink.svg" alt="" loading="lazy">
+                    <p>Flink</p>
+                  </div>
+                </a>
+                <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/postgresql.svg" alt="" loading="lazy">
+                    <p>PostgreSQL</p>
+                  </div>
+                </a>
+                <a href="https://superset.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/apache_superset.svg" alt="" loading="lazy">
+                    <p>Superset</p>
+                  </div>
+                </a>
+                <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/fastapi.svg" alt="" loading="lazy">
+                    <p>FastAPI</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="cta-section">
+        <div class="container">
+          <div class="cta">
+            <p class="section-kicker">Ready to modernize risk intelligence?</p>
+            <h2>Build Banking Analytics that Move at Transaction Speed.</h2>
+            <a class="btn btn-primary" href="mailto:sachak@info.com">Book Free Consultation</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button class="close" type="button" aria-label="Close image preview">&times;</button>
+      <img class="modal-content" id="modalImg" alt="">
+    </div>
+
+    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top">&uarr;</button>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h3>Sachak</h3>
+          <p>Data Platform &amp; BI Solutions for modern businesses.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Email: <a class="contact-link" href="mailto:sachak@info.com">sachak@info.com</a></p>
+          <p>Phone: <a class="contact-link" href="tel:+85586610966">+855 86 610 966</a></p>
+          <p>Phnom Penh, Cambodia</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sachak Data Platform. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/banking.js"></script>
+  </body>
+</html>

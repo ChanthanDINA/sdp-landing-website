@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Insurance claims analytics, fraud detection, and risk intelligence powered by Sachak Data Platform."
+    >
+    <title>Insurance Use Case | SDP</title>
+
+    <link rel="icon" type="image/svg+xml" href="../images/icon/sdp_icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/insurance.css">
+    <link rel="stylesheet" href="css/usecase-detail.css">
+    <!-- Apply saved theme immediately to prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div id="progressBar" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <div class="container nav">
+        <a class="logo" href="../index.html#home" aria-label="Sachak Data Platform home">
+          <img src="../images/logo/sdp_logo.png" alt="Sachak Data Platform">
+        </a>
+
+        <nav class="nav-links" aria-label="Insurance page navigation">
+          <a href="#capabilities">Overview</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#workflow">How It Works</a>
+          <a href="#technology">Tech Stack</a>
+          <div class="nav-item has-submenu">
+            <a href="#" class="nav-parent">More Use Cases<span class="dropdown-icon">▼</span></a>
+            <div class="submenu" aria-label="Other use cases submenu">
+              <a href="banking.html">Banking &amp; Finance</a>
+              <a href="telecom.html">Telecom</a>
+              <a href="../index.html#usecases">View All</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"></path>
+              </svg>
+            </span>
+          </button>
+          <a class="nav-action" href="../index.html">Back Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Insurance Use Case</p>
+            <h1>Claims Intelligence &amp; Fraud Detection</h1>
+            <p class="subtitle">
+              Detect fraudulent claims, optimize underwriting decisions, and reduce loss with
+              real-time data pipelines and AI-driven analytics.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#architecture">View Architecture</a>
+              <a class="btn btn-outline" href="#contact">Talk to Sachak</a>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="Insurance performance metrics">
+            <div class="metric-card">
+              <strong>-30%</strong>
+              <span>Claim Loss</span>
+            </div>
+            <div class="metric-card">
+              <strong>+45%</strong>
+              <span>Fraud Detection Accuracy</span>
+            </div>
+            <div class="metric-card">
+              <strong>&lt;2s</strong>
+              <span>Decision Time</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section overview-section">
+        <div class="container split-layout">
+          <div>
+            <p class="section-kicker">Overview</p>
+            <h2>Intelligence for Modern Insurance Operations</h2>
+          </div>
+          <p class="lead">
+            Insurance providers need fast, explainable insight across claims, policies,
+            underwriting, and fraud detection. This solution combines streaming data pipelines,
+            analytics, and machine learning to identify risk early and improve operational
+            efficiency across the claim lifecycle.
+          </p>
+        </div>
+      </section>
+
+      <section class="section usecase-intel">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Risk Signals</p>
+            <h2>What the Platform Watches</h2>
+          </div>
+
+          <div class="signal-grid">
+            <article class="signal-card">
+              <span>Claim</span>
+              <h3>Loss and event details</h3>
+              <p>Claim type, severity, timing, location, repair estimate, documents, and payout history.</p>
+            </article>
+            <article class="signal-card">
+              <span>Policy</span>
+              <h3>Coverage and risk profile</h3>
+              <p>Policy age, coverage gaps, premium behavior, endorsements, and prior claim patterns.</p>
+            </article>
+            <article class="signal-card">
+              <span>Customer</span>
+              <h3>Behavioral patterns</h3>
+              <p>Repeated claims, unusual timing, channel behavior, identity signals, and relationship networks.</p>
+            </article>
+            <article class="signal-card">
+              <span>External</span>
+              <h3>Contextual evidence</h3>
+              <p>Weather, location risk, provider history, vehicle data, property data, and third-party signals.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Core Capabilities</p>
+            <h2>Built for Claims, Risk, and Response</h2>
+          </div>
+
+          <div class="capabilities-carousel" aria-label="Insurance capability carousel">
+            <button class="carousel-control prev" type="button" aria-label="Previous capability">&lsaquo;</button>
+
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <article class="image-card carousel-slide is-active">
+                  <img src="images/capabilities/insurance_fraud.png" alt="Claims fraud detection dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Claims Fraud Detection</h3>
+                    <p>Score claims in real time and highlight suspicious activity for review.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview claims fraud detection image">+</button>
+                </article>
+
+                <article class="image-card carousel-slide">
+                  <img src="images/capabilities/insurance_risk.png" alt="Insurance risk analytics dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Risk Analytics</h3>
+                    <p>Assess exposure across policies, claim types, customer segments, and events.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview insurance risk analytics image">+</button>
+                </article>
+
+                <article class="image-card carousel-slide">
+                  <img src="images/capabilities/insurance_stream.png" alt="Insurance monitoring dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Real-Time Monitoring</h3>
+                    <p>Track claims, alerts, case status, and operational performance continuously.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview real-time monitoring image">+</button>
+                </article>
+              </div>
+            </div>
+
+            <button class="carousel-control next" type="button" aria-label="Next capability">&rsaquo;</button>
+
+            <div class="carousel-dots" aria-label="Select capability slide">
+              <button class="is-active" type="button" aria-label="Show claims fraud detection slide"></button>
+              <button type="button" aria-label="Show risk analytics slide"></button>
+              <button type="button" aria-label="Show real-time monitoring slide"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Architecture</p>
+            <h2>Insurance Data &amp; AI Architecture</h2>
+          </div>
+
+          <div class="arch-grid">
+            <article class="arch-layer">
+              <h3>Data Ingestion</h3>
+              <ul>
+                <li><strong>Claims Systems</strong> — Claims management systems, intake portals, adjuster tools</li>
+                <li><strong>Policy Administration</strong> — Policy lifecycle data, endorsements, premium history</li>
+                <li><strong>Document Sources</strong> — PDFs, images, medical records, repair estimates</li>
+                <li><strong>External Data</strong> — Weather data, vehicle databases, property records, third-party feeds</li>
+              </ul>
+            </article>
+            <article class="arch-layer">
+              <h3>Stream Processing</h3>
+              <ul>
+                <li><strong>Kafka</strong> — Event streaming for claims, documents, and external updates</li>
+                <li><strong>Flink</strong> — Real-time claim scoring, anomaly detection, severity assessment</li>
+                <li><strong>Feature Store</strong> — Claim history features, claimant behavior patterns, provider metrics</li>
+              </ul>
+            </article>
+            <article class="arch-layer">
+              <h3>AI &amp; Analytics</h3>
+              <ul>
+                <li><strong>Claims Fraud Models</strong> — ML models for detecting suspicious claim patterns</li>
+                <li><strong>Underwriting Models</strong> — Risk scoring, loss prediction, pricing optimization</li>
+                <li><strong>Rules Engine</strong> — Business rules for coverage validation, eligibility checks</li>
+                <li><strong>Document AI</strong> — OCR, NLP for extracting insights from claim documents</li>
+              </ul>
+            </article>
+            <article class="arch-layer">
+              <h3>Action &amp; Integration</h3>
+              <ul>
+                <li><strong>Case Management</strong> — Alert routing to investigators, workflow automation</li>
+                <li><strong>Policy Systems</strong> — Policy updates, premium adjustments, coverage changes</li>
+                <li><strong>Reporting</strong> — Claims dashboards, fraud trend reports, regulatory filings</li>
+                <li><strong>Feedback Loop</strong> — Confirmed outcomes back to model training and rule refinement</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Workflow</p>
+            <h2>How It Works</h2>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <span>01</span>
+              <h3>Collect Data</h3>
+              <p>Ingest claims, policy, customer, device, partner, and external risk data sources.</p>
+            </article>
+            <article class="step">
+              <span>02</span>
+              <h3>Analyze Risk</h3>
+              <p>Apply rules, features, and AI models to detect fraud and assess claim severity.</p>
+            </article>
+            <article class="step">
+              <span>03</span>
+              <h3>Trigger Actions</h3>
+              <p>Route alerts to claims adjusters, investigation teams, or automated workflows.</p>
+            </article>
+            <article class="step">
+              <span>04</span>
+              <h3>Improve Models</h3>
+              <p>Use confirmed claim outcomes to refine models, thresholds, and business rules.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Decision Flow</p>
+            <h2>From Claim Submission to Smart Resolution</h2>
+          </div>
+
+          <div class="decision-flow">
+            <article class="decision-step">
+              <strong>01</strong>
+              <h3>Capture Claim</h3>
+              <p>Claim, policy, customer, document, provider, and external data enter the platform.</p>
+            </article>
+            <article class="decision-step">
+              <strong>02</strong>
+              <h3>Score Risk</h3>
+              <p>Rules and models evaluate fraud probability, severity, complexity, and coverage fit.</p>
+            </article>
+            <article class="decision-step">
+              <strong>03</strong>
+              <h3>Triage</h3>
+              <p>Claims are routed to straight-through processing, adjusters, investigation, or special handling.</p>
+            </article>
+            <article class="decision-step">
+              <strong>04</strong>
+              <h3>Resolve</h3>
+              <p>Teams act with evidence, recommended next steps, and clear claim context.</p>
+            </article>
+            <article class="decision-step">
+              <strong>05</strong>
+              <h3>Improve</h3>
+              <p>Outcomes update fraud rules, risk models, provider scoring, and settlement analytics.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="application" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Applications</p>
+            <h2>Key Insurance Use Cases</h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Claims Fraud</h3>
+              <p>Detect fraudulent claims across health, motor, property, and commercial insurance.</p>
+            </article>
+            <article class="card">
+              <h3>Underwriting Risk</h3>
+              <p>Evaluate risk profiles using historical, behavioral, geographic, and external data.</p>
+            </article>
+            <article class="card">
+              <h3>Claims Optimization</h3>
+              <p>Improve claim processing efficiency, triage priority, and settlement turnaround time.</p>
+            </article>
+            <article class="card">
+              <h3>Policyholder Intelligence</h3>
+              <p>Segment customers, personalize offers, and reveal retention or cross-sell signals.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section usecase-intel">
+        <div class="container stakeholder-layout">
+          <div class="stakeholder-panel">
+            <p class="section-kicker">Who Uses It</p>
+            <h3>Better visibility across the claim lifecycle</h3>
+            <p>Insurance intelligence connects adjusters, fraud investigators, underwriting, and leaders around the same evidence-backed view of risk and performance.</p>
+          </div>
+          <div class="stakeholder-list">
+            <article class="stakeholder-card">
+              <span>Adjusters</span>
+              <h3>Prioritize claims</h3>
+              <p>See claim complexity, supporting evidence, recommended action, and service targets.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span>Fraud Team</span>
+              <h3>Investigate suspicious patterns</h3>
+              <p>Review anomaly signals, repeated behavior, linked claims, and provider risk.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span>Underwriting</span>
+              <h3>Refine risk selection</h3>
+              <p>Use claim outcomes and customer behavior to tune policy risk and pricing signals.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span>Leadership</span>
+              <h3>Track loss and service</h3>
+              <p>Monitor loss ratio, turnaround time, fraud exposure, and claim operation health.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Expected Impact</p>
+            <h2>How Insurance Teams Benefit</h2>
+          </div>
+
+          <div class="impact-grid">
+            <article class="impact-card">
+              <span>Loss</span>
+              <strong>Lower</strong>
+              <p>Claim leakage through better fraud detection, triage, and severity prediction.</p>
+            </article>
+            <article class="impact-card">
+              <span>Service</span>
+              <strong>Faster</strong>
+              <p>Claim turnaround through automated routing and priority recommendations.</p>
+            </article>
+            <article class="impact-card">
+              <span>Risk</span>
+              <strong>Sharper</strong>
+              <p>Underwriting signals from historical claim behavior and risk segmentation.</p>
+            </article>
+            <article class="impact-card">
+              <span>Trust</span>
+              <strong>Clear</strong>
+              <p>Evidence trails for adjusters, investigators, auditors, and leadership.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="technology" class="section section-light tech-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Technology Stack</p>
+            <h2>Insurance Architecture Powered By</h2>
+          </div>
+
+          <div class="tech-scroll" aria-label="Technology stack">
+            <div class="tech-track row1">
+              <div class="track-inner">
+                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/python.svg" alt="" loading="lazy">
+                    <p>Python</p>
+                  </div>
+                </a>
+                <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/apache_kafka.svg" alt="" loading="lazy">
+                    <p>Kafka</p>
+                  </div>
+                </a>
+                <a href="https://flink.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/apache_flink.svg" alt="" loading="lazy">
+                    <p>Flink</p>
+                  </div>
+                </a>
+                <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/postgresql.svg" alt="" loading="lazy">
+                    <p>PostgreSQL</p>
+                  </div>
+                </a>
+                <a href="https://superset.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/apache_superset.svg" alt="" loading="lazy">
+                    <p>Superset</p>
+                  </div>
+                </a>
+                <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/fastapi.svg" alt="" loading="lazy">
+                    <p>FastAPI</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="cta-section">
+        <div class="container">
+          <div class="cta">
+            <p class="section-kicker">Ready to reduce claim risk?</p>
+            <h2>Build Insurance Analytics that Move at Claim Speed.</h2>
+            <a class="btn btn-primary" href="mailto:sachak@info.com">Book Free Consultation</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button class="close" type="button" aria-label="Close image preview">&times;</button>
+      <img class="modal-content" id="modalImg" alt="">
+    </div>
+
+    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top">&uarr;</button>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h3>Sachak</h3>
+          <p>Data Platform &amp; BI Solutions for modern businesses.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Email: <a class="contact-link" href="mailto:sachak@info.com">sachak@info.com</a></p>
+          <p>Phone: <a class="contact-link" href="tel:+85586610966">+855 86 610 966</a></p>
+          <p>Phnom Penh, Cambodia</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sachak Data Platform. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/insurance.js"></script>
+  </body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Business intelligence, dashboards, reporting, self-service analytics, and KPI visibility from Sachak Data Platform."
+    >
+    <title>BI &amp; Analytics Service | SDP</title>
+
+    <link rel="icon" type="image/svg+xml" href="../images/icon/sdp_icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../usecases/css/banking.css">
+    <link rel="stylesheet" href="css/service-detail.css">
+    <style>
+      .hero {
+        background:
+          linear-gradient(110deg, rgba(10, 37, 64, 0.94), rgba(10, 37, 64, 0.78) 52%, rgba(99, 91, 255, 0.48)),
+          url("images/analytics_and_bi.png") center/cover;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="progressBar" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <div class="container nav">
+        <a class="logo" href="../index.html#home" aria-label="Sachak Data Platform home">
+          <img src="../images/logo/sdp_logo.png" alt="Sachak Data Platform">
+        </a>
+
+        <nav class="nav-links" aria-label="BI and analytics page navigation">
+          <a href="#capabilities">Dashboards</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#application">Use Cases</a>
+          <a href="#technology">Tech Stack</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"></path>
+              </svg>
+            </span>
+          </button>
+          <a class="nav-action" href="../index.html#services">Back Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">BI &amp; Analytics</p>
+            <h1>Turn Data into Decisions Teams Can Act On</h1>
+            <p class="subtitle">
+              Build interactive dashboards, governed metrics, and self-service analytics that help
+              leaders track performance and make faster decisions.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#architecture">View Architecture</a>
+              <a class="btn btn-outline" href="#contact">Talk to Sachak</a>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="BI and analytics performance metrics">
+            <div class="metric-card">
+              <strong>+25%</strong>
+              <span>Revenue Visibility</span>
+            </div>
+            <div class="metric-card">
+              <strong>-18%</strong>
+              <span>Reporting Effort</span>
+            </div>
+            <div class="metric-card">
+              <strong>Live</strong>
+              <span>KPI Monitoring</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section overview-section">
+        <div class="container split-layout">
+          <div>
+            <p class="section-kicker">Overview</p>
+            <h2>Analytics Built Around Business Decisions</h2>
+          </div>
+          <p class="lead">
+            Sachak helps organizations move from scattered spreadsheets and manual reporting to
+            trusted dashboards, consistent KPIs, and analytics experiences that serve executives,
+            managers, and operational teams.
+          </p>
+        </div>
+      </section>
+
+      <section class="section service-intelligence">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">What We Solve</p>
+            <h2>Make Performance Visible and Decisions Easier</h2>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-insight">
+              <span>Clarity</span>
+              <h3>One trusted view of KPIs</h3>
+              <p>We align definitions, owners, and data sources so teams stop debating numbers and start acting on them.</p>
+            </article>
+            <article class="service-insight">
+              <span>Adoption</span>
+              <h3>Dashboards people actually use</h3>
+              <p>Pages are designed around decisions, filters, drilldowns, and recurring workflows instead of chart decoration.</p>
+            </article>
+            <article class="service-insight">
+              <span>Speed</span>
+              <h3>Less manual reporting work</h3>
+              <p>Recurring reports become automated, monitored, and connected to fresh data pipelines.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Delivery Blueprint</p>
+            <h2>How We Turn Data into Useful Analytics</h2>
+          </div>
+
+          <div class="blueprint">
+            <article class="blueprint-stage">
+              <strong>01</strong>
+              <h3>Define Decisions</h3>
+              <p>Clarify business questions, user groups, KPIs, workflows, and decision cadence.</p>
+            </article>
+            <article class="blueprint-stage">
+              <strong>02</strong>
+              <h3>Model Metrics</h3>
+              <p>Create consistent measures, dimensions, semantic logic, and governed datasets.</p>
+            </article>
+            <article class="blueprint-stage">
+              <strong>03</strong>
+              <h3>Design Views</h3>
+              <p>Build dashboards with hierarchy, comparison, drilldown, and exception handling.</p>
+            </article>
+            <article class="blueprint-stage">
+              <strong>04</strong>
+              <h3>Enable Teams</h3>
+              <p>Train users, document definitions, review adoption, and iterate with feedback.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Core Capabilities</p>
+            <h2>Built for Dashboards, Metrics, and Exploration</h2>
+          </div>
+
+          <div class="capabilities-carousel" aria-label="BI and analytics capability carousel">
+            <button class="carousel-control prev" type="button" aria-label="Previous capability">&lsaquo;</button>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <article class="image-card carousel-slide is-active">
+                  <img src="images/analytics_and_bi_2.png" alt="Business intelligence dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Interactive Dashboards</h3>
+                    <p>Visualize KPIs, trends, segments, and operations in intuitive dashboards.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview dashboard image">+</button>
+                </article>
+                <article class="image-card carousel-slide">
+                  <img src="images/analytics_and_bi_3.png" alt="Analytics insight dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Governed Metrics</h3>
+                    <p>Create trusted definitions so teams measure performance the same way.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview governed metrics image">+</button>
+                </article>
+                <article class="image-card carousel-slide">
+                  <img src="images/analytics_and_bi_4.png" alt="Real-time reporting dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Real-Time Reporting</h3>
+                    <p>Monitor operations as new data arrives, not days after events happen.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview real-time reporting image">+</button>
+                </article>
+              </div>
+            </div>
+            <button class="carousel-control next" type="button" aria-label="Next capability">&rsaquo;</button>
+            <div class="carousel-dots" aria-label="Select capability slide">
+              <button class="is-active" type="button" aria-label="Show dashboard slide"></button>
+              <button type="button" aria-label="Show governed metrics slide"></button>
+              <button type="button" aria-label="Show real-time reporting slide"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Architecture</p>
+            <h2>Analytics Architecture</h2>
+          </div>
+          <figure class="architecture-card">
+            <img src="../architecture/images/bi_and_analytics.png" alt="Analytics platform architecture" loading="lazy">
+            <button class="zoom-btn" type="button" aria-label="Preview analytics architecture image">+</button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="workflow" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Workflow</p>
+            <h2>From Data to Decision</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span>01</span>
+              <h3>Collect</h3>
+              <p>Gather data from operational systems, databases, files, and applications.</p>
+            </article>
+            <article class="step">
+              <span>02</span>
+              <h3>Model</h3>
+              <p>Define metrics, dimensions, business logic, and reusable analytics datasets.</p>
+            </article>
+            <article class="step">
+              <span>03</span>
+              <h3>Visualize</h3>
+              <p>Create dashboards, reports, drilldowns, and executive performance views.</p>
+            </article>
+            <article class="step">
+              <span>04</span>
+              <h3>Act</h3>
+              <p>Use insights to improve operations, retention, revenue, cost, and strategy.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section service-intelligence">
+        <div class="container deliverables-layout">
+          <div class="service-visual-panel">
+            <p class="section-kicker">What You Receive</p>
+            <h3>Analytics experiences designed for real business users</h3>
+            <p>We deliver the dashboards, definitions, and operating rhythm that help teams make decisions with confidence.</p>
+            <ul class="service-visual-list">
+              <li>KPI tree and metric definitions</li>
+              <li>Role-based dashboards and reports</li>
+              <li>Interactive filters and drilldowns</li>
+              <li>Documentation and adoption support</li>
+            </ul>
+          </div>
+
+          <div class="deliverable-list">
+            <article class="deliverable-card">
+              <span>Strategy</span>
+              <h3>KPI Framework</h3>
+              <p>Clear definitions, owners, source logic, and business context for important measures.</p>
+            </article>
+            <article class="deliverable-card">
+              <span>Experience</span>
+              <h3>Dashboard Suite</h3>
+              <p>Executive, operational, and analytical views designed around actual workflows.</p>
+            </article>
+            <article class="deliverable-card">
+              <span>Trust</span>
+              <h3>Data Validation</h3>
+              <p>Checks that keep dashboards aligned with source systems and expected reporting logic.</p>
+            </article>
+            <article class="deliverable-card">
+              <span>Enablement</span>
+              <h3>User Guide</h3>
+              <p>Metric dictionary, dashboard notes, refresh rules, and practical usage guidance.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="application" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Solutions</p>
+            <h2>BI &amp; Analytics Use Cases</h2>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>Executive Dashboards</h3>
+              <p>Track strategic KPIs, growth, financial performance, and operational health.</p>
+            </article>
+            <article class="card">
+              <h3>Self-Service Analytics</h3>
+              <p>Give teams governed exploration without waiting for every custom report.</p>
+            </article>
+            <article class="card">
+              <h3>Operational Reporting</h3>
+              <p>Monitor service, sales, risk, inventory, delivery, and team performance.</p>
+            </article>
+            <article class="card">
+              <h3>Data Storytelling</h3>
+              <p>Turn complex findings into clear narratives for leaders and stakeholders.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Expected Outcomes</p>
+            <h2>What Better Analytics Changes</h2>
+          </div>
+
+          <div class="outcome-grid">
+            <article class="outcome-card">
+              <span>Focus</span>
+              <strong>Clear</strong>
+              <p>Teams understand the numbers that matter and how they connect to goals.</p>
+            </article>
+            <article class="outcome-card">
+              <span>Time</span>
+              <strong>Less</strong>
+              <p>Manual spreadsheet reporting and recurring ad-hoc report requests.</p>
+            </article>
+            <article class="outcome-card">
+              <span>Action</span>
+              <strong>More</strong>
+              <p>Dashboards tied to alerts, drilldowns, ownership, and next steps.</p>
+            </article>
+            <article class="outcome-card">
+              <span>Trust</span>
+              <strong>One</strong>
+              <p>Shared source of truth for leadership, operations, and analytics teams.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="technology" class="section section-light tech-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Technology Stack</p>
+            <h2>Enterprise-Ready Building Blocks</h2>
+          </div>
+          <div class="tech-scroll" aria-label="Technology stack">
+            <div class="tech-track">
+              <div class="track-inner">
+                <a href="https://superset.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_superset.svg" alt="" loading="lazy"><p>Superset</p></div></a>
+                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/python.svg" alt="" loading="lazy"><p>Python</p></div></a>
+                <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/postgresql.svg" alt="" loading="lazy"><p>PostgreSQL</p></div></a>
+                <a href="https://clickhouse.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/clickhouse.svg" alt="" loading="lazy"><p>ClickHouse</p></div></a>
+                <a href="https://trino.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/trino.svg" alt="" loading="lazy"><p>Trino</p></div></a>
+                <a href="https://airflow.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_airflow.svg" alt="" loading="lazy"><p>Airflow</p></div></a>
+                <a href="https://spark.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_spark.svg" alt="" loading="lazy"><p>Spark</p></div></a>
+                <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_kafka.svg" alt="" loading="lazy"><p>Kafka</p></div></a>
+                <a href="https://www.min.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/minio.svg" alt="" loading="lazy"><p>MinIO</p></div></a>
+                <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/docker.svg" alt="" loading="lazy"><p>Docker</p></div></a>
+                <a href="https://kubernetes.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/Kubernetes.svg" alt="" loading="lazy"><p>Kubernetes</p></div></a>
+                <a href="https://jupyter.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/jupyter.svg" alt="" loading="lazy"><p>Notebook</p></div></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="cta-section">
+        <div class="container">
+          <div class="cta">
+            <p class="section-kicker">Ready to modernize reporting?</p>
+            <h2>Make Better Decisions with Trusted Analytics.</h2>
+            <a class="btn btn-primary" href="mailto:sachak@info.com">Book Free Consultation</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button class="close" type="button" aria-label="Close image preview">&times;</button>
+      <img class="modal-content" id="modalImg" alt="">
+    </div>
+    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top">&uarr;</button>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col"><h3>Sachak</h3><p>Data Platform &amp; BI Solutions for modern businesses.</p></div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Email: <a class="contact-link" href="mailto:sachak@info.com">sachak@info.com</a></p>
+          <p>Phone: <a class="contact-link" href="tel:+85586610966">+855 86 610 966</a></p>
+          <p>Phnom Penh, Cambodia</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Sachak Data Platform. All rights reserved.</p></div>
+    </footer>
+
+    <script src="../usecases/js/banking.js"></script>
+  </body>
+</html>

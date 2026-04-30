@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Scalable big data platforms, lakehouse architecture, distributed processing, and real-time analytics from Sachak Data Platform."
+    >
+    <title>Big Data Service | SDP</title>
+
+    <link rel="icon" type="image/svg+xml" href="../images/icon/sdp_icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../usecases/css/banking.css">
+    <link rel="stylesheet" href="css/service-detail.css">
+    <style>
+      .hero {
+        background:
+          linear-gradient(110deg, rgba(10, 37, 64, 0.94), rgba(10, 37, 64, 0.78) 52%, rgba(99, 91, 255, 0.48)),
+          url("images/big_data.png") center/cover;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="progressBar" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <div class="container nav">
+        <a class="logo" href="../index.html#home" aria-label="Sachak Data Platform home">
+          <img src="../images/logo/sdp_logo.png" alt="Sachak Data Platform">
+        </a>
+
+        <nav class="nav-links" aria-label="Big data page navigation">
+          <a href="#capabilities">Lakehouse</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#application">Use Cases</a>
+          <a href="#technology">Tech Stack</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"></path>
+              </svg>
+            </span>
+          </button>
+          <a class="nav-action" href="../index.html#services">Back Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Big Data Platform</p>
+            <h1>Scalable Data Intelligence for Massive Workloads</h1>
+            <p class="subtitle">
+              Process high-volume, high-velocity data with distributed systems built for real-time
+              analytics, reliable storage, and business impact.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#architecture">View Architecture</a>
+              <a class="btn btn-outline" href="#contact">Talk to Sachak</a>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="Big data performance metrics">
+            <div class="metric-card">
+              <strong>TB-PB</strong>
+              <span>Data Volume</span>
+            </div>
+            <div class="metric-card">
+              <strong>Real-Time</strong>
+              <span>Stream + Batch</span>
+            </div>
+            <div class="metric-card">
+              <strong>Elastic</strong>
+              <span>Compute Scale</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section overview-section">
+        <div class="container split-layout">
+          <div>
+            <p class="section-kicker">Overview</p>
+            <h2>Built for Scale, Variety, and Speed</h2>
+          </div>
+          <p class="lead">
+            Sachak helps teams design big data platforms that store diverse datasets, process
+            massive workloads, and serve analytics without slowing down the business. The result is
+            a foundation for real-time decisions, advanced analytics, and future AI initiatives.
+          </p>
+        </div>
+      </section>
+
+      <section class="section service-intelligence">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">What We Solve</p>
+            <h2>Make Large Data Practical, Governed, and Fast</h2>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-insight">
+              <span>Volume</span>
+              <h3>Storage that grows without chaos</h3>
+              <p>We organize raw, curated, and serving layers so large datasets remain discoverable and cost-aware.</p>
+            </article>
+            <article class="service-insight">
+              <span>Velocity</span>
+              <h3>Batch and streaming in one platform</h3>
+              <p>High-volume events, logs, transactions, and telemetry can support both historical analysis and live monitoring.</p>
+            </article>
+            <article class="service-insight">
+              <span>Performance</span>
+              <h3>Query paths designed for users</h3>
+              <p>Analysts, applications, and data science teams get the right serving layer instead of waiting on slow raw storage.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Delivery Blueprint</p>
+            <h2>How We Shape the Platform</h2>
+          </div>
+
+          <div class="blueprint">
+            <article class="blueprint-stage">
+              <strong>01</strong>
+              <h3>Size Workloads</h3>
+              <p>Profile data volume, concurrency, latency, retention, and query behavior.</p>
+            </article>
+            <article class="blueprint-stage">
+              <strong>02</strong>
+              <h3>Design Lakehouse</h3>
+              <p>Define storage layers, table formats, partitions, catalog strategy, and governance.</p>
+            </article>
+            <article class="blueprint-stage">
+              <strong>03</strong>
+              <h3>Build Processing</h3>
+              <p>Implement batch, streaming, orchestration, and serving jobs for target use cases.</p>
+            </article>
+            <article class="blueprint-stage">
+              <strong>04</strong>
+              <h3>Optimize Cost</h3>
+              <p>Tune compute, retention, compaction, query patterns, and monitoring over time.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Core Capabilities</p>
+            <h2>Built for Distributed Processing and Lakehouse Analytics</h2>
+          </div>
+
+          <div class="capabilities-carousel" aria-label="Big data capability carousel">
+            <button class="carousel-control prev" type="button" aria-label="Previous capability">&lsaquo;</button>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <article class="image-card carousel-slide is-active">
+                  <img src="images/big_data_2.png" alt="Big data platform dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Distributed Processing</h3>
+                    <p>Run parallel computation across scalable clusters for large datasets.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview big data image">+</button>
+                </article>
+                <article class="image-card carousel-slide">
+                  <img src="images/big_data_3.png" alt="Streaming analytics dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Streaming Analytics</h3>
+                    <p>Process high-velocity events with low-latency pipelines and monitoring.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview streaming analytics image">+</button>
+                </article>
+                <article class="image-card carousel-slide">
+                  <img src="images/big_data_4.png" alt="Lakehouse architecture diagram" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Lakehouse Storage</h3>
+                    <p>Unify raw, structured, and curated data for analytics and AI workloads.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview lakehouse image">+</button>
+                </article>
+              </div>
+            </div>
+            <button class="carousel-control next" type="button" aria-label="Next capability">&rsaquo;</button>
+            <div class="carousel-dots" aria-label="Select capability slide">
+              <button class="is-active" type="button" aria-label="Show distributed processing slide"></button>
+              <button type="button" aria-label="Show streaming analytics slide"></button>
+              <button type="button" aria-label="Show lakehouse storage slide"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Architecture</p>
+            <h2>Big Data Platform Architecture</h2>
+          </div>
+          <figure class="architecture-card">
+            <img src="../architecture/images/big_data.png" alt="Big data platform architecture" loading="lazy">
+            <button class="zoom-btn" type="button" aria-label="Preview big data architecture image">+</button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="workflow" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Workflow</p>
+            <h2>From Raw Data to Scalable Intelligence</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span>01</span>
+              <h3>Ingest at Scale</h3>
+              <p>Load structured, semi-structured, and unstructured data from many sources.</p>
+            </article>
+            <article class="step">
+              <span>02</span>
+              <h3>Store Efficiently</h3>
+              <p>Organize data in lakehouse layers with scalable object storage and table formats.</p>
+            </article>
+            <article class="step">
+              <span>03</span>
+              <h3>Process Fast</h3>
+              <p>Run batch and streaming jobs across distributed compute engines.</p>
+            </article>
+            <article class="step">
+              <span>04</span>
+              <h3>Serve Insights</h3>
+              <p>Enable high-speed query, dashboards, APIs, and machine learning workloads.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section service-intelligence">
+        <div class="container deliverables-layout">
+          <div class="service-visual-panel">
+            <p class="section-kicker">What You Receive</p>
+            <h3>A scalable platform for heavy data workloads</h3>
+            <p>We help you move from isolated storage and slow jobs to a platform that supports analytics, AI, and live operations.</p>
+            <ul class="service-visual-list">
+              <li>Lakehouse architecture and storage layers</li>
+              <li>Batch and streaming processing patterns</li>
+              <li>Query acceleration and serving design</li>
+              <li>Cost, retention, and operations guidance</li>
+            </ul>
+          </div>
+
+          <div class="deliverable-list">
+            <article class="deliverable-card">
+              <span>Platform</span>
+              <h3>Lakehouse Design</h3>
+              <p>Raw, refined, curated, and serving layers with governance and lifecycle rules.</p>
+            </article>
+            <article class="deliverable-card">
+              <span>Compute</span>
+              <h3>Processing Jobs</h3>
+              <p>Distributed batch and streaming jobs designed for volume, latency, and reliability.</p>
+            </article>
+            <article class="deliverable-card">
+              <span>Access</span>
+              <h3>Query Layer</h3>
+              <p>SQL access patterns, performance tuning, and data products for business users.</p>
+            </article>
+            <article class="deliverable-card">
+              <span>Ops</span>
+              <h3>Cost Controls</h3>
+              <p>Retention, compaction, cluster sizing, monitoring, and workload management guidance.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="application" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Solutions</p>
+            <h2>Big Data Use Cases</h2>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>Lakehouse Platforms</h3>
+              <p>Build unified storage and compute layers for analytics and AI teams.</p>
+            </article>
+            <article class="card">
+              <h3>Real-Time Analytics</h3>
+              <p>Analyze events, logs, transactions, and telemetry as they arrive.</p>
+            </article>
+            <article class="card">
+              <h3>High-Speed Query</h3>
+              <p>Make large datasets explorable with interactive query engines.</p>
+            </article>
+            <article class="card">
+              <h3>Cost Optimization</h3>
+              <p>Right-size storage, compute, orchestration, and retention strategies.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Expected Outcomes</p>
+            <h2>What a Better Big Data Platform Enables</h2>
+          </div>
+
+          <div class="outcome-grid">
+            <article class="outcome-card">
+              <span>Scale</span>
+              <strong>Large</strong>
+              <p>Datasets become manageable across storage, processing, and analytics layers.</p>
+            </article>
+            <article class="outcome-card">
+              <span>Speed</span>
+              <strong>Fast</strong>
+              <p>Queries and pipelines are aligned with how teams actually consume data.</p>
+            </article>
+            <article class="outcome-card">
+              <span>Cost</span>
+              <strong>Lean</strong>
+              <p>Compute and storage spend becomes visible, tunable, and easier to control.</p>
+            </article>
+            <article class="outcome-card">
+              <span>Future</span>
+              <strong>Ready</strong>
+              <p>The same foundation can support BI, AI, data science, and real-time products.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="technology" class="section section-light tech-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Technology Stack</p>
+            <h2>Enterprise-Ready Building Blocks</h2>
+          </div>
+          <div class="tech-scroll" aria-label="Technology stack">
+            <div class="tech-track">
+              <div class="track-inner">
+                <a href="https://spark.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_spark.svg" alt="" loading="lazy"><p>Spark</p></div></a>
+                <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_kafka.svg" alt="" loading="lazy"><p>Kafka</p></div></a>
+                <a href="https://trino.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/trino.svg" alt="" loading="lazy"><p>Trino</p></div></a>
+                <a href="https://clickhouse.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/clickhouse.svg" alt="" loading="lazy"><p>ClickHouse</p></div></a>
+                <a href="https://www.min.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/minio.svg" alt="" loading="lazy"><p>MinIO</p></div></a>
+                <a href="https://hadoop.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_hadoop.svg" alt="" loading="lazy"><p>Hadoop</p></div></a>
+                <a href="https://airflow.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_airflow.svg" alt="" loading="lazy"><p>Airflow</p></div></a>
+                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/python.svg" alt="" loading="lazy"><p>Python</p></div></a>
+                <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/docker.svg" alt="" loading="lazy"><p>Docker</p></div></a>
+                <a href="https://kubernetes.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/Kubernetes.svg" alt="" loading="lazy"><p>Kubernetes</p></div></a>
+                <a href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/prometheus.svg" alt="" loading="lazy"><p>Prometheus</p></div></a>
+                <a href="https://superset.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_superset.svg" alt="" loading="lazy"><p>Superset</p></div></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="cta-section">
+        <div class="container">
+          <div class="cta">
+            <p class="section-kicker">Ready to scale your data platform?</p>
+            <h2>Turn Massive Data into Real-Time Business Value.</h2>
+            <a class="btn btn-primary" href="mailto:sachak@info.com">Book Free Consultation</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button class="close" type="button" aria-label="Close image preview">&times;</button>
+      <img class="modal-content" id="modalImg" alt="">
+    </div>
+    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top">&uarr;</button>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col"><h3>Sachak</h3><p>Data Platform &amp; BI Solutions for modern businesses.</p></div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Email: <a class="contact-link" href="mailto:sachak@info.com">sachak@info.com</a></p>
+          <p>Phone: <a class="contact-link" href="tel:+85586610966">+855 86 610 966</a></p>
+          <p>Phnom Penh, Cambodia</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Sachak Data Platform. All rights reserved.</p></div>
+    </footer>
+
+    <script src="../usecases/js/banking.js"></script>
+  </body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Telecom analytics, churn prediction, network optimization, and fraud detection powered by Sachak Data Platform."
+    >
+    <title>Telecom Use Case | SDP</title>
+
+    <link rel="icon" type="image/svg+xml" href="../images/icon/sdp_icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/telecom.css">
+    <link rel="stylesheet" href="css/usecase-detail.css">
+    <!-- Apply saved theme immediately to prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div id="progressBar" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <div class="container nav">
+        <a class="logo" href="../index.html#home" aria-label="Sachak Data Platform home">
+          <img src="../images/logo/sdp_logo.png" alt="Sachak Data Platform">
+        </a>
+
+        <nav class="nav-links" aria-label="Telecom page navigation">
+          <a href="#capabilities">Overview</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#workflow">How It Works</a>
+          <a href="#technology">Tech Stack</a>
+          <div class="nav-item has-submenu">
+            <a href="#" class="nav-parent">More Use Cases<span class="dropdown-icon">▼</span></a>
+            <div class="submenu" aria-label="Other use cases submenu">
+              <a href="banking.html">Banking &amp; Finance</a>
+              <a href="insurance.html">Insurance</a>
+              <a href="../index.html#usecases">View All</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"></path>
+              </svg>
+            </span>
+          </button>
+          <a class="nav-action" href="../index.html">Back Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Telecom Use Case</p>
+            <h1>Real-Time Network Intelligence &amp; Churn Analytics</h1>
+            <p class="subtitle">
+              Analyze massive telecom data streams, optimize network performance, reduce churn,
+              and detect fraud using scalable data pipelines and AI.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#architecture">View Architecture</a>
+              <a class="btn btn-outline" href="#contact">Talk to Sachak</a>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="Telecom performance metrics">
+            <div class="metric-card">
+              <strong>-25%</strong>
+              <span>Customer Churn</span>
+            </div>
+            <div class="metric-card">
+              <strong>+40%</strong>
+              <span>Network Visibility</span>
+            </div>
+            <div class="metric-card">
+              <strong>&lt;3s</strong>
+              <span>Event Insight</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section overview-section">
+        <div class="container split-layout">
+          <div>
+            <p class="section-kicker">Overview</p>
+            <h2>Intelligence for Modern Telecom Operations</h2>
+          </div>
+          <p class="lead">
+            Telecom providers generate massive volumes of network, subscriber, usage, and service
+            data. This solution combines real-time analytics, scalable pipelines, and AI-driven
+            insights to improve service quality, reduce operational costs, and strengthen customer
+            experience.
+          </p>
+        </div>
+      </section>
+
+      <section class="section usecase-intel">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Network Signals</p>
+            <h2>What the Platform Watches</h2>
+          </div>
+
+          <div class="signal-grid">
+            <article class="signal-card">
+              <span>Network</span>
+              <h3>Performance and coverage</h3>
+              <p>Cell traffic, congestion, latency, dropped calls, outage events, and quality indicators.</p>
+            </article>
+            <article class="signal-card">
+              <span>Subscriber</span>
+              <h3>Usage and experience</h3>
+              <p>Voice, data, roaming, package usage, complaint history, payments, and service interactions.</p>
+            </article>
+            <article class="signal-card">
+              <span>Revenue</span>
+              <h3>Churn and value patterns</h3>
+              <p>Plan changes, declining usage, top-up behavior, contract signals, and customer lifetime value.</p>
+            </article>
+            <article class="signal-card">
+              <span>Fraud</span>
+              <h3>Abnormal activity</h3>
+              <p>SIM farms, subscription abuse, roaming anomalies, identity patterns, and suspicious usage velocity.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Core Capabilities</p>
+            <h2>Built for Network, Customer, and Fraud Intelligence</h2>
+          </div>
+
+          <div class="capabilities-carousel" aria-label="Telecom capability carousel">
+            <button class="carousel-control prev" type="button" aria-label="Previous capability">&lsaquo;</button>
+
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <article class="image-card carousel-slide is-active">
+                  <img src="images/capabilities/telecom_network.png" alt="Telecom streaming monitoring dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Network Monitoring</h3>
+                    <p>Track traffic, outages, congestion, and service quality in real time.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview network monitoring image">+</button>
+                </article>
+
+                <article class="image-card carousel-slide">
+                  <img src="images/capabilities/telecom_churn.png" alt="Telecom churn and risk analytics dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Churn Prediction</h3>
+                    <p>Identify high-risk subscribers and prioritize retention actions early.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview churn analytics image">+</button>
+                </article>
+
+                <article class="image-card carousel-slide">
+                  <img src="images/capabilities/telecom_fraud.png" alt="Telecom fraud detection dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Telecom Fraud Detection</h3>
+                    <p>Detect SIM fraud, subscription fraud, and abnormal usage patterns.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview telecom fraud detection image">+</button>
+                </article>
+              </div>
+            </div>
+
+            <button class="carousel-control next" type="button" aria-label="Next capability">&rsaquo;</button>
+
+            <div class="carousel-dots" aria-label="Select capability slide">
+              <button class="is-active" type="button" aria-label="Show network monitoring slide"></button>
+              <button type="button" aria-label="Show churn prediction slide"></button>
+              <button type="button" aria-label="Show telecom fraud detection slide"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Architecture</p>
+            <h2>Telecom Data &amp; AI Architecture</h2>
+          </div>
+
+          <div class="arch-grid">
+            <article class="arch-layer">
+              <h3>Data Ingestion</h3>
+              <ul>
+                <li><strong>CDR &amp; Billing</strong> — Call detail records, data usage, SMS/MMS events</li>
+                <li><strong>Network Elements</strong> — MSC, HLR, PCRF, OSS/BSS network events</li>
+                <li><strong>Subscriber Data</strong> — Profile, plan, device, SIM, activation events</li>
+                <li><strong>External Sources</strong> — Roaming partners, content providers, fraud databases</li>
+              </ul>
+            </article>
+            <article class="arch-layer">
+              <h3>Stream Processing</h3>
+              <ul>
+                <li><strong>Kafka</strong> — High-volume event streaming for CDR, usage, signaling</li>
+                <li><strong>Flink</strong> — Real-time aggregations, churn scoring, anomaly detection</li>
+                <li><strong>Feature Store</strong> — Usage patterns, network quality metrics, subscriber behavior</li>
+              </ul>
+            </article>
+            <article class="arch-layer">
+              <h3>AI &amp; Analytics</h3>
+              <ul>
+                <li><strong>Churn Models</strong> — Predictive models for subscriber churn risk</li>
+                <li><strong>Network Analytics</strong> — Congestion detection, outage prediction, quality optimization</li>
+                <li><strong>Fraud Detection</strong> — SIM farming, subscription abuse, roaming fraud detection</li>
+                <li><strong>Customer 360</strong> — Unified subscriber view, segmentation, lifetime value scoring</li>
+              </ul>
+            </article>
+            <article class="arch-layer">
+              <h3>Action &amp; Integration</h3>
+              <ul>
+                <li><strong>Network Operations</strong> — Alert routing to NOC, capacity planning, maintenance triggers</li>
+                <li><strong>Customer Care</strong> — Churn prevention campaigns, proactive outreach, retention offers</li>
+                <li><strong>Billing Systems</strong> — Plan upgrades, bundle recommendations, revenue optimization</li>
+                <li><strong>Feedback Loop</strong> — Campaign outcomes, churn labels back to model training</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Workflow</p>
+            <h2>How It Works</h2>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <span>01</span>
+              <h3>Collect Events</h3>
+              <p>Ingest CDR, data usage, signaling, billing, network, and subscriber events.</p>
+            </article>
+            <article class="step">
+              <span>02</span>
+              <h3>Analyze Patterns</h3>
+              <p>Use streaming analytics and AI models to detect churn, anomalies, and congestion.</p>
+            </article>
+            <article class="step">
+              <span>03</span>
+              <h3>Trigger Actions</h3>
+              <p>Route alerts to network operations, care teams, fraud analysts, or campaign tools.</p>
+            </article>
+            <article class="step">
+              <span>04</span>
+              <h3>Optimize Outcomes</h3>
+              <p>Feed outcomes back into models and dashboards to improve performance over time.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Decision Flow</p>
+            <h2>From Telecom Event to Operational Action</h2>
+          </div>
+
+          <div class="decision-flow">
+            <article class="decision-step">
+              <strong>01</strong>
+              <h3>Capture Events</h3>
+              <p>CDR, usage, signaling, billing, customer, and network events enter the data platform.</p>
+            </article>
+            <article class="decision-step">
+              <strong>02</strong>
+              <h3>Detect Patterns</h3>
+              <p>Models and rules identify churn risk, outages, congestion, fraud, and service degradation.</p>
+            </article>
+            <article class="decision-step">
+              <strong>03</strong>
+              <h3>Prioritize</h3>
+              <p>Issues are ranked by revenue impact, customer value, affected area, and urgency.</p>
+            </article>
+            <article class="decision-step">
+              <strong>04</strong>
+              <h3>Trigger Action</h3>
+              <p>Route to NOC, care teams, fraud analysts, campaigns, or network optimization workflows.</p>
+            </article>
+            <article class="decision-step">
+              <strong>05</strong>
+              <h3>Optimize</h3>
+              <p>Outcomes improve churn models, network rules, segmentation, and operational playbooks.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="application" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Applications</p>
+            <h2>Key Telecom Use Cases</h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Churn Prediction</h3>
+              <p>Identify customers likely to leave and take proactive retention actions.</p>
+            </article>
+            <article class="card">
+              <h3>Network Optimization</h3>
+              <p>Improve service quality by analyzing traffic, congestion, coverage, and performance.</p>
+            </article>
+            <article class="card">
+              <h3>Fraud Detection</h3>
+              <p>Detect SIM fraud, subscription fraud, roaming abuse, and abnormal usage patterns.</p>
+            </article>
+            <article class="card">
+              <h3>Customer Analytics</h3>
+              <p>Segment subscribers and personalize offers based on usage and service behavior.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section usecase-intel">
+        <div class="container stakeholder-layout">
+          <div class="stakeholder-panel">
+            <p class="section-kicker">Who Uses It</p>
+            <h3>One intelligence layer for network and customer teams</h3>
+            <p>Telecom analytics is most useful when network operations, customer care, commercial teams, fraud teams, and leaders share the same service intelligence.</p>
+          </div>
+          <div class="stakeholder-list">
+            <article class="stakeholder-card">
+              <span>NOC</span>
+              <h3>Monitor service health</h3>
+              <p>Detect congestion, outages, degradation, affected regions, and recovery status.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span>Customer Care</span>
+              <h3>Understand experience</h3>
+              <p>See service quality, complaint history, usage behavior, and churn risk indicators.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span>Commercial</span>
+              <h3>Target retention</h3>
+              <p>Prioritize offers, campaigns, and outreach based on value and churn probability.</p>
+            </article>
+            <article class="stakeholder-card">
+              <span>Fraud Team</span>
+              <h3>Detect abuse</h3>
+              <p>Investigate abnormal SIM, roaming, subscription, and usage patterns.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Expected Impact</p>
+            <h2>How Telecom Teams Benefit</h2>
+          </div>
+
+          <div class="impact-grid">
+            <article class="impact-card">
+              <span>Experience</span>
+              <strong>Better</strong>
+              <p>Customer service quality through faster issue detection and prioritization.</p>
+            </article>
+            <article class="impact-card">
+              <span>Revenue</span>
+              <strong>Lower</strong>
+              <p>Churn risk by identifying vulnerable segments and acting earlier.</p>
+            </article>
+            <article class="impact-card">
+              <span>Network</span>
+              <strong>Sharper</strong>
+              <p>Capacity planning from usage, congestion, coverage, and service trends.</p>
+            </article>
+            <article class="impact-card">
+              <span>Fraud</span>
+              <strong>Faster</strong>
+              <p>Detection of suspicious usage, SIM activity, subscriptions, and roaming anomalies.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="technology" class="section section-light tech-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Technology Stack</p>
+            <h2>Telecom Architecture Powered By</h2>
+          </div>
+
+          <div class="tech-scroll" aria-label="Technology stack">
+            <div class="tech-track row1">
+              <div class="track-inner">
+                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/python.svg" alt="" loading="lazy">
+                    <p>Python</p>
+                  </div>
+                </a>
+                <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/apache_kafka.svg" alt="" loading="lazy">
+                    <p>Kafka</p>
+                  </div>
+                </a>
+                <a href="https://flink.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/apache_flink.svg" alt="" loading="lazy">
+                    <p>Flink</p>
+                  </div>
+                </a>
+                <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/postgresql.svg" alt="" loading="lazy">
+                    <p>PostgreSQL</p>
+                  </div>
+                </a>
+                <a href="https://superset.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/apache_superset.svg" alt="" loading="lazy">
+                    <p>Superset</p>
+                  </div>
+                </a>
+                <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../technology/fastapi.svg" alt="" loading="lazy">
+                    <p>FastAPI</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="cta-section">
+        <div class="container">
+          <div class="cta">
+            <p class="section-kicker">Ready to scale network intelligence?</p>
+            <h2>Build Telecom Analytics that Move at Network Speed.</h2>
+            <a class="btn btn-primary" href="mailto:sachak@info.com">Book Free Consultation</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button class="close" type="button" aria-label="Close image preview">&times;</button>
+      <img class="modal-content" id="modalImg" alt="">
+    </div>
+
+    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top">&uarr;</button>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h3>Sachak</h3>
+          <p>Data Platform &amp; BI Solutions for modern businesses.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Email: <a class="contact-link" href="mailto:sachak@info.com">sachak@info.com</a></p>
+          <p>Phone: <a class="contact-link" href="tel:+85586610966">+855 86 610 966</a></p>
+          <p>Phnom Penh, Cambodia</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sachak Data Platform. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/telecom.js"></script>
+  </body>
+</html>

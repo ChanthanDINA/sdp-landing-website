@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Reliable data engineering, ETL, ELT, orchestration, and governed data pipelines from Sachak Data Platform."
+    >
+    <title>Data Engineering Service | SDP</title>
+
+    <link rel="icon" type="image/svg+xml" href="../images/icon/sdp_icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../usecases/css/banking.css">
+    <link rel="stylesheet" href="css/service-detail.css">
+    <style>
+      .hero {
+        background:
+          linear-gradient(110deg, rgba(10, 37, 64, 0.94), rgba(10, 37, 64, 0.78) 52%, rgba(99, 91, 255, 0.48)),
+          url("images/data_engineering.png") center/cover;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="progressBar" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <div class="container nav">
+        <a class="logo" href="../index.html#home" aria-label="Sachak Data Platform home">
+          <img src="../images/logo/sdp_logo.png" alt="Sachak Data Platform">
+        </a>
+
+        <nav class="nav-links" aria-label="Data engineering page navigation">
+          <a href="#capabilities">Pipelines</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#application">Use Cases</a>
+          <a href="#technology">Tech Stack</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"></path>
+              </svg>
+            </span>
+          </button>
+          <a class="nav-action" href="../index.html#services">Back Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Data Engineering</p>
+            <h1>Reliable Data Pipelines for Analytics &amp; AI</h1>
+            <p class="subtitle">
+              Move, transform, validate, and deliver trusted data with scalable engineering
+              workflows built for modern analytics and machine learning systems.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#architecture">View Architecture</a>
+              <a class="btn btn-outline" href="#contact">Talk to Sachak</a>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="Data engineering performance metrics">
+            <div class="metric-card">
+              <strong>99%</strong>
+              <span>Pipeline Reliability</span>
+            </div>
+            <div class="metric-card">
+              <strong>-40%</strong>
+              <span>Manual Data Work</span>
+            </div>
+            <div class="metric-card">
+              <strong>24/7</strong>
+              <span>Monitoring Ready</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section overview-section">
+        <div class="container split-layout">
+          <div>
+            <p class="section-kicker">Overview</p>
+            <h2>Data Foundations that Teams Can Trust</h2>
+          </div>
+          <p class="lead">
+            Sachak designs and builds data pipelines that connect business systems, clean and
+            transform raw data, enforce quality rules, and deliver governed datasets to dashboards,
+            data products, and AI workflows.
+          </p>
+        </div>
+      </section>
+
+      <section class="section service-intelligence">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">What We Solve</p>
+            <h2>Clear Data Movement from Source to Decision</h2>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-insight">
+              <span>Reliability</span>
+              <h3>Pipelines that do not silently break</h3>
+              <p>We add validation, retry logic, monitoring, and ownership so teams know when data is fresh, delayed, or wrong.</p>
+            </article>
+            <article class="service-insight">
+              <span>Usability</span>
+              <h3>Data modeled for business use</h3>
+              <p>Raw source tables become clean, documented, and reusable datasets for dashboards, applications, and AI workflows.</p>
+            </article>
+            <article class="service-insight">
+              <span>Control</span>
+              <h3>Governed access and lineage</h3>
+              <p>Teams can trace where data came from, who uses it, and how sensitive fields are protected across the platform.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Delivery Blueprint</p>
+            <h2>How We Build the Service</h2>
+          </div>
+
+          <div class="blueprint">
+            <article class="blueprint-stage">
+              <strong>01</strong>
+              <h3>Map Sources</h3>
+              <p>Identify systems, data owners, refresh needs, schemas, and business-critical datasets.</p>
+            </article>
+            <article class="blueprint-stage">
+              <strong>02</strong>
+              <h3>Design Pipelines</h3>
+              <p>Choose batch, streaming, orchestration, storage, and quality patterns based on workload needs.</p>
+            </article>
+            <article class="blueprint-stage">
+              <strong>03</strong>
+              <h3>Build &amp; Validate</h3>
+              <p>Implement pipelines with tests, monitoring, documentation, and repeatable deployment flows.</p>
+            </article>
+            <article class="blueprint-stage">
+              <strong>04</strong>
+              <h3>Operate &amp; Improve</h3>
+              <p>Track freshness, failures, cost, usage, and quality so the platform gets stronger over time.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Core Capabilities</p>
+            <h2>Built for Ingestion, Quality, and Delivery</h2>
+          </div>
+
+          <div class="capabilities-carousel" aria-label="Data engineering capability carousel">
+            <button class="carousel-control prev" type="button" aria-label="Previous capability">&lsaquo;</button>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <article class="image-card carousel-slide is-active">
+                  <img src="../services/images/data_engineering_2.png" alt="Data engineering pipeline dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>ETL / ELT Pipelines</h3>
+                    <p>Automate ingestion, transformation, and delivery across business systems.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview data engineering image">+</button>
+                </article>
+                <article class="image-card carousel-slide">
+                  <img src="../services/images/data_engineering_3.png" alt="Streaming pipeline monitoring dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Orchestration &amp; Monitoring</h3>
+                    <p>Schedule workflows, observe data freshness, and catch failures early.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview orchestration image">+</button>
+                </article>
+                <article class="image-card carousel-slide">
+                  <img src="../services/images/data_engineering_4.png" alt="Data quality analytics dashboard" loading="lazy">
+                  <div class="image-caption">
+                    <h3>Quality &amp; Governance</h3>
+                    <p>Apply validation, lineage, access controls, and auditable delivery rules.</p>
+                  </div>
+                  <button class="zoom-btn" type="button" aria-label="Preview data quality image">+</button>
+                </article>
+              </div>
+            </div>
+            <button class="carousel-control next" type="button" aria-label="Next capability">&rsaquo;</button>
+            <div class="carousel-dots" aria-label="Select capability slide">
+              <button class="is-active" type="button" aria-label="Show ETL pipeline slide"></button>
+              <button type="button" aria-label="Show orchestration slide"></button>
+              <button type="button" aria-label="Show governance slide"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Architecture</p>
+            <h2>Data Engineering Architecture</h2>
+          </div>
+
+          <figure class="architecture-card">
+            <img src="../architecture/images/data_engineering.png" alt="Data platform architecture" loading="lazy">
+            <button class="zoom-btn" type="button" aria-label="Preview data platform architecture image">+</button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="workflow" class="section section-light">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Workflow</p>
+            <h2>From Source Systems to Trusted Data</h2>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <span>01</span>
+              <h3>Ingest</h3>
+              <p>Collect data from databases, APIs, files, logs, and streaming event sources.</p>
+            </article>
+            <article class="step">
+              <span>02</span>
+              <h3>Transform</h3>
+              <p>Clean, enrich, model, and standardize raw data for business-ready use.</p>
+            </article>
+            <article class="step">
+              <span>03</span>
+              <h3>Validate</h3>
+              <p>Apply quality checks, schema rules, freshness tests, and anomaly detection.</p>
+            </article>
+            <article class="step">
+              <span>04</span>
+              <h3>Deliver</h3>
+              <p>Serve reliable datasets to BI, applications, data science, and operations teams.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section service-intelligence">
+        <div class="container deliverables-layout">
+          <div class="service-visual-panel">
+            <p class="section-kicker">What You Receive</p>
+            <h3>A production-ready data engineering foundation</h3>
+            <p>Not just code. We deliver operating practices, visibility, and reusable data assets that your team can keep using.</p>
+            <ul class="service-visual-list">
+              <li>Source-to-target pipeline map</li>
+              <li>Data quality and freshness rules</li>
+              <li>Monitoring and ownership model</li>
+              <li>Deployment and handover documentation</li>
+            </ul>
+          </div>
+
+          <div class="deliverable-list">
+            <article class="deliverable-card">
+              <span>Asset</span>
+              <h3>Pipeline Repository</h3>
+              <p>Versioned ingestion, transformation, and orchestration code ready for production operations.</p>
+            </article>
+            <article class="deliverable-card">
+              <span>Trust</span>
+              <h3>Quality Checks</h3>
+              <p>Freshness, schema, completeness, duplication, and business-rule validation where it matters.</p>
+            </article>
+            <article class="deliverable-card">
+              <span>Visibility</span>
+              <h3>Monitoring Views</h3>
+              <p>Pipeline health, job status, data delays, and operational alerts for support teams.</p>
+            </article>
+            <article class="deliverable-card">
+              <span>Enablement</span>
+              <h3>Runbooks</h3>
+              <p>Clear recovery steps, ownership notes, deployment process, and platform handover materials.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="application" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Solutions</p>
+            <h2>Data Engineering Use Cases</h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Data Integration</h3>
+              <p>Unify operational, customer, finance, product, and third-party data sources.</p>
+            </article>
+            <article class="card">
+              <h3>Workflow Orchestration</h3>
+              <p>Schedule, retry, monitor, and operate production-grade data workflows.</p>
+            </article>
+            <article class="card">
+              <h3>Data Quality</h3>
+              <p>Detect missing, delayed, inconsistent, or invalid data before it reaches users.</p>
+            </article>
+            <article class="card">
+              <h3>Analytics Data Models</h3>
+              <p>Prepare curated marts, metrics layers, and governed datasets for reporting.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Expected Outcomes</p>
+            <h2>What Better Engineering Changes</h2>
+          </div>
+
+          <div class="outcome-grid">
+            <article class="outcome-card">
+              <span>Trust</span>
+              <strong>Fewer</strong>
+              <p>Broken reports caused by late, missing, or inconsistent data.</p>
+            </article>
+            <article class="outcome-card">
+              <span>Speed</span>
+              <strong>Faster</strong>
+              <p>Delivery of new datasets for BI, AI, and operational products.</p>
+            </article>
+            <article class="outcome-card">
+              <span>Scale</span>
+              <strong>More</strong>
+              <p>Reusable data assets instead of one-off scripts and manual exports.</p>
+            </article>
+            <article class="outcome-card">
+              <span>Control</span>
+              <strong>Clear</strong>
+              <p>Ownership, lineage, access, and operational responsibility.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="technology" class="section section-light tech-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Technology Stack</p>
+            <h2>Enterprise-Ready Building Blocks</h2>
+          </div>
+
+          <div class="tech-scroll" aria-label="Technology stack">
+            <div class="tech-track">
+              <div class="track-inner">
+                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/python.svg" alt="" loading="lazy"><p>Python</p></div></a>
+                <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_kafka.svg" alt="" loading="lazy"><p>Kafka</p></div></a>
+                <a href="https://spark.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_spark.svg" alt="" loading="lazy"><p>Spark</p></div></a>
+                <a href="https://airflow.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_airflow.svg" alt="" loading="lazy"><p>Airflow</p></div></a>
+                <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/postgresql.svg" alt="" loading="lazy"><p>PostgreSQL</p></div></a>
+                <a href="https://superset.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_superset.svg" alt="" loading="lazy"><p>Superset</p></div></a>
+                <a href="https://www.min.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/minio.svg" alt="" loading="lazy"><p>MinIO</p></div></a>
+                <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/docker.svg" alt="" loading="lazy"><p>Docker</p></div></a>
+                <a href="https://kubernetes.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/Kubernetes.svg" alt="" loading="lazy"><p>Kubernetes</p></div></a>
+                <a href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/prometheus.svg" alt="" loading="lazy"><p>Prometheus</p></div></a>
+                <a href="https://trino.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/trino.svg" alt="" loading="lazy"><p>Trino</p></div></a>
+                <a href="https://clickhouse.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/clickhouse.svg" alt="" loading="lazy"><p>ClickHouse</p></div></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="cta-section">
+        <div class="container">
+          <div class="cta">
+            <p class="section-kicker">Ready to strengthen your data foundation?</p>
+            <h2>Build Pipelines Your Business Can Depend On.</h2>
+            <a class="btn btn-primary" href="mailto:sachak@info.com">Book Free Consultation</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button class="close" type="button" aria-label="Close image preview">&times;</button>
+      <img class="modal-content" id="modalImg" alt="">
+    </div>
+
+    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top">&uarr;</button>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h3>Sachak</h3>
+          <p>Data Platform &amp; BI Solutions for modern businesses.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Email: <a class="contact-link" href="mailto:sachak@info.com">sachak@info.com</a></p>
+          <p>Phone: <a class="contact-link" href="tel:+85586610966">+855 86 610 966</a></p>
+          <p>Phnom Penh, Cambodia</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sachak Data Platform. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="../usecases/js/banking.js"></script>
+  </body>
+</html>
