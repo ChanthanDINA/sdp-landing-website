@@ -546,53 +546,167 @@ body.dark .hamburger span {
 	transform: rotate(-45deg) translate(5px, -5px)
 }
 
+/* Hide mobile-only elements on desktop */
+.nav-mobile-header { display: none }
+.nav-icon { display: none }
+.nav-close { display: none }
+
 @media(max-width: 768px) {
 	.hamburger {
 		display: flex
 	}
-	
+
+	/* ── Drawer panel ── */
 	.nav-links {
 		position: fixed;
-		top: 70px;
-		left: 0;
-		width: 100%;
-		background: white;
+		top: 0;
+		right: 0;
+		width: 82%;
+		max-width: 340px;
+		height: 100%;
+		height: 100dvh;
+		background: #fff;
 		flex-direction: column;
-		padding: 20px;
+		align-items: stretch;
+		justify-content: flex-start;
+		padding: 0;
 		gap: 0;
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-		transform: translateY(-100%);
+		transform: translateX(100%);
 		opacity: 0;
 		visibility: hidden;
-		transition: all 0.3s ease;
-		z-index: 999
+		transition: transform 0.32s ease, opacity 0.32s ease, visibility 0.32s ease;
+		z-index: 1000;
+		overflow-y: auto;
+		box-shadow: 6px 0 32px rgba(0,0,0,0.18)
 	}
-	
+
 	.nav-links.active {
-		transform: translateY(0);
+		transform: translateX(0);
 		opacity: 1;
 		visibility: visible
 	}
-	
-	.nav-links a {
-		padding: 15px 0;
-		border-bottom: 1px solid #eee
+
+	/* ── Drawer header ── */
+	.nav-mobile-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 18px 20px;
+		border-bottom: 1px solid #f3f4f6;
+		flex-shrink: 0
 	}
-	
+
+	.nav-mobile-logo {
+		height: 30px;
+		width: auto;
+		object-fit: contain
+	}
+
+	.nav-close {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		border: 1.5px solid #e5e7eb;
+		background: transparent;
+		color: #374151;
+		cursor: pointer;
+		flex-shrink: 0
+	}
+
+	.nav-close svg {
+		width: 18px;
+		height: 18px
+	}
+
+	/* ── Nav items ── */
+	.nav-links > a {
+		display: flex !important;
+		align-items: center;
+		gap: 14px;
+		font-size: 16px;
+		font-weight: 500;
+		color: #111827 !important;
+		padding: 17px 22px;
+		border-bottom: none;
+		text-shadow: none !important;
+		background: transparent;
+		transition: background 0.15s ease
+	}
+
+	.nav-links > a:hover {
+		background: #f9fafb;
+		color: #111827 !important
+	}
+
+	.nav-links .nav-item {
+		border-bottom: none
+	}
+
+	/* ── Inline icon ── */
+	.nav-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		flex-shrink: 0;
+		color: #374151
+	}
+
+	.nav-icon svg {
+		width: 22px;
+		height: 22px
+	}
+
+	/* ── Dark mode ── */
 	body.dark .nav-links {
 		background: #111827
 	}
-	
-	body.dark .nav-links a {
-		color: #e5e7eb
+
+	body.dark .nav-links > a {
+		color: #f3f4f6 !important
 	}
-	
-	body.dark .nav-links a:hover {
-		color: #fff
+
+	body.dark .nav-links > a:hover {
+		background: #1f2937;
+		color: #fff !important
 	}
-	
-	.nav-links a:last-child {
-		border-bottom: none
+
+	body.dark .nav-mobile-header {
+		border-bottom-color: #1f2937
+	}
+
+	body.dark .nav-mobile-logo {
+		filter: brightness(10)
+	}
+
+	body.dark .nav-close {
+		border-color: #374151;
+		color: #d1d5db
+	}
+
+	body.dark .nav-icon {
+		color: #9ca3af
+	}
+
+	/* ── Dark overlay behind drawer ── */
+	#navOverlay {
+		display: none;
+		position: fixed;
+		inset: 0;
+		background: rgba(0,0,0,0.5);
+		z-index: 999
+	}
+
+	#navOverlay.active {
+		display: block
+	}
+
+	body.nav-open {
+		overflow: hidden
 	}
 }
 
@@ -1715,49 +1829,55 @@ body.dark .submenu a:hover {
 @media(max-width: 768px) {
 	.submenu {
 		position: static;
-		opacity: 0;
-		visibility: hidden;
-		max-height: 0;
-		overflow: hidden;
+		opacity: 1;
+		visibility: visible;
+		max-height: none;
+		overflow: visible;
 		transform: none;
 		border: none;
 		box-shadow: none;
-		background: transparent;
-		padding: 0;
-		margin: 0;
-		transition: all 0.3s ease
-	}
-
-	.nav-item.has-submenu.active .submenu {
-		opacity: 1;
-		visibility: visible;
-		max-height: 500px;
-		padding: 8px 0;
 		background: #f9fafb;
-		border-top: 1px solid #e5e7eb;
-		border-bottom: 1px solid #e5e7eb;
-		margin: 8px 0
+		padding: 4px 0;
+		margin: 0
 	}
 
-	body.dark .nav-item.has-submenu.active .submenu {
-		background: #111827;
-		border-color: #2d3748
+	body.dark .submenu {
+		background: #0f172a
 	}
 
 	.submenu a {
-		padding-left: 32px
+		display: flex;
+		align-items: center;
+		font-size: 14px;
+		font-weight: 400;
+		color: #4b5563 !important;
+		padding: 13px 22px 13px 58px;
+		border: none;
+		text-align: left;
+		text-shadow: none !important;
+		background: transparent;
+		transition: background 0.15s ease
 	}
 
 	.submenu a:hover {
-		padding-left: 36px
+		background: #f3f4f6;
+		color: #111827 !important;
+		padding-left: 58px
+	}
+
+	body.dark .submenu a {
+		color: #9ca3af !important
+	}
+
+	body.dark .submenu a:hover {
+		background: #1f2937;
+		color: #f9fafb !important
 	}
 
 	.dropdown-icon {
-		font-size: 9px
-	}
-
-	.nav-item.has-submenu.active .dropdown-icon {
-		transform: rotate(180deg)
+		margin-left: auto;
+		font-size: 9px;
+		color: #9ca3af
 	}
 }
 
@@ -2805,28 +2925,54 @@ body.dark .nav-links .submenu a.active {
 
 @media(max-width: 768px) {
 	.nav-item {
-		display: block
+		display: block;
+		width: 100%
 	}
 
 	.nav-parent {
+		display: flex;
 		width: 100%;
-		justify-content: space-between
+		align-items: center;
+		gap: 14px;
+		font-size: 16px;
+		font-weight: 500;
+		color: #111827 !important;
+		padding: 17px 22px;
+		text-decoration: none;
+		text-shadow: none !important;
+		background: transparent;
+		transition: background 0.15s ease
 	}
 
+	.nav-parent:hover {
+		background: #f9fafb
+	}
+
+	body.dark .nav-parent {
+		color: #f3f4f6 !important
+	}
+
+	body.dark .nav-parent:hover {
+		background: #1f2937
+	}
 
 	.submenu {
 		position: static;
 		min-width: 0;
 		width: 100%;
-		margin: -4px 0 8px;
-		padding: 0 0 0 14px;
-		background: transparent;
+		margin: 0;
+		padding: 4px 0;
+		background: #f9fafb;
 		border: 0;
 		border-radius: 0;
 		box-shadow: none;
 		opacity: 1;
 		visibility: visible;
 		transform: none
+	}
+
+	body.dark .submenu {
+		background: #0f172a
 	}
 
 	.submenu::before {
@@ -2839,14 +2985,37 @@ body.dark .nav-links .submenu a.active {
 	}
 
 	.nav-links .submenu a {
-		padding: 11px 0;
-		border-bottom: 1px solid #eee;
+		display: flex;
+		align-items: center;
+		padding: 13px 22px 13px 58px;
+		border: none;
 		border-radius: 0;
-		font-size: 14px
+		font-size: 14px;
+		font-weight: 400;
+		color: #4b5563 !important;
+		text-align: left;
+		text-shadow: none !important;
+		background: transparent;
+		transition: background 0.15s ease
+	}
+
+	.nav-links .submenu a:hover {
+		background: #f3f4f6;
+		color: #111827 !important;
+		padding-left: 58px
+	}
+
+	.nav-links .submenu a::after {
+		display: none
 	}
 
 	body.dark .nav-links .submenu a {
-		border-bottom-color: rgba(255, 255, 255, 0.1)
+		color: #9ca3af !important
+	}
+
+	body.dark .nav-links .submenu a:hover {
+		background: #1f2937;
+		color: #f9fafb !important
 	}
 }
 
@@ -3268,4 +3437,310 @@ footer .footer-text a {
 
 footer .footer-text a:hover {
 	color: #ffffff
+}
+
+/* ============================================================
+   MOBILE NAV DRAWER — single authoritative block (wins cascade)
+   ============================================================ */
+
+/* Hide mobile-only elements on desktop */
+.nav-mobile-header,
+.nav-icon,
+.nav-close {
+	display: none
+}
+
+@media (max-width: 768px) {
+
+	/* Hamburger button */
+	.hamburger {
+		display: flex
+	}
+
+	/* ── Drawer panel ── */
+	.nav-links {
+		position: fixed !important;
+		top: 0 !important;
+		right: 0 !important;
+		width: 82% !important;
+		max-width: 320px !important;
+		height: 100vh !important;
+		height: 100dvh !important;
+		background: #ffffff !important;
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: stretch !important;
+		justify-content: flex-start !important;
+		padding: 0 !important;
+		gap: 0 !important;
+		transform: translateX(100%) !important;
+		visibility: hidden !important;
+		opacity: 1 !important;
+		transition: transform 0.32s ease, visibility 0.32s ease !important;
+		z-index: 1000 !important;
+		overflow-y: auto !important;
+		box-shadow: -4px 0 24px rgba(0, 0, 0, 0.18) !important
+	}
+
+	.nav-links.active {
+		transform: translateX(0) !important;
+		visibility: visible !important
+	}
+
+	/* ── Drawer header ── */
+	.nav-mobile-header {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: space-between !important;
+		padding: 16px 18px !important;
+		border-bottom: 1px solid #f3f4f6 !important;
+		flex-shrink: 0 !important;
+		min-height: 64px !important
+	}
+
+	.nav-mobile-logo {
+		height: 28px !important;
+		width: auto !important;
+		object-fit: contain !important
+	}
+
+	.nav-close {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		width: 34px !important;
+		height: 34px !important;
+		border-radius: 50% !important;
+		border: 1.5px solid #e5e7eb !important;
+		background: transparent !important;
+		color: #374151 !important;
+		cursor: pointer !important;
+		flex-shrink: 0 !important;
+		padding: 0 !important
+	}
+
+	.nav-close svg {
+		width: 16px !important;
+		height: 16px !important
+	}
+
+	/* ── Icons ── */
+	.nav-icon {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		width: 22px !important;
+		height: 22px !important;
+		flex-shrink: 0 !important;
+		color: #6b7280 !important
+	}
+
+	.nav-icon svg {
+		width: 22px !important;
+		height: 22px !important
+	}
+
+	/* ── Direct nav links (About, Architecture, Contact) ── */
+	.nav-links > a {
+		display: flex !important;
+		align-items: center !important;
+		gap: 14px !important;
+		padding: 17px 18px !important;
+		font-size: 16px !important;
+		font-weight: 500 !important;
+		color: #111827 !important;
+		background: transparent !important;
+		text-decoration: none !important;
+		text-shadow: none !important;
+		border: none !important;
+		border-radius: 0 !important;
+		width: 100% !important;
+		box-sizing: border-box !important;
+		transition: background 0.15s ease !important
+	}
+
+	.nav-links > a:hover {
+		background: #f9fafb !important;
+		color: #111827 !important
+	}
+
+	.nav-links > a::after,
+	.nav-links > a::before {
+		display: none !important
+	}
+
+	/* ── nav-item wrapper (Solutions, Use Cases) ── */
+	.nav-links .nav-item {
+		display: block !important;
+		width: 100% !important;
+		border: none !important;
+		position: static !important
+	}
+
+	/* ── nav-parent links (Solutions, Use Cases headings) ── */
+	.nav-links .nav-parent {
+		display: flex !important;
+		align-items: center !important;
+		gap: 14px !important;
+		padding: 17px 18px !important;
+		font-size: 16px !important;
+		font-weight: 500 !important;
+		color: #111827 !important;
+		background: transparent !important;
+		text-decoration: none !important;
+		text-shadow: none !important;
+		border: none !important;
+		border-radius: 0 !important;
+		width: 100% !important;
+		box-sizing: border-box !important;
+		cursor: pointer !important;
+		transition: background 0.15s ease !important
+	}
+
+	.nav-links .nav-parent:hover {
+		background: #f9fafb !important;
+		color: #111827 !important
+	}
+
+	.nav-links .nav-parent::after,
+	.nav-links .nav-parent::before {
+		display: none !important
+	}
+
+	/* ── Dropdown chevron ── */
+	.nav-links .dropdown-icon {
+		margin-left: auto !important;
+		font-size: 10px !important;
+		color: #9ca3af !important;
+		flex-shrink: 0 !important;
+		transition: transform 0.25s ease !important
+	}
+
+	.nav-links .nav-item.active .dropdown-icon {
+		transform: rotate(180deg) !important
+	}
+
+	/* ── Submenu container ── */
+	.nav-links .submenu {
+		display: block !important;
+		position: static !important;
+		opacity: 1 !important;
+		visibility: visible !important;
+		max-height: none !important;
+		overflow: visible !important;
+		background: #f9fafb !important;
+		padding: 4px 0 8px !important;
+		margin: 0 !important;
+		border: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		transform: none !important;
+		min-width: 0 !important;
+		width: 100% !important
+	}
+
+	.nav-links .submenu::before,
+	.nav-links .submenu::after {
+		display: none !important
+	}
+
+	/* ── Submenu links ── */
+	.nav-links .submenu a {
+		display: flex !important;
+		align-items: center !important;
+		padding: 12px 18px 12px 54px !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		color: #6b7280 !important;
+		background: transparent !important;
+		border: none !important;
+		border-radius: 0 !important;
+		text-align: left !important;
+		text-shadow: none !important;
+		text-decoration: none !important;
+		width: 100% !important;
+		box-sizing: border-box !important;
+		transition: background 0.15s ease !important
+	}
+
+	.nav-links .submenu a:hover {
+		background: #f0f0f0 !important;
+		color: #111827 !important;
+		padding-left: 54px !important
+	}
+
+	.nav-links .submenu a::after,
+	.nav-links .submenu a::before {
+		display: none !important
+	}
+
+	/* ── Dark mode ── */
+	body.dark .nav-links {
+		background: #111827 !important
+	}
+
+	body.dark .nav-links > a {
+		color: #f3f4f6 !important
+	}
+
+	body.dark .nav-links > a:hover {
+		background: #1f2937 !important;
+		color: #ffffff !important
+	}
+
+	body.dark .nav-links .nav-parent {
+		color: #f3f4f6 !important
+	}
+
+	body.dark .nav-links .nav-parent:hover {
+		background: #1f2937 !important;
+		color: #ffffff !important
+	}
+
+	body.dark .nav-links .submenu {
+		background: #0f172a !important
+	}
+
+	body.dark .nav-links .submenu a {
+		color: #9ca3af !important
+	}
+
+	body.dark .nav-links .submenu a:hover {
+		background: #1f2937 !important;
+		color: #f9fafb !important
+	}
+
+	body.dark .nav-mobile-header {
+		border-bottom-color: #1f2937 !important
+	}
+
+	body.dark .nav-mobile-logo {
+		filter: brightness(10) !important
+	}
+
+	body.dark .nav-close {
+		border-color: #374151 !important;
+		color: #d1d5db !important
+	}
+
+	body.dark .nav-icon {
+		color: #9ca3af !important
+	}
+
+	/* ── Semi-transparent overlay ── */
+	#navOverlay {
+		display: none;
+		position: fixed;
+		inset: 0;
+		background: rgba(0, 0, 0, 0.5);
+		z-index: 999
+	}
+
+	#navOverlay.active {
+		display: block
+	}
+
+	body.nav-open {
+		overflow: hidden
+	}
 }

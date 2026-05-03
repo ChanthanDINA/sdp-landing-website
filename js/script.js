@@ -294,33 +294,35 @@ function hamburgerMenu() {
   const hamburger = document.getElementById("hamburger");
   const navLinks = document.getElementById("navLinks");
 
+  const overlay = document.createElement("div");
+  overlay.id = "navOverlay";
+  document.body.appendChild(overlay);
+
+  function openMenu() {
+    hamburger.classList.add("active");
+    navLinks.classList.add("active");
+    overlay.classList.add("active");
+    document.body.classList.add("nav-open");
+    hamburger.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMenu() {
+    hamburger.classList.remove("active");
+    navLinks.classList.remove("active");
+    overlay.classList.remove("active");
+    document.body.classList.remove("nav-open");
+    hamburger.setAttribute("aria-expanded", "false");
+  }
+
   hamburger?.addEventListener("click", () => {
-    hamburger.classList.toggle("active");
-    navLinks.classList.toggle("active");
-    hamburger.setAttribute(
-      "aria-expanded",
-      hamburger.classList.contains("active") ? "true" : "false"
-    );
+    hamburger.classList.contains("active") ? closeMenu() : openMenu();
   });
 
-  // Close menu when clicking a link
+  document.getElementById("navClose")?.addEventListener("click", closeMenu);
+  overlay.addEventListener("click", closeMenu);
+
+  // Close menu on any nav link click (let the href navigate normally)
   navLinks?.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      hamburger.classList.remove("active");
-      navLinks.classList.remove("active");
-      hamburger.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  // Handle submenu toggles on mobile
-  const submenuItems = navLinks?.querySelectorAll(".nav-item.has-submenu");
-  submenuItems?.forEach(item => {
-    const parentLink = item.querySelector(".nav-parent");
-    parentLink?.addEventListener("click", (e) => {
-      if (window.innerWidth <= 768) {
-        e.preventDefault();
-        item.classList.toggle("active");
-      }
-    });
+    link.addEventListener("click", closeMenu);
   });
 }

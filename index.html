@@ -43,25 +43,63 @@
         </a>
         <!-- Navigation -->
         <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-          <a href="#about">About</a>
+
+          <!-- Mobile drawer header (hidden on desktop) -->
+          <div class="nav-mobile-header">
+            <img src="images/logo/sdp_logo.png" alt="Sachak" class="nav-mobile-logo">
+            <button class="nav-close" id="navClose" type="button" aria-label="Close menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <a href="#about">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            About
+          </a>
 
           <div class="nav-item has-submenu">
-            <a href="#services" class="nav-parent">Solutions<span class="dropdown-icon">▼</span></a>
+            <a href="#services" class="nav-parent">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </span>
+              Solutions<span class="dropdown-icon">▼</span>
+            </a>
             <div class="submenu" aria-label="Solutions submenu">
               <a href="#services">Our Services</a>
               <a href="#delivery-standard">Delivery Standard</a>
             </div>
           </div>
+
           <div class="nav-item has-submenu">
-            <a href="#usecases" class="nav-parent">Use Cases<span class="dropdown-icon">▼</span></a>
+            <a href="#usecases" class="nav-parent">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              </span>
+              Use Cases<span class="dropdown-icon">▼</span>
+            </a>
             <div class="submenu" aria-label="Use cases submenu">
               <a href="usecases/banking.html">Banking &amp; Finance</a>
               <a href="usecases/insurance.html">Insurance</a>
               <a href="usecases/telecom.html">Telecom</a>
             </div>
           </div>
-          <a href="#architecture">Architecture</a>
-          <a href="#contact">Contact</a>
+
+          <a href="#architecture">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </span>
+            Architecture
+          </a>
+
+          <a href="#contact">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            Contact
+          </a>
+
         </nav>
         <div class="nav-actions">
           <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
