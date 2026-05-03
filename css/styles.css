@@ -3805,3 +3805,48 @@ footer .footer-text a:hover {
 		text-align: center !important
 	}
 }
+
+/* ============================================================
+   CTA SECTION — MOBILE BUTTON FIX
+   ============================================================ */
+@media (max-width: 768px) {
+	.cta {
+		padding: 52px 24px !important;
+		border-radius: 16px !important
+	}
+
+	.cta h2 {
+		font-size: 28px !important;
+		line-height: 1.25 !important;
+		margin-bottom: 24px !important
+	}
+
+	.cta-buttons {
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: 12px !important;
+		width: 100% !important;
+		max-width: 300px !important;
+		margin: 0 auto !important
+	}
+
+	.cta-buttons .btn {
+		width: 100% !important;
+		text-align: center !important;
+		padding: 15px 20px !important;
+		font-size: 15px !important;
+		margin-left: 0 !important;
+		border-radius: 12px !important;
+		display: block !important
+	}
+
+	.cta-buttons .btn-outline {
+		border: 1.5px solid rgba(255, 255, 255, 0.6) !important;
+		color: white !important;
+		background: transparent !important
+	}
+
+	.cta-buttons .btn-outline:hover {
+		background: rgba(255, 255, 255, 0.12) !important
+	}
+}
