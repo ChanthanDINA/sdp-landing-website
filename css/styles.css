@@ -3744,3 +3744,64 @@ footer .footer-text a:hover {
 		overflow: hidden
 	}
 }
+
+/* ============================================================
+   HERO SECTION — MOBILE FIX
+   ============================================================ */
+@media (max-width: 992px) {
+	.hero-grid {
+		grid-template-columns: 1fr !important;
+		gap: 36px !important;
+		text-align: center !important
+	}
+
+	.hero-buttons {
+		justify-content: center !important;
+		flex-wrap: wrap !important;
+		gap: 12px !important
+	}
+
+	.hero-visual {
+		height: auto !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		border-radius: 0 !important;
+		width: 100% !important;
+		max-width: 480px !important;
+		margin: 0 auto !important;
+		padding: 0 !important;
+		animation: none !important
+	}
+
+	.hero-image {
+		width: 100% !important;
+		height: auto !important;
+		object-fit: contain !important;
+		border-radius: 16px !important;
+		box-shadow: 0 24px 56px rgba(0, 0, 0, 0.14) !important;
+		display: block !important;
+		margin: 0 auto !important
+	}
+}
+
+@media (max-width: 576px) {
+	.hero-visual {
+		max-width: 100% !important;
+		padding: 0 4px !important
+	}
+
+	.hero-image {
+		border-radius: 12px !important;
+		box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12) !important
+	}
+
+	.hero-buttons {
+		flex-direction: column !important;
+		align-items: center !important
+	}
+
+	.hero-buttons .btn {
+		width: 100% !important;
+		text-align: center !important
+	}
+}
