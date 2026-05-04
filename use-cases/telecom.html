@@ -9,7 +9,7 @@
     >
     <title>Telecom Use Case | SDP</title>
 
-    <link rel="icon" type="image/svg+xml" href="../images/icon/sdp_icon.svg">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/icon/sdp_icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -36,7 +36,7 @@
     <header class="page-header">
       <div class="container nav">
         <a class="logo" href="../index.html#home" aria-label="Sachak Data Platform home">
-          <img src="../images/logo/sdp_logo.png" alt="Sachak Data Platform">
+          <img src="../assets/images/logo/sdp_logo.png" alt="Sachak Data Platform">
         </a>
 
         <nav class="nav-links" aria-label="Telecom page navigation">
@@ -45,7 +45,7 @@
           <a href="#workflow">How It Works</a>
           <a href="#technology">Tech Stack</a>
           <div class="nav-item has-submenu">
-            <a href="#" class="nav-parent">More Use Cases<span class="dropdown-icon">▼</span></a>
+            <a href="#" class="nav-parent">More Use Cases<span class="dropdown-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></a>
             <div class="submenu" aria-label="Other use cases submenu">
               <a href="banking.html">Banking &amp; Finance</a>
               <a href="insurance.html">Insurance</a>
@@ -418,39 +418,151 @@
           <div class="tech-scroll" aria-label="Technology stack">
             <div class="tech-track row1">
               <div class="track-inner">
-                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
-                  <div class="tech-card">
-                    <img src="../technology/python.svg" alt="" loading="lazy">
-                    <p>Python</p>
-                  </div>
-                </a>
+                <!-- High-Volume Streaming -->
                 <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="../technology/apache_kafka.svg" alt="" loading="lazy">
+                    <img src="../assets/icons/apache_kafka.svg" alt="" loading="lazy">
                     <p>Kafka</p>
                   </div>
                 </a>
                 <a href="https://flink.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="../technology/apache_flink.svg" alt="" loading="lazy">
+                    <img src="../assets/icons/apache_flink.svg" alt="" loading="lazy">
                     <p>Flink</p>
                   </div>
                 </a>
-                <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                <a href="https://spark.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="../technology/postgresql.svg" alt="" loading="lazy">
-                    <p>PostgreSQL</p>
+                    <img src="../assets/icons/apache_spark.svg" alt="" loading="lazy">
+                    <p>Spark</p>
+                  </div>
+                </a>
+                <a href="https://nifi.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/apache_nifi.svg" alt="" loading="lazy">
+                    <p>NiFi</p>
+                  </div>
+                </a>
+                <a href="https://airflow.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/apache_airflow.svg" alt="" loading="lazy">
+                    <p>Airflow</p>
+                  </div>
+                </a>
+                <a href="https://druid.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/apache_druid.svg" alt="" loading="lazy">
+                    <p>Druid</p>
+                  </div>
+                </a>
+                <!-- Storage & Time-Series -->
+                <a href="https://min.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/minio.svg" alt="" loading="lazy">
+                    <p>MinIO</p>
+                  </div>
+                </a>
+                <a href="https://cassandra.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/apache_cassandra.svg" alt="" loading="lazy">
+                    <p>Cassandra</p>
+                  </div>
+                </a>
+                <a href="https://iceberg.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/apache_iceberg.svg" alt="" loading="lazy">
+                    <p>Iceberg</p>
+                  </div>
+                </a>
+                <a href="https://hudi.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/apache_hudi.svg" alt="" loading="lazy">
+                    <p>Apache Hudi</p>
+                  </div>
+                </a>
+                <a href="https://clickhouse.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/clickhouse.svg" alt="" loading="lazy">
+                    <p>ClickHouse</p>
+                  </div>
+                </a>
+                <a href="https://parquet.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/apache_parquet.svg" alt="" loading="lazy">
+                    <p>Parquet</p>
+                  </div>
+                </a>
+                <!-- Monitoring & Analytics -->
+                <a href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/prometheus.svg" alt="" loading="lazy">
+                    <p>Prometheus</p>
+                  </div>
+                </a>
+                <a href="https://grafana.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/grafana.svg" alt="" loading="lazy">
+                    <p>Grafana</p>
+                  </div>
+                </a>
+                <a href="https://opensearch.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/opensearch.svg" alt="" loading="lazy">
+                    <p>OpenSearch</p>
+                  </div>
+                </a>
+                <a href="https://www.getdbt.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/dbtlabs.svg" alt="" loading="lazy">
+                    <p>dbt</p>
                   </div>
                 </a>
                 <a href="https://superset.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="../technology/apache_superset.svg" alt="" loading="lazy">
+                    <img src="../assets/icons/apache_superset.svg" alt="" loading="lazy">
                     <p>Superset</p>
+                  </div>
+                </a>
+                <a href="https://trino.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/trino.svg" alt="" loading="lazy">
+                    <p>Trino</p>
+                  </div>
+                </a>
+                <!-- ML & Governance -->
+                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/python.svg" alt="" loading="lazy">
+                    <p>Python</p>
+                  </div>
+                </a>
+                <a href="https://scikit-learn.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/scikit_learn.svg" alt="" loading="lazy">
+                    <p>scikit-learn</p>
+                  </div>
+                </a>
+                <a href="https://mlflow.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/mlflow.svg" alt="" loading="lazy">
+                    <p>MLflow</p>
+                  </div>
+                </a>
+                <a href="https://datahubproject.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/datahub.svg" alt="" loading="lazy">
+                    <p>DataHub</p>
+                  </div>
+                </a>
+                <a href="https://greatexpectations.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
+                  <div class="tech-card">
+                    <img src="../assets/icons/great_expectation.svg" alt="" loading="lazy">
+                    <p>Great Expectations</p>
                   </div>
                 </a>
                 <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="../technology/fastapi.svg" alt="" loading="lazy">
+                    <img src="../assets/icons/fastapi.svg" alt="" loading="lazy">
                     <p>FastAPI</p>
                   </div>
                 </a>
@@ -465,7 +577,7 @@
           <div class="cta">
             <p class="section-kicker">Ready to scale network intelligence?</p>
             <h2>Build Telecom Analytics that Move at Network Speed.</h2>
-            <a class="btn btn-primary" href="mailto:info@sachak.com">Book Free Consultation</a>
+            <a class="btn btn-primary" href="mailto:info@sachaks.com">Book Free Consultation</a>
           </div>
         </div>
       </section>

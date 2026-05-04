@@ -1,0 +1,67 @@
+# Security headers + default cache for all pages (HTML)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Block WordPress scan attempts
+[[redirects]]
+  from = "/wp-admin/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/xmlrpc.php"
+  to = "/"
+  status = 301
+
+# Backward-compatibility redirects for renamed paths
+[[redirects]]
+  from = "/usecases/*"
+  to = "/use-cases/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/services/data_engineering.html"
+  to = "/services/data-engineering.html"
+  status = 301
+
+[[redirects]]
+  from = "/services/big_data.html"
+  to = "/services/big-data.html"
+  status = 301
+
+[[redirects]]
+  from = "/services/bi_analytics.html"
+  to = "/services/bi-analytics.html"
+  status = 301
+
+# Long-lived cache for static assets
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

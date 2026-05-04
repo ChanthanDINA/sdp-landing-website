@@ -1,0 +1,10 @@
+# Form submissions — keep the folder, ignore the data file
+data/submissions.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Page not found — Sachak Data Platform">
+    <meta name="robots" content="noindex">
+    <title>404 — Page Not Found | Sachak Data Platform</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/icon/sdp_icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+
+      :root {
+        --primary: #635BFF;
+        --text: #0f172a;
+        --text-muted: #64748b;
+        --bg: #f8fafc;
+        --card-bg: #fff;
+        --border: #e2e8f0
+      }
+
+      body.dark {
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --bg: #0c1220;
+        --card-bg: #141e2e;
+        --border: rgba(255,255,255,0.08)
+      }
+
+      body {
+        font-family: 'Poppins', 'Inter', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 24px
+      }
+
+      .error-code {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(100px, 20vw, 180px);
+        line-height: 1;
+        background: linear-gradient(135deg, var(--primary), #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: 4px;
+        margin-bottom: 12px
+      }
+
+      h1 {
+        font-size: clamp(22px, 4vw, 32px);
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--text)
+      }
+
+      p {
+        font-size: 15px;
+        color: var(--text-muted);
+        line-height: 1.7;
+        max-width: 420px;
+        margin-bottom: 36px
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        font-weight: 600;
+        font-family: inherit;
+        text-decoration: none;
+        transition: opacity 0.2s, transform 0.15s;
+        cursor: pointer;
+        border: none
+      }
+
+      .btn:hover { opacity: 0.88; transform: translateY(-1px) }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1.5px solid var(--border);
+        color: var(--text)
+      }
+
+      .illustration {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 24px;
+        opacity: 0.7
+      }
+
+      .logo-link {
+        position: fixed;
+        top: 24px;
+        left: 24px;
+        display: flex;
+        align-items: center
+      }
+
+      .logo-link img {
+        height: 36px;
+        width: auto
+      }
+
+      .dark-toggle {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        background: none;
+        border: 1.5px solid var(--border);
+        color: var(--text-muted);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 0.2s, color 0.2s
+      }
+
+      .dark-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2 }
+    </style>
+  </head>
+  <body>
+
+    <a href="index.html" class="logo-link" aria-label="Sachak home">
+      <img src="assets/images/logo/sdp_logo.png" alt="Sachak Data Platform">
+    </a>
+
+    <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"/></svg>
+    </button>
+
+    <svg class="illustration" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="60" cy="60" r="56" stroke="#635BFF" stroke-width="2" stroke-dasharray="8 6" opacity="0.3"/>
+      <circle cx="60" cy="60" r="36" fill="#635BFF" opacity="0.08"/>
+      <path d="M44 52h32M44 60h24M44 68h16" stroke="#635BFF" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="78" cy="78" r="14" fill="#0c1220" stroke="#635BFF" stroke-width="2"/>
+      <path d="M84 84l6 6" stroke="#635BFF" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M74 74l8 8" stroke="#635BFF" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+      <circle cx="78" cy="78" r="5" fill="#635BFF" opacity="0.5"/>
+    </svg>
+
+    <div class="error-code">404</div>
+    <h1>Page Not Found</h1>
+    <p>The page you're looking for doesn't exist or may have been moved. Let's get you back on track.</p>
+
+    <div class="actions">
+      <a href="index.html" class="btn btn-primary">Back to Home</a>
+      <a href="index.html#contact" class="btn btn-outline">Contact Us</a>
+    </div>
+
+    <script>
+      const toggle = document.getElementById("darkToggle");
+      const setIcon = dark => {
+        toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        toggle.innerHTML = dark
+          ? '<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" fill="none"/></svg>'
+          : '<svg viewBox="0 0 24 24" focusable="false"><path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+      };
+      if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+      setIcon(document.body.classList.contains("dark"));
+      toggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const dark = document.body.classList.contains("dark");
+        localStorage.setItem("theme", dark ? "dark" : "light");
+        setIcon(dark);
+      });
+    </script>
+  </body>
+</html>

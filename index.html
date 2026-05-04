@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
@@ -9,16 +9,68 @@
     >
     <title>Sachak Data Platform</title>
 
-    <link rel="icon" type="image/svg+xml" href="images/icon/sdp_icon.svg">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sachaks.com/">
+    <meta property="og:title" content="Sachak Data Platform — Data Engineering, Big Data &amp; BI">
+    <meta property="og:description" content="Sachak helps businesses build scalable data platforms, analytics systems, and AI-driven data solutions.">
+    <meta property="og:image" content="https://sachaks.com/assets/images/hero/analytics_and_bi_3.png">
+    <meta property="og:site_name" content="Sachak Data Platform">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sachak Data Platform — Data Engineering, Big Data &amp; BI">
+    <meta name="twitter:description" content="Build scalable data platforms, analytics systems, and AI-driven solutions with Sachak.">
+    <meta name="twitter:image" content="https://sachaks.com/assets/images/hero/analytics_and_bi_3.png">
+
+    <link rel="canonical" href="https://sachaks.com/">
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/icon/sdp_icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <!-- Apply saved theme before page renders to avoid flash -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark-preload");
+          document.addEventListener("DOMContentLoaded", function () {
+            document.body.classList.add("dark");
+            document.documentElement.classList.remove("dark-preload");
+          });
+        }
+      } catch (_) {}
+    </script>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Sachak Data Platform",
+      "url": "https://sachaks.com",
+      "logo": "https://sachaks.com/assets/images/logo/sdp_logo.png",
+      "description": "Sachak helps businesses build scalable data platforms, analytics systems, and AI-driven data solutions.",
+      "telephone": "+85586610966",
+      "email": "info@sachaks.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Phnom Penh",
+        "addressCountry": "KH"
+      },
+      "areaServed": "Worldwide",
+      "serviceType": ["Data Engineering", "Big Data", "Business Intelligence", "Analytics"]
+    }
+    </script>
   </head>
   <body>
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Image Modal -->
     <div id="imageModal" class="image-modal" role="dialog" aria-modal="true" aria-label="Image preview">
       <button class="close-modal" type="button" aria-label="Close image preview">&times;</button>
@@ -39,20 +91,20 @@
       <div class="container nav">
         <!-- Logo -->
         <a href="#home" class="logo" aria-label="Sachak Data Platform home">
-          <img src="images/logo/sdp_logo.png" alt="Sachak Data Platform">
+          <img src="assets/images/logo/sdp_logo.png" alt="Sachak Data Platform">
         </a>
         <!-- Navigation -->
         <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
 
           <!-- Mobile drawer header (hidden on desktop) -->
           <div class="nav-mobile-header">
-            <img src="images/logo/sdp_logo.png" alt="Sachak" class="nav-mobile-logo">
-            <button class="nav-close" id="navClose" type="button" aria-label="Close menu">
+            <img src="assets/images/logo/sdp_logo.png" alt="Sachak" class="nav-mobile-logo">
+            <button class="nav-close" id="navClose" type="button" aria-label="Close menu" onclick="closeNav()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
 
-          <a href="#about">
+          <a href="#about" onclick="closeNav()">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </span>
@@ -60,40 +112,40 @@
           </a>
 
           <div class="nav-item has-submenu">
-            <a href="#services" class="nav-parent">
+            <a href="#services" class="nav-parent" onclick="closeNav()">
               <span class="nav-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
               </span>
-              Solutions<span class="dropdown-icon">▼</span>
+              Solutions<span class="dropdown-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </a>
             <div class="submenu" aria-label="Solutions submenu">
-              <a href="#services">Our Services</a>
-              <a href="#delivery-standard">Delivery Standard</a>
+              <a href="#services" onclick="closeNav()">Our Services</a>
+              <a href="#delivery-standard" onclick="closeNav()">Delivery Standard</a>
             </div>
           </div>
 
           <div class="nav-item has-submenu">
-            <a href="#usecases" class="nav-parent">
+            <a href="#usecases" class="nav-parent" onclick="closeNav()">
               <span class="nav-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               </span>
-              Use Cases<span class="dropdown-icon">▼</span>
+              Use Cases<span class="dropdown-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </a>
             <div class="submenu" aria-label="Use cases submenu">
-              <a href="usecases/banking.html">Banking &amp; Finance</a>
-              <a href="usecases/insurance.html">Insurance</a>
-              <a href="usecases/telecom.html">Telecom</a>
+              <a href="use-cases/banking.html" onclick="closeNav()">Banking &amp; Finance</a>
+              <a href="use-cases/insurance.html" onclick="closeNav()">Insurance</a>
+              <a href="use-cases/telecom.html" onclick="closeNav()">Telecom</a>
             </div>
           </div>
 
-          <a href="#architecture">
+          <a href="#architecture" onclick="closeNav()">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
             </span>
             Architecture
           </a>
 
-          <a href="#contact">
+          <a href="#contact" onclick="closeNav()">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             </span>
@@ -102,7 +154,8 @@
 
         </nav>
         <div class="nav-actions">
-          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode"
+            onclick="document.body.classList.toggle('dark');try{localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}">
             <span class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false">
                 <path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"></path>
@@ -116,6 +169,7 @@
             aria-label="Open menu"
             aria-expanded="false"
             aria-controls="navLinks"
+            onclick="this.classList.contains('active') ? closeNav() : openNav()"
           >
             <span></span>
             <span></span>
@@ -125,6 +179,46 @@
       </div>
     </header>
     
+    <!-- Nav overlay (static so it works without main.js) -->
+    <div id="navOverlay" onclick="closeNav()"></div>
+
+    <!-- Inline nav + FAQ handlers — no dependency on main.js -->
+    <script>
+      function openNav() {
+        var h = document.getElementById('hamburger');
+        var n = document.getElementById('navLinks');
+        var o = document.getElementById('navOverlay');
+        if (h) { h.classList.add('active'); h.setAttribute('aria-expanded','true'); }
+        if (n) n.classList.add('active');
+        if (o) o.classList.add('active');
+        document.body.classList.add('nav-open');
+      }
+      function closeNav() {
+        var h = document.getElementById('hamburger');
+        var n = document.getElementById('navLinks');
+        var o = document.getElementById('navOverlay');
+        if (h) { h.classList.remove('active'); h.setAttribute('aria-expanded','false'); }
+        if (n) n.classList.remove('active');
+        if (o) o.classList.remove('active');
+        document.body.classList.remove('nav-open');
+      }
+      function toggleFaq(btn) {
+        var answer = btn.nextElementSibling;
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.faq-question').forEach(function(q) {
+          q.setAttribute('aria-expanded','false');
+          if (q.nextElementSibling) q.nextElementSibling.classList.remove('open');
+        });
+        if (!isOpen) {
+          btn.setAttribute('aria-expanded','true');
+          if (answer) answer.classList.add('open');
+        }
+      }
+    </script>
+
+    <!-- Skip target -->
+    <span id="main-content" tabindex="-1" aria-hidden="true"></span>
+
     <!-- Hero -->
     <section id="home" class="hero">
       <div class="container hero-grid">
@@ -140,7 +234,7 @@
           </div>
         </div>
         <div class="hero-visual" id="heroVisual">
-          <img src="images/hero/analytics_and_bi_3.png" alt="Analytics dashboard" class="hero-image">
+          <img src="assets/images/hero/analytics_and_bi_3.png" alt="Analytics dashboard" class="hero-image">
         </div>
       </div>
     </section>
@@ -163,15 +257,15 @@
         <!-- Cards -->
         <div class="about-cards-premium">
           <div class="image-hover">
-            <img src="images/about/vision.png" alt="Vision">
+            <img src="assets/images/about/vision.png" alt="Vision" loading="lazy">
           </div>
 
           <div class="image-hover">
-            <img src="images/about/mission.png" alt="Mission">
+            <img src="assets/images/about/mission.png" alt="Mission" loading="lazy">
           </div>
 
           <div class="image-hover">
-            <img src="images/about/core_value.png" alt="Core Values">
+            <img src="assets/images/about/core_value.png" alt="Core Values" loading="lazy">
           </div>
         </div>
       </div>
@@ -216,12 +310,12 @@
         <div class="insight-heading">
           <p class="section-kicker">Our Services</p>
           <h2>What We Build for You</h2>
-          <p>From data engineering to big data platforms and BI &amp; analytics — we design and deliver production-ready data systems tailored to your business.</p>
+          <p>From data engineering to big data platforms and BI &amp; analytics � we design and deliver production-ready data systems tailored to your business.</p>
         </div>
         <div class="grid">
-          <a href="services/data_engineering.html" class="service-link">
+          <a href="services/data-engineering.html" class="service-link">
             <div class="card service-card">
-              <img src="services/images/data_engineering.png" alt="Data Engineering">
+              <img src="services/images/data_engineering.png" alt="Data Engineering" loading="lazy">
               <div class="card-overlay">
                   <h3>Sachak Data Engineering</h3>
                   <p>Build reliable data pipelines that power analytics and drive decisions.</p>
@@ -230,9 +324,9 @@
             </div>
           </a>
 
-          <a href="services/big_data.html" class="service-link">
+          <a href="services/big-data.html" class="service-link">
             <div class="card service-card">
-              <img src="services/images/big_data.png" alt="Big Data">
+              <img src="services/images/big_data.png" alt="Big Data" loading="lazy">
               <div class="card-overlay">
                   <h3>Sachak Big Data</h3>
                   <p>Process, store, analyze, and deliver value from high-volume data.</p>
@@ -241,9 +335,9 @@
             </div>
           </a>
 
-          <a href="services/bi_analytics.html" class="service-link">
+          <a href="services/bi-analytics.html" class="service-link">
             <div class="card service-card">
-              <img src="services/images/analytics_and_bi.png" alt="Analytics">
+              <img src="services/images/analytics_and_bi.png" alt="Analytics" loading="lazy">
               <div class="card-overlay">
                   <h3>Sachak BI &amp; Analytics</h3>
                   <p>Turn data into insights, improve performance, and make better decisions.</p>
@@ -307,9 +401,9 @@
         </div>
         <div class="grid">
 
-          <a href="usecases/banking.html" class="usecase-link">
+          <a href="use-cases/banking.html" class="usecase-link">
             <div class="card usecase-card">
-              <img src="usecases/images/banking_industry.png" alt="Banking Industry">
+              <img src="use-cases/images/banking_industry.png" alt="Banking Industry" loading="lazy">
               <div class="usecase-overlay">
                 <h3>Banking Industry</h3>
                 <p>Fraud detection, risk analytics, and real-time monitoring</p>
@@ -318,9 +412,9 @@
             </div>
           </a>
 
-          <a href="usecases/insurance.html" class="usecase-link">
+          <a href="use-cases/insurance.html" class="usecase-link">
             <div class="card usecase-card">
-              <img src="usecases/images/insurance_industry.png" alt="Insurance Industry">
+              <img src="use-cases/images/insurance_industry.png" alt="Insurance Industry" loading="lazy">
               <div class="usecase-overlay">
                 <h3>Insurance Industry</h3>
                 <p>Claims analytics, customer segmentation, and risk scoring.</p>
@@ -329,9 +423,9 @@
             </div>
           </a>
 
-          <a href="usecases/telecom.html" class="usecase-link">
+          <a href="use-cases/telecom.html" class="usecase-link">
             <div class="card usecase-card">
-              <img src="usecases/images/telecom_idustry.png" alt="Telecom Industry">
+              <img src="use-cases/images/telecom-industry.png" alt="Telecom Industry" loading="lazy">
               <div class="usecase-overlay">
                 <h3>Telecom Industry</h3>
                 <p>Churn prediction, network monitoring, and service analytics.</p>
@@ -357,8 +451,9 @@
         <img
           id="archImage"
           class="arch-diagram"
-          src="architecture/images/platform_ecosystem.png"
+          src="assets/images/architecture/platform_ecosystem.png"
           alt="Data platform ecosystem architecture diagram"
+          loading="lazy"
         >
         <button
           class="hotspot hotspot-streaming"
@@ -433,7 +528,7 @@
         <div class="insight-heading">
           <p class="section-kicker">Technology Stack</p>
           <h2>Built on Industry-Leading Tools</h2>
-          <p>We work across the modern data ecosystem — from ingestion and processing to analytics, governance, and AI.</p>
+          <p>We work across the modern data ecosystem � from ingestion and processing to analytics, governance, and AI.</p>
         </div>
         <div class="tech-scroll">
 
@@ -444,7 +539,7 @@
               <!-- Great Expectations -->
               <a href="https://greatexpectations.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/great_expectation.svg" alt="" loading="lazy">
+                  <img src="assets/icons/great_expectation.svg" alt="" loading="lazy">
                   <p>Great Expectations</p>
                 </div>
               </a>
@@ -452,7 +547,7 @@
               <!-- Hudi -->
               <a href="https://hudi.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/apache_hudi.svg" alt="" loading="lazy">
+                  <img src="assets/icons/apache_hudi.svg" alt="" loading="lazy">
                   <p>Hudi</p>
                 </div>
               </a>
@@ -460,7 +555,7 @@
               <!-- Redash -->
               <a href="https://redash.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/redashio.svg" alt="" loading="lazy">
+                  <img src="assets/icons/redashio.svg" alt="" loading="lazy">
                   <p>Redash</p>
                 </div>
               </a>
@@ -468,7 +563,7 @@
               <!-- Data Studio -->
               <a href="https://datastudio.google.com/navigation/reporting" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/looker.svg" alt="" loading="lazy">
+                  <img src="assets/icons/looker.svg" alt="" loading="lazy">
                   <p>Data Studio</p>
                 </div>
               </a>
@@ -476,7 +571,7 @@
               <!-- Gemma -->
               <a href="https://deepmind.google/models/gemma/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/gemma.svg" alt="" loading="lazy">
+                  <img src="assets/icons/gemma.svg" alt="" loading="lazy">
                   <p>Gemma</p>
                 </div>
               </a>
@@ -484,7 +579,7 @@
               <!-- Mistral AI -->
               <a href="https://mistral.ai/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/mistral_ai.svg" alt="" loading="lazy">
+                  <img src="assets/icons/mistral_ai.svg" alt="" loading="lazy">
                   <p>Mistral AI</p>
                 </div>
               </a>
@@ -492,7 +587,7 @@
               <!-- Apache Iceberg -->
               <a href="https://iceberg.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/apache_iceberg.svg" alt="" loading="lazy">
+                  <img src="assets/icons/apache_iceberg.svg" alt="" loading="lazy">
                   <p>Iceberg</p>
                 </div>
               </a>
@@ -500,7 +595,7 @@
               <!-- DataHub -->
               <a href="https://datahub.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/datahub.svg" alt="" loading="lazy">
+                  <img src="assets/icons/datahub.svg" alt="" loading="lazy">
                   <p>DataHub</p>
                 </div>
               </a>
@@ -508,7 +603,7 @@
               <!-- Graylog -->
               <a href="https://graylog.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/graylog.svg" alt="" loading="lazy">
+                  <img src="assets/icons/graylog.svg" alt="" loading="lazy">
                   <p>Graylog</p>
                 </div>
               </a>
@@ -516,7 +611,7 @@
               <!-- Delta Lake -->
               <a href="https://delta.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/delta_lake.svg" alt="" loading="lazy">
+                  <img src="assets/icons/delta_lake.svg" alt="" loading="lazy">
                   <p>Delta Lake</p>
                 </div>
               </a>
@@ -524,7 +619,7 @@
               <!-- Cassandra -->
               <a href="https://cassandra.apache.org/_/index.html" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_cassandra.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_cassandra.svg" alt="" loading="lazy">
                     <p>Cassandra</p>
                   </div>
               </a>
@@ -532,7 +627,7 @@
               <!-- Debezium -->
               <a href="https://debezium.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/debeziumio.svg" alt="" loading="lazy">
+                    <img src="assets/icons/debeziumio.svg" alt="" loading="lazy">
                     <p>Debezium</p>
                   </div>
               </a>
@@ -540,7 +635,7 @@
               <!-- Hadoop -->
               <a href="https://hadoop.apache.org/" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_hadoop.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_hadoop.svg" alt="" loading="lazy">
                     <p>Hadoop</p>
                   </div>
               </a>
@@ -548,7 +643,7 @@
               <!-- PostgreSQL -->
               <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/postgresql.svg" alt="" loading="lazy">
+                    <img src="assets/icons/postgresql.svg" alt="" loading="lazy">
                     <p>PostgreSQL</p>
                   </div>
               </a>
@@ -556,7 +651,7 @@
               <!-- Kafka -->
               <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_kafka.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_kafka.svg" alt="" loading="lazy">
                     <p>Kafka</p>
                   </div>
               </a>
@@ -564,7 +659,7 @@
               <!-- Spark -->
               <a href="https://spark.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_spark.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_spark.svg" alt="" loading="lazy">
                     <p>Spark</p>
                   </div>
               </a>
@@ -572,7 +667,7 @@
               <!-- HBase -->
               <a href="https://hbase.apache.org/" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_hbase.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_hbase.svg" alt="" loading="lazy">
                     <p>HBase</p>
                   </div>
               </a>
@@ -580,7 +675,7 @@
               <!-- Flink -->
               <a href="https://flink.apache.org/" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_flink.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_flink.svg" alt="" loading="lazy">
                     <p>Flink</p>
                   </div>
               </a>
@@ -588,7 +683,7 @@
               <!-- NiFi -->
               <a href="https://nifi.apache.org/" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_nifi.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_nifi.svg" alt="" loading="lazy">
                     <p>NiFi</p>
                   </div>
               </a>
@@ -596,7 +691,7 @@
               <!-- Trino -->
               <a href="https://trino.io/" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/trino.svg" alt="" loading="lazy">
+                    <img src="assets/icons/trino.svg" alt="" loading="lazy">
                     <p>Trino</p>
                   </div>
               </a>
@@ -604,7 +699,7 @@
               <!-- MinIO -->
               <a href="https://www.min.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/minio.svg" alt="" loading="lazy">
+                  <img src="assets/icons/minio.svg" alt="" loading="lazy">
                   <p>MinIO</p>
                 </div>
               </a>
@@ -612,7 +707,7 @@
               <!-- Github -->
               <a href="https://github.com/" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/github.svg" alt="" loading="lazy">
+                    <img src="assets/icons/github.svg" alt="" loading="lazy">
                     <p>Github</p>
                   </div>
               </a>
@@ -620,7 +715,7 @@
               <!-- ClickHouse -->
               <a href="https://clickhouse.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/clickhouse.svg" alt="" loading="lazy">
+                  <img src="assets/icons/clickhouse.svg" alt="" loading="lazy">
                   <p>ClickHouse</p>
                 </div>
               </a>           
@@ -634,7 +729,7 @@
               <!-- DuckDB -->
               <a href="https://duckdb.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/duckdb.svg" alt="" loading="lazy">
+                  <img src="assets/icons/duckdb.svg" alt="" loading="lazy">
                   <p>DuckDB</p>
                 </div>
               </a>
@@ -642,7 +737,7 @@
               <!-- Druid -->
               <a href="https://druid.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/apache_druid.svg" alt="" loading="lazy">
+                  <img src="assets/icons/apache_druid.svg" alt="" loading="lazy">
                   <p>Druid</p>
                 </div>
               </a>
@@ -650,7 +745,7 @@
               <!-- Griffin -->
               <a href="https://griffin.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/griffin.svg" alt="" loading="lazy">
+                  <img src="assets/icons/griffin.svg" alt="" loading="lazy">
                   <p>Griffin</p>
                 </div>
               </a>
@@ -658,7 +753,7 @@
               <!-- Avro -->
               <a href="https://avro.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/apache_avro.svg" alt="" loading="lazy">
+                  <img src="assets/icons/apache_avro.svg" alt="" loading="lazy">
                   <p>Avro</p>
                 </div>
               </a>
@@ -666,7 +761,7 @@
               <!-- Zeppelin -->
               <a href="https://zeppelin.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/zeppelin.svg" alt="" loading="lazy">
+                  <img src="assets/icons/zeppelin.svg" alt="" loading="lazy">
                   <p>Zeppelin</p>
                 </div>
               </a>
@@ -674,7 +769,7 @@
               <!-- Amundsen -->
               <a href="https://www.amundsen.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/amundsen.svg" alt="" loading="lazy">
+                  <img src="assets/icons/amundsen.svg" alt="" loading="lazy">
                   <p>Amundsen</p>
                 </div>
               </a>
@@ -682,7 +777,7 @@
               <!-- Atlas -->
               <a href="https://atlas.apache.org" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_atlas.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_atlas.svg" alt="" loading="lazy">
                     <p>Atlas</p>
                   </div>
               </a>
@@ -690,7 +785,7 @@
               <!-- Ranger -->
               <a href="https://ranger.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_ranger.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_ranger.svg" alt="" loading="lazy">
                     <p>Ranger</p>
                   </div>
               </a>
@@ -698,7 +793,7 @@
               <!-- Hive -->
               <a href="https://hive.apache.org/" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_hive.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_hive.svg" alt="" loading="lazy">
                     <p>Hive</p>
                   </div>
               </a>
@@ -706,7 +801,7 @@
               <!-- Impala -->
               <a href="https://impala.apache.org/" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_impala.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_impala.svg" alt="" loading="lazy">
                     <p>Impala</p>
                   </div>
               </a>
@@ -714,7 +809,7 @@
               <!-- Superset -->
               <a href="https://superset.apache.org/" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_superset.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_superset.svg" alt="" loading="lazy">
                     <p>Superset</p>
                   </div>
               </a>
@@ -722,7 +817,7 @@
               <!-- OpenSearch -->
               <a href="https://opensearch.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/opensearch.svg" alt="" loading="lazy">
+                  <img src="assets/icons/opensearch.svg" alt="" loading="lazy">
                   <p>OpenSearch</p>
                 </div>
               </a>
@@ -730,7 +825,7 @@
               <!-- Jupyter Notebook -->
               <a href="https://jupyter.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/jupyter.svg" alt="" loading="lazy">
+                  <img src="assets/icons/jupyter.svg" alt="" loading="lazy">
                   <p>Notebook</p>
                 </div>
               </a>
@@ -738,7 +833,7 @@
               <!-- Python -->
               <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/python.svg" alt="" loading="lazy">
+                  <img src="assets/icons/python.svg" alt="" loading="lazy">
                   <p>Python</p>
                 </div>
               </a>
@@ -746,7 +841,7 @@
               <!-- Streamlit -->
               <a href="https://streamlit.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/streamlit.svg" alt="" loading="lazy">
+                  <img src="assets/icons/streamlit.svg" alt="" loading="lazy">
                   <p>Streamlit</p>
                 </div>
               </a>
@@ -754,7 +849,7 @@
               <!-- Gradio -->
               <a href="https://www.gradio.app/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/gradio.svg" alt="" loading="lazy">
+                  <img src="assets/icons/gradio.svg" alt="" loading="lazy">
                   <p>Gradio</p>
                 </div>
               </a>
@@ -762,7 +857,7 @@
               <!-- Hugging Face -->
               <a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/huggingface.svg" alt="" loading="lazy">
+                  <img src="assets/icons/huggingface.svg" alt="" loading="lazy">
                   <p>Hugging Face</p>
                 </div>
               </a>
@@ -770,7 +865,7 @@
               <!-- FastAPI -->
               <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/fastapi.svg" alt="" loading="lazy">
+                  <img src="assets/icons/fastapi.svg" alt="" loading="lazy">
                   <p>FastAPI</p>
                 </div>
               </a>
@@ -778,7 +873,7 @@
               <!-- Postman -->
               <a href="https://www.postman.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/postman.svg" alt="" loading="lazy">
+                  <img src="assets/icons/postman.svg" alt="" loading="lazy">
                   <p>Postman</p>
                 </div>
               </a>
@@ -786,7 +881,7 @@
               <!-- Pandas -->
               <a href="https://pandas.pydata.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/pandas.svg" alt="" loading="lazy">
+                  <img src="assets/icons/pandas.svg" alt="" loading="lazy">
                   <p>Pandas</p>
                 </div>
               </a>
@@ -794,7 +889,7 @@
               <!-- Matplotlib -->
               <a href="https://matplotlib.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/matplotlib.svg" alt="" loading="lazy">
+                  <img src="assets/icons/matplotlib.svg" alt="" loading="lazy">
                   <p>Matplotlib</p>
                 </div>
               </a>
@@ -802,7 +897,7 @@
               <!-- Numpy -->
               <a href="https://numpy.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/numpy.svg" alt="" loading="lazy">
+                  <img src="assets/icons/numpy.svg" alt="" loading="lazy">
                   <p>Numpy</p>
                 </div>
               </a>
@@ -810,7 +905,7 @@
               <!-- DVC -->
               <a href="https://dvc.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/dvc.svg" alt="" loading="lazy">
+                  <img src="assets/icons/dvc.svg" alt="" loading="lazy">
                   <p>DVC</p>
                 </div>
               </a>
@@ -824,7 +919,7 @@
               <!-- Pinot -->
               <a href="https://prestodb.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/prestodb.svg" alt="" loading="lazy">
+                  <img src="assets/icons/prestodb.svg" alt="" loading="lazy">
                   <p>PrestoDB</p>
                 </div>
               </a>
@@ -832,7 +927,7 @@
               <!-- Pinot -->
               <a href="https://pinot.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/apache_pinot.svg" alt="" loading="lazy">
+                  <img src="assets/icons/apache_pinot.svg" alt="" loading="lazy">
                   <p>Pinot</p>
                 </div>
               </a>
@@ -840,7 +935,7 @@
               <!-- Metabase -->
               <a href="https://www.metabase.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/metabase.svg" alt="" loading="lazy">
+                  <img src="assets/icons/metabase.svg" alt="" loading="lazy">
                   <p>Metabase</p>
                 </div>
               </a>
@@ -848,7 +943,7 @@
               <!-- Parquet -->
               <a href="https://parquet.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/apache_parquet.svg" alt="" loading="lazy">
+                  <img src="assets/icons/apache_parquet.svg" alt="" loading="lazy">
                   <p>Parquet</p>
                 </div>
               </a>
@@ -856,7 +951,7 @@
               <!-- Flowise -->
               <a href="https://flowiseai.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/flowise.svg" alt="" loading="lazy">
+                  <img src="assets/icons/flowise.svg" alt="" loading="lazy">
                   <p>Flowise</p>
                 </div>
               </a>
@@ -864,7 +959,7 @@
               <!-- Dbeaver -->
               <a href="https://dbeaver.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/dbeaver.svg" alt="" loading="lazy">
+                  <img src="assets/icons/dbeaver.svg" alt="" loading="lazy">
                   <p>Dbeaver</p>
                 </div>
               </a>
@@ -872,7 +967,7 @@
               <!-- dbtLabs -->
               <a href="https://www.dbtlabs.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/dbtlabs.svg" alt="" loading="lazy">
+                  <img src="assets/icons/dbtlabs.svg" alt="" loading="lazy">
                   <p>dbtLabs</p>
                 </div>
               </a>
@@ -880,7 +975,7 @@
               <!-- Llama -->
               <a href="https://www.llama.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/llama.svg" alt="" loading="lazy">
+                  <img src="assets/icons/llama.svg" alt="" loading="lazy">
                   <p>Llama</p>
                 </div>
               </a>
@@ -888,7 +983,7 @@
               <!-- Rocky Linux -->
               <a href="https://rockylinux.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/rocky_linux.svg" alt="" loading="lazy">
+                  <img src="assets/icons/rocky_linux.svg" alt="" loading="lazy">
                   <p>Rocky Linux</p>
                 </div>
               </a>
@@ -896,7 +991,7 @@
               <!-- TensorFlow -->
               <a href="https://www.tensorflow.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/tensorflow.svg" alt="" loading="lazy">
+                  <img src="assets/icons/tensorflow.svg" alt="" loading="lazy">
                   <p>TensorFlow</p>
                 </div>
               </a>
@@ -904,7 +999,7 @@
               <!-- Zookeeper -->
               <a href="https://zookeeper.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_zookeeper.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_zookeeper.svg" alt="" loading="lazy">
                     <p>Zookeeper</p>
                   </div>
               </a>
@@ -912,7 +1007,7 @@
               <!-- KNIME -->
               <a href="https://www.knime.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/knime.svg" alt="" loading="lazy">
+                    <img src="assets/icons/knime.svg" alt="" loading="lazy">
                     <p>KNIME</p>
                   </div>
               </a>
@@ -920,7 +1015,7 @@
               <!-- mlflow -->
               <a href="https://mlflow.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/mlflow.svg" alt="" loading="lazy">
+                    <img src="assets/icons/mlflow.svg" alt="" loading="lazy">
                     <p>mlflow</p>
                   </div>
               </a>
@@ -928,7 +1023,7 @@
               <!-- Docker -->
               <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/docker.svg" alt="" loading="lazy">
+                    <img src="assets/icons/docker.svg" alt="" loading="lazy">
                     <p>Docker</p>
                   </div>
               </a>
@@ -936,7 +1031,7 @@
               <!-- Kubernetes -->
               <a href="https://kubernetes.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/kubernetes.svg" alt="" loading="lazy">
+                    <img src="assets/icons/kubernetes.svg" alt="" loading="lazy">
                     <p>Kubernetes</p>
                   </div>
               </a>
@@ -944,7 +1039,7 @@
               <!-- Grafana -->
               <a href="https://grafana.com/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/grafana.svg" alt="" loading="lazy">
+                    <img src="assets/icons/grafana.svg" alt="" loading="lazy">
                     <p>Grafana</p>
                   </div>
               </a>
@@ -952,7 +1047,7 @@
               <!-- Prometheus -->
               <a href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/prometheus.svg" alt="" loading="lazy">
+                    <img src="assets/icons/prometheus.svg" alt="" loading="lazy">
                     <p>Prometheus</p>
                   </div>
               </a>
@@ -960,7 +1055,7 @@
               <!-- Ambari -->
               <a href="https://ambari.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_ambari.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_ambari.svg" alt="" loading="lazy">
                     <p>Ambari</p>
                   </div>
               </a>
@@ -968,7 +1063,7 @@
               <!-- Ozone -->
               <a href="https://ozone.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_ozone.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_ozone.svg" alt="" loading="lazy">
                     <p>Ozone</p>
                   </div>
               </a>
@@ -976,7 +1071,7 @@
               <!-- Airflow -->
               <a href="https://airflow.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                   <div class="tech-card">
-                    <img src="technology/apache_airflow.svg" alt="" loading="lazy">
+                    <img src="assets/icons/apache_airflow.svg" alt="" loading="lazy">
                     <p>Airflow</p>
                   </div>
               </a>
@@ -984,7 +1079,7 @@
               <!-- Scikit Learn -->
               <a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/scikit_learn.svg" alt="" loading="lazy">
+                  <img src="assets/icons/scikit_learn.svg" alt="" loading="lazy">
                   <p>Scikit Learn</p>
                 </div>
               </a>
@@ -992,13 +1087,353 @@
               <!-- PyTorch -->
               <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer" class="tech-link">
                 <div class="tech-card">
-                  <img src="technology/pytorch.svg" alt="" loading="lazy">
+                  <img src="assets/icons/pytorch.svg" alt="" loading="lazy">
                   <p>PyTorch</p>
                 </div>
               </a>            
             </div>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials
+    <section id="testimonials" class="section-light testimonials-section">
+      <div class="container">
+        <div class="testimonials-header fade-in">
+          <p class="section-kicker">Client Stories</p>
+          <h2>What Our Clients Say</h2>
+          <p class="section-sub">Trusted by data teams across banking, insurance, and telecom.</p>
+        </div>
+        <div class="testimonials-grid fade-in">
+          <div class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>
+              "Sachak transformed how our risk team consumes data. We went from weekly batch reports to live dashboards in under three months — the platform is rock-solid."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">BF</div>
+              <div>
+                <strong>Head of Risk Analytics</strong>
+                <span>Banking &amp; Finance Sector</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>
+              "The data engineering team built a claims-processing pipeline that cut our reconciliation time by 60%. Their delivery standard is exceptional — on time, on budget."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">IN</div>
+              <div>
+                <strong>CTO</strong>
+                <span>Insurance Industry</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>
+              "We needed a unified view of 20M+ subscribers across multiple systems. Sachak delivered a scalable lakehouse architecture that our BI team now relies on daily."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">TC</div>
+              <div>
+                <strong>VP of Data &amp; Insights</strong>
+                <span>Telecommunications</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="faq-header">
+          <p class="section-kicker">FAQ</p>
+          <h2>Frequently Asked Questions</h2>
+          <p class="section-sub">Everything you need to know before engaging with us.</p>
+        </div>
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              What industries do you serve?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>We primarily serve Banking &amp; Finance, Insurance, and Telecommunications. Our data platform expertise applies to any data-intensive industry — retail, healthcare, and logistics clients have also benefited from our solutions.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              How long does a typical engagement take?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Project timelines vary by scope. A focused data engineering pipeline typically takes 6–12 weeks. A full lakehouse or BI platform build runs 3–6 months. We provide a detailed delivery roadmap during your free consultation.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              Do you work with cloud-based or on-premise systems?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Both. We have deep experience with cloud-native architectures (AWS, GCP, Azure) as well as on-premise and hybrid deployments using open-source technologies like Apache Hadoop, Spark, and Kafka.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              What does the free consultation include?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Our free consultation is a 45–60 minute session where we review your current data landscape, identify pain points, and outline a proposed architecture and roadmap. There is no obligation to proceed.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              Can Sachak upskill our in-house team?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Knowledge transfer is a core part of our delivery standard. We document all implementations, run hands-on sessions with your team, and can provide ongoing mentoring and coaching after project completion.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              How do you ensure data security and compliance?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>We follow industry best practices for data security including role-based access control (RBAC), encryption at rest and in transit, audit logging via Apache Ranger/Atlas, and GDPR-aligned data governance policies.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              What is your pricing model?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>We offer both fixed-price project engagements and time-and-materials contracts. Retainer-based support packages are also available for ongoing platform maintenance. Pricing is scoped after the free consultation.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"What industries do you serve?","acceptedAnswer":{"@type":"Answer","text":"We primarily serve Banking & Finance, Insurance, and Telecommunications."}},
+        {"@type":"Question","name":"How long does a typical engagement take?","acceptedAnswer":{"@type":"Answer","text":"A focused data engineering pipeline typically takes 6–12 weeks. A full lakehouse or BI platform build runs 3–6 months."}},
+        {"@type":"Question","name":"Do you work with cloud-based or on-premise systems?","acceptedAnswer":{"@type":"Answer","text":"Both. We support cloud-native (AWS, GCP, Azure) and on-premise/hybrid deployments."}},
+        {"@type":"Question","name":"What does the free consultation include?","acceptedAnswer":{"@type":"Answer","text":"A 45–60 minute session reviewing your data landscape, identifying pain points, and outlining a proposed architecture and roadmap."}},
+        {"@type":"Question","name":"Can Sachak upskill our in-house team?","acceptedAnswer":{"@type":"Answer","text":"Yes. Knowledge transfer and documentation are core parts of our delivery standard."}},
+        {"@type":"Question","name":"How do you ensure data security and compliance?","acceptedAnswer":{"@type":"Answer","text":"We implement RBAC, encryption at rest and in transit, audit logging, and GDPR-aligned governance policies."}},
+        {"@type":"Question","name":"What is your pricing model?","acceptedAnswer":{"@type":"Answer","text":"We offer fixed-price, time-and-materials, and retainer-based support packages scoped after the free consultation."}}
+      ]
+    }
+    </script>
+
+    <!-- Contact Form -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-inner">
+          <div class="contact-info">
+            <p class="section-kicker">Get In Touch</p>
+            <h2>Book Your Free Consultation</h2>
+            <p>Tell us about your data challenges. We'll respond within one business day.</p>
+            <ul class="contact-details">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <a href="mailto:info@sachaks.com">info@sachaks.com</a>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.64 3.32 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.61a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="tel:+85586610966">+855 86 610 966</a>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Phnom Penh, Cambodia
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-wrapper">
+            <form
+              id="consultationForm"
+              name="consultation"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              class="contact-form"
+              novalidate
+            >
+              <input type="hidden" name="form-name" value="consultation">
+              <p class="hidden-field">
+                <label>Don't fill this out: <input name="bot-field"></label>
+              </p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name">Full Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="cf-name" name="name" placeholder="Jane Smith" required autocomplete="name">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="form-group">
+                  <label for="cf-email">Work Email <span aria-hidden="true">*</span></label>
+                  <input type="email" id="cf-email" name="email" placeholder="jane@company.com" required autocomplete="email">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cf-company">Company</label>
+                <input type="text" id="cf-company" name="company" placeholder="Your Company" autocomplete="organization">
+              </div>
+
+              <div class="form-group">
+                <label for="cf-service">Service of Interest</label>
+                <select id="cf-service" name="service">
+                  <option value="">Select a service…</option>
+                  <option value="data-engineering">Data Engineering</option>
+                  <option value="big-data">Big Data Platform</option>
+                  <option value="bi-analytics">BI &amp; Analytics</option>
+                  <option value="other">Other / Not Sure</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="cf-message">Tell Us About Your Challenge <span aria-hidden="true">*</span></label>
+                <textarea id="cf-message" name="message" rows="4" placeholder="Describe your data challenge or goals…" required></textarea>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-footer-row">
+                <button type="submit" class="btn-submit" id="btnSubmitForm">
+                  Send Message
+                  <svg class="submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <p class="form-privacy-note">Your data is stored securely. <a href="privacy.html">Privacy Statement</a>.</p>
+              </div>
+            </form>
+
+            <!-- Inline form handler — no dependency on main.js -->
+            <script>
+            (function() {
+              var form = document.getElementById('consultationForm');
+              if (!form) return;
+
+              function getField(name) { return form.querySelector('[name="' + name + '"]'); }
+
+              function showError(field, msg) {
+                field.classList.toggle('invalid', !!msg);
+                var el = field.parentElement.querySelector('.field-error');
+                if (el) el.textContent = msg;
+              }
+
+              function validate() {
+                var ok = true;
+                var name    = getField('name');
+                var email   = getField('email');
+                var message = getField('message');
+                if (!name.value.trim())    { showError(name, 'Full name is required.'); ok = false; }
+                else showError(name, '');
+                if (!email.value.trim())   { showError(email, 'Email is required.'); ok = false; }
+                else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))
+                  { showError(email, 'Enter a valid email address.'); ok = false; }
+                else showError(email, '');
+                if (!message.value.trim()) { showError(message, 'Please describe your challenge.'); ok = false; }
+                else showError(message, '');
+                return ok;
+              }
+
+              form.querySelectorAll('input, textarea').forEach(function(el) {
+                el.addEventListener('input', function() { showError(el, ''); });
+              });
+
+              function showSuccessToast() {
+                var old = document.getElementById('formToast');
+                if (old) old.remove();
+                var toast = document.createElement('div');
+                toast.id = 'formToast';
+                toast.className = 'form-toast';
+                toast.setAttribute('role', 'alert');
+                toast.innerHTML =
+                  '<div class="form-toast-icon" aria-hidden="true">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+                      '<circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>' +
+                    '</svg></div>' +
+                  '<div class="form-toast-body"><strong>Message sent!</strong>' +
+                    '<span>We\'ll be in touch within one business day.</span></div>' +
+                  '<button class="form-toast-close" type="button" aria-label="Close">&times;</button>' +
+                  '<div class="form-toast-bar"></div>';
+                document.body.appendChild(toast);
+                requestAnimationFrame(function() {
+                  requestAnimationFrame(function() { toast.classList.add('show'); });
+                });
+                var timer = setTimeout(function() { dismiss(toast); }, 5000);
+                toast.querySelector('.form-toast-close').addEventListener('click', function() {
+                  clearTimeout(timer); dismiss(toast);
+                });
+              }
+
+              function dismiss(toast) {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(function() { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 380);
+              }
+
+              form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!validate()) return;
+
+                var btn = document.getElementById('btnSubmitForm');
+                if (btn) btn.classList.add('loading');
+
+                var entry = {
+                  timestamp: new Date().toISOString(),
+                  name:    getField('name').value.trim(),
+                  email:   getField('email').value.trim(),
+                  company: getField('company').value.trim(),
+                  service: getField('service').value,
+                  message: getField('message').value.trim()
+                };
+
+                var done = function() {
+                  if (btn) btn.classList.remove('loading');
+                  form.reset();
+                  showSuccessToast();
+                };
+
+                fetch('/submit', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(entry)
+                }).then(done, done);
+              });
+            })();
+            </script>
+
+          </div>
         </div>
       </div>
     </section>
@@ -1011,7 +1446,7 @@
             <h2>Ready to Unlock Your Data Potential?</h2>
             <p>Build scalable data platforms, real-time analytics, and AI-driven solutions with Sachak.</p>
             <div class="cta-buttons">
-                <a class="btn btn-primary" href="#contact">Book Free Consultation</a>
+                <a class="btn btn-primary" href="mailto:info@sachaks.com">Book Free Consultation</a>
                 <a class="btn btn-outline" href="#services">View Solutions</a>
             </div>
           </div>
@@ -1020,11 +1455,28 @@
     </section>
     
     <!-- Footer -->
-    <footer id="contact" class="footer">
+    <footer class="footer">
       <div class="container footer-grid">
         <div class="footer-col">
           <h3>Sachak</h3>
           <p>Data Platform &amp; BI Solutions for modern businesses.</p>
+          <div class="footer-social" aria-label="Social links">
+            <a href="https://www.linkedin.com/company/sachak-data-platform/" target="_blank" rel="noopener noreferrer" aria-label="Sachak on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/Sachak-Data-Platform" target="_blank" rel="noopener noreferrer" aria-label="Sachak on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@sachak-data-platform" target="_blank" rel="noopener noreferrer" aria-label="Sachak on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0A2540"/></svg>
+            </a>
+            <a href="https://www.facebook.com/sachakdataplatform" target="_blank" rel="noopener noreferrer" aria-label="Sachak on Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.kaggle.com/dinachanthan" target="_blank" rel="noopener noreferrer" aria-label="Sachak on Kaggle">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.331z"/></svg>
+            </a>
+          </div>
         </div>
 
         <div class="footer-col">
@@ -1039,6 +1491,9 @@
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#usecases">Use Cases</a>
+          <a href="#contact">Contact</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="privacy.html">Privacy Statement</a>
         </div>
       </div>
 
@@ -1047,24 +1502,46 @@
       </div>
     </footer>
 
+    <!-- Cookie Consent Banner -->
+    <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie consent" hidden>
+      <div class="cookie-inner">
+        <p>We use cookies to improve your experience and analyse site traffic. See our <a href="privacy.html">Privacy Statement</a>.</p>
+        <div class="cookie-actions">
+          <button id="cookieAccept" class="btn btn-primary btn-sm">Accept</button>
+          <button id="cookieDecline" class="btn btn-ghost btn-sm">Decline</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Go To Top Button -->
-    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top">&uarr;</button>
-
-    <script src="https://unpkg.com/@popperjs/core@2"></script>
-    <script src="https://unpkg.com/tippy.js@6"></script>
-
+    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top"
+      onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
     <script>
-      if (window.tippy) {
-        tippy(".hotspot", {
-          allowHTML: true,
-          placement: "top",
-          theme: "translucent",
-          animation: "shift-away",
-        });
-      }
+      window.addEventListener('scroll', function() {
+        var b = document.getElementById('toTopBtn');
+        if (b) b.classList.toggle('show', window.scrollY > 320);
+      });
     </script>
 
-    <!-- Link JS -->
-    <script src="js/script.js"></script>
+    <!-- Tippy tooltips — async, never block main.js -->
+    <script src="https://unpkg.com/@popperjs/core@2" async></script>
+    <script src="https://unpkg.com/tippy.js@6" async></script>
+
+    <!-- Main JS — plain script at bottom of body so DOM is already ready -->
+    <script src="assets/js/main.js"></script>
+
+    <!-- Init tippy after CDN scripts finish loading -->
+    <script>
+      window.addEventListener("load", function () {
+        if (window.tippy) {
+          tippy(".hotspot", {
+            allowHTML: true,
+            placement: "top",
+            theme: "translucent",
+            animation: "shift-away",
+          });
+        }
+      });
+    </script>
   </body>
 </html>

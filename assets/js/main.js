@@ -1,20 +1,23 @@
 ﻿// =========================
 // INIT
 // =========================
-document.addEventListener("DOMContentLoaded", () => {
-  init();
-});
+// Script is at the bottom of <body> so DOM is already ready — call init directly.
+init();
 
 function init() {
-  navigation();
-  scrollEffects();
-  modalImages();
-  architectureViewer();
-  buttons();
-  animations();
-  darkMode();
-  techMarquee();
-  hamburgerMenu();
+  [
+    navigation,
+    scrollEffects,
+    modalImages,
+    architectureViewer,
+    buttons,
+    animations,
+    darkMode,
+    techMarquee,
+    cookieConsent
+  ].forEach(fn => {
+    try { fn(); } catch (e) { console.error("[init] " + fn.name + ":", e); }
+  });
 }
 
 // =========================
@@ -232,7 +235,7 @@ function animations() {
     { threshold: 0.15 }
   );
 
-  document.querySelectorAll(".about-header, .about-cards-premium, .insight-heading, .outcome-panel, .standards-grid, .lifecycle-figure, .grid, .arch-container, .tech-scroll, .cta, .card").forEach(el => {
+  document.querySelectorAll(".about-header, .about-cards-premium, .insight-heading, .outcome-panel, .standards-grid, .lifecycle-figure, .grid, .arch-container, .tech-scroll, .cta, .card, .testimonials-header, .testimonials-grid, .faq-header, .faq-list, .contact-inner").forEach(el => {
     el.classList.add("fade-in");
     observer.observe(el);
   });
@@ -242,29 +245,13 @@ function animations() {
 // DARK MODE
 // =========================
 function darkMode() {
-  const toggle = document.getElementById("darkToggle");
-
-  const setToggleIcon = isDark => {
-    if (!toggle) return;
-    toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-    toggle.innerHTML = isDark
-      ? '<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span>'
-      : '<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"></path></svg></span>';
-  };
-
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme === "dark") {
-    document.body.classList.add("dark");
-  }
-  setToggleIcon(document.body.classList.contains("dark"));
-
-  toggle?.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-
-    const isDark = document.body.classList.contains("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    setToggleIcon(isDark);
-  });
+  // Click is handled by inline onclick on the button.
+  // This just restores saved theme on page load.
+  try {
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+  } catch (_) {}
 }
 
 // =========================
@@ -285,6 +272,187 @@ function techMarquee() {
 
     track.dataset.cloned = "true";
   });
+}
+
+// =========================
+// CONTACT FORM — STORAGE & TOAST
+// =========================
+function contactFormCSV() {
+  const form = document.getElementById("consultationForm");
+  if (!form) return;
+
+  // ── validation ───────────────────────────────────
+  function getField(name) { return form.querySelector(`[name="${name}"]`); }
+
+  function setError(field, msg) {
+    field.classList.toggle("invalid", !!msg);
+    const el = field.parentElement.querySelector(".field-error");
+    if (el) el.textContent = msg;
+  }
+
+  function validate() {
+    let ok = true;
+    const name    = getField("name");
+    const email   = getField("email");
+    const message = getField("message");
+
+    if (!name.value.trim())
+      { setError(name, "Full name is required."); ok = false; }
+    else setError(name, "");
+
+    if (!email.value.trim())
+      { setError(email, "Email is required."); ok = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))
+      { setError(email, "Enter a valid email address."); ok = false; }
+    else setError(email, "");
+
+    if (!message.value.trim())
+      { setError(message, "Please describe your challenge."); ok = false; }
+    else setError(message, "");
+
+    return ok;
+  }
+
+  form.querySelectorAll("input, textarea").forEach(el => {
+    el.addEventListener("input", () => setError(el, ""));
+  });
+
+  // ── toast notification ────────────────────────────
+  let toastTimer = null;
+
+  function showToast(text, type, sub) {
+    document.getElementById("formToast")?.remove();
+    clearTimeout(toastTimer);
+
+    const isSuccess = type !== "error";
+    const toast = document.createElement("div");
+    toast.id = "formToast";
+    toast.className = "form-toast";
+    toast.setAttribute("role", "alert");
+    toast.setAttribute("aria-live", "polite");
+    toast.innerHTML = `
+      <div class="form-toast-icon${isSuccess ? "" : " form-toast-icon--error"}" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          ${isSuccess
+            ? ‘<circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>’
+            : ‘<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>’}
+        </svg>
+      </div>
+      <div class="form-toast-body">
+        <strong>${text}</strong>
+        ${sub ? `<span>${sub}</span>` : ""}
+      </div>
+      <button class="form-toast-close" aria-label="Close notification" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="form-toast-bar"></div>
+    `;
+
+    document.body.appendChild(toast);
+    requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add("show")));
+
+    toast.querySelector(".form-toast-close").addEventListener("click", () => dismiss(toast));
+    toastTimer = setTimeout(() => dismiss(toast), 5000);
+  }
+
+  function dismiss(toast) {
+    toast.classList.remove("show");
+    toast.classList.add("hide");
+    clearTimeout(toastTimer);
+    toastTimer = null;
+    setTimeout(() => toast?.remove(), 380);
+  }
+
+  // ── submit ───────────────────────────────────────
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const btn = document.getElementById("btnSubmitForm");
+    btn.classList.add("loading");
+
+    const entry = {
+      timestamp: new Date().toISOString(),
+      name:      getField("name").value.trim(),
+      email:     getField("email").value.trim(),
+      company:   getField("company").value.trim(),
+      service:   getField("service").value,
+      message:   getField("message").value.trim()
+    };
+
+    // POST to local server → saves to data/submissions.csv
+    try {
+      await fetch("/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry)
+      });
+    } catch (_) {
+      // Server not running — fall through to Netlify Forms below
+    }
+
+    // Also submit to Netlify Forms (works on Netlify deployment)
+    try {
+      await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+    } catch (_) { /* silent */ }
+
+    btn.classList.remove("loading");
+    form.reset();
+
+    showToast(
+      "Message sent!",
+      "success",
+      "We’ll be in touch within one business day."
+    );
+  });
+}
+
+// =========================
+// FAQ ACCORDION
+// =========================
+function faqAccordion() {
+  document.querySelectorAll(".faq-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const answer = btn.nextElementSibling;
+      const isOpen = btn.getAttribute("aria-expanded") === "true";
+
+      // Close all others
+      document.querySelectorAll(".faq-question").forEach(other => {
+        if (other !== btn) {
+          other.setAttribute("aria-expanded", "false");
+          other.nextElementSibling.classList.remove("open");
+        }
+      });
+
+      btn.setAttribute("aria-expanded", String(!isOpen));
+      answer.classList.toggle("open", !isOpen);
+    });
+  });
+}
+
+// =========================
+// COOKIE CONSENT
+// =========================
+function cookieConsent() {
+  const banner = document.getElementById("cookieBanner");
+  if (!banner) return;
+
+  if (!localStorage.getItem("cookieConsent")) {
+    setTimeout(() => { banner.removeAttribute("hidden"); }, 1200);
+  }
+
+  function dismiss(accepted) {
+    localStorage.setItem("cookieConsent", accepted ? "accepted" : "declined");
+    banner.classList.add("hiding");
+    setTimeout(() => { banner.setAttribute("hidden", ""); banner.classList.remove("hiding"); }, 320);
+  }
+
+  document.getElementById("cookieAccept")?.addEventListener("click", () => dismiss(true));
+  document.getElementById("cookieDecline")?.addEventListener("click", () => dismiss(false));
 }
 
 // =========================

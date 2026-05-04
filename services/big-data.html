@@ -9,14 +9,14 @@
     >
     <title>Big Data Service | SDP</title>
 
-    <link rel="icon" type="image/svg+xml" href="../images/icon/sdp_icon.svg">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/icon/sdp_icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="../usecases/css/banking.css">
+    <link rel="stylesheet" href="../use-cases/css/banking.css">
     <link rel="stylesheet" href="css/service-detail.css">
     <style>
       .hero {
@@ -33,7 +33,7 @@
     <header class="page-header">
       <div class="container nav">
         <a class="logo" href="../index.html#home" aria-label="Sachak Data Platform home">
-          <img src="../images/logo/sdp_logo.png" alt="Sachak Data Platform">
+          <img src="../assets/images/logo/sdp_logo.png" alt="Sachak Data Platform">
         </a>
 
         <nav class="nav-links" aria-label="Big data page navigation">
@@ -217,7 +217,7 @@
             <h2>Big Data Platform Architecture</h2>
           </div>
           <figure class="architecture-card">
-            <img src="../architecture/images/big_data.png" alt="Big data platform architecture" loading="lazy">
+            <img src="../assets/images/architecture/big_data.png" alt="Big data platform architecture" loading="lazy">
             <button class="zoom-btn" type="button" aria-label="Preview big data architecture image">+</button>
           </figure>
         </div>
@@ -361,18 +361,34 @@
           <div class="tech-scroll" aria-label="Technology stack">
             <div class="tech-track">
               <div class="track-inner">
-                <a href="https://spark.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_spark.svg" alt="" loading="lazy"><p>Spark</p></div></a>
-                <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_kafka.svg" alt="" loading="lazy"><p>Kafka</p></div></a>
-                <a href="https://trino.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/trino.svg" alt="" loading="lazy"><p>Trino</p></div></a>
-                <a href="https://clickhouse.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/clickhouse.svg" alt="" loading="lazy"><p>ClickHouse</p></div></a>
-                <a href="https://www.min.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/minio.svg" alt="" loading="lazy"><p>MinIO</p></div></a>
-                <a href="https://hadoop.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_hadoop.svg" alt="" loading="lazy"><p>Hadoop</p></div></a>
-                <a href="https://airflow.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_airflow.svg" alt="" loading="lazy"><p>Airflow</p></div></a>
-                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/python.svg" alt="" loading="lazy"><p>Python</p></div></a>
-                <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/docker.svg" alt="" loading="lazy"><p>Docker</p></div></a>
-                <a href="https://kubernetes.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/Kubernetes.svg" alt="" loading="lazy"><p>Kubernetes</p></div></a>
-                <a href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/prometheus.svg" alt="" loading="lazy"><p>Prometheus</p></div></a>
-                <a href="https://superset.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../technology/apache_superset.svg" alt="" loading="lazy"><p>Superset</p></div></a>
+                <!-- Distributed Processing & Streaming -->
+                <a href="https://spark.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_spark.svg" alt="" loading="lazy"><p>Spark</p></div></a>
+                <a href="https://flink.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_flink.svg" alt="" loading="lazy"><p>Flink</p></div></a>
+                <a href="https://hadoop.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_hadoop.svg" alt="" loading="lazy"><p>Hadoop</p></div></a>
+                <a href="https://kafka.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_kafka.svg" alt="" loading="lazy"><p>Kafka</p></div></a>
+                <a href="https://nifi.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_nifi.svg" alt="" loading="lazy"><p>NiFi</p></div></a>
+                <a href="https://airflow.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_airflow.svg" alt="" loading="lazy"><p>Airflow</p></div></a>
+                <!-- Storage & Formats -->
+                <a href="https://www.min.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/minio.svg" alt="" loading="lazy"><p>MinIO</p></div></a>
+                <a href="https://ozone.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_ozone.svg" alt="" loading="lazy"><p>Ozone</p></div></a>
+                <a href="https://hbase.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_hbase.svg" alt="" loading="lazy"><p>HBase</p></div></a>
+                <a href="https://cassandra.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_cassandra.svg" alt="" loading="lazy"><p>Cassandra</p></div></a>
+                <a href="https://parquet.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_parquet.svg" alt="" loading="lazy"><p>Parquet</p></div></a>
+                <a href="https://avro.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_avro.svg" alt="" loading="lazy"><p>Avro</p></div></a>
+                <!-- Query & OLAP -->
+                <a href="https://trino.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/trino.svg" alt="" loading="lazy"><p>Trino</p></div></a>
+                <a href="https://prestodb.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/prestodb.svg" alt="" loading="lazy"><p>Presto</p></div></a>
+                <a href="https://clickhouse.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/clickhouse.svg" alt="" loading="lazy"><p>ClickHouse</p></div></a>
+                <a href="https://druid.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_druid.svg" alt="" loading="lazy"><p>Druid</p></div></a>
+                <a href="https://pinot.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_pinot.svg" alt="" loading="lazy"><p>Pinot</p></div></a>
+                <a href="https://hive.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_hive.svg" alt="" loading="lazy"><p>Hive</p></div></a>
+                <!-- Management & Infrastructure -->
+                <a href="https://ambari.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_ambari.svg" alt="" loading="lazy"><p>Ambari</p></div></a>
+                <a href="https://zookeeper.apache.org/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/apache_zookeeper.svg" alt="" loading="lazy"><p>ZooKeeper</p></div></a>
+                <a href="https://datahubproject.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/datahub.svg" alt="" loading="lazy"><p>DataHub</p></div></a>
+                <a href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/prometheus.svg" alt="" loading="lazy"><p>Prometheus</p></div></a>
+                <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/docker.svg" alt="" loading="lazy"><p>Docker</p></div></a>
+                <a href="https://kubernetes.io/" target="_blank" rel="noopener noreferrer" class="tech-link"><div class="tech-card"><img src="../assets/icons/kubernetes.svg" alt="" loading="lazy"><p>Kubernetes</p></div></a>
               </div>
             </div>
           </div>
@@ -384,7 +400,7 @@
           <div class="cta">
             <p class="section-kicker">Ready to scale your data platform?</p>
             <h2>Turn Massive Data into Real-Time Business Value.</h2>
-            <a class="btn btn-primary" href="mailto:info@sachak.com">Book Free Consultation</a>
+            <a class="btn btn-primary" href="mailto:info@sachaks.com">Book Free Consultation</a>
           </div>
         </div>
       </section>
@@ -415,6 +431,6 @@
       <div class="footer-bottom"><p>&copy; 2026 Sachak Data Platform. All rights reserved.</p></div>
     </footer>
 
-    <script src="../usecases/js/banking.js"></script>
+    <script src="../use-cases/js/banking.js"></script>
   </body>
 </html>

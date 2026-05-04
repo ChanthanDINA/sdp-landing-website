@@ -331,9 +331,14 @@ body.dark .arch-layer li strong {
 }
 
 .dropdown-icon {
-  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
   transition: transform 0.3s ease;
-  display: inline-block;
+}
+
+.dropdown-icon svg {
+  width: 14px;
+  height: 14px;
 }
 
 .nav-item.has-submenu:hover .dropdown-icon {
@@ -445,8 +450,9 @@ body.dark .submenu a:hover {
     padding-left: 36px;
   }
 
-  .dropdown-icon {
-    font-size: 9px;
+  .dropdown-icon svg {
+    width: 14px;
+    height: 14px;
   }
 
   .nav-item.has-submenu.active .dropdown-icon {

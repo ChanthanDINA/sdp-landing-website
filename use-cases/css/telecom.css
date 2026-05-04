@@ -229,7 +229,7 @@ a {
   color: #ffffff;
   background:
     linear-gradient(110deg, rgba(10, 37, 64, 0.94), rgba(10, 37, 64, 0.78) 52%, rgba(99, 91, 255, 0.48)),
-    url("../images/telecom_idustry.png") center/cover;
+    url("../images/telecom-industry.png") center/cover;
 }
 
 .hero-grid {
