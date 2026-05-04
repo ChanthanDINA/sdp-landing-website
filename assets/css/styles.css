@@ -5,6 +5,8 @@
 	--bg: #ffffff;
 	--text: #1f2937;
 	--card: #ffffff;
+	--card-bg: #ffffff;
+	--text-muted: #6b7280;
 	--border: #e5e7eb;
 	--primary: #635BFF;
 	--blue: #0A2540;
@@ -15,6 +17,8 @@ body.dark {
 	--bg: #0b0f19;
 	--text: #e5e7eb;
 	--card: #111827;
+	--card-bg: #111827;
+	--text-muted: #9ca3af;
 	--border: #1f2937
 }
 
@@ -389,17 +393,6 @@ body.dark .section-light { background: #0f172a }
 /* ============================================
    ANIMATIONS & UTILITIES
    ============================================ */
-.fade-in {
-	opacity: 0;
-	transform: translateY(40px);
-	transition: all 0.8s ease
-}
-
-.fade-in.show {
-	opacity: 1;
-	transform: translateY(0)
-}
-
 #progressBar {
 	position: fixed;
 	top: 0;
@@ -1384,17 +1377,6 @@ footer {
 
 .arch-full img:hover {
 	transform: scale(1.02)
-}
-
-.fade-in {
-	opacity: 0;
-	transform: translateY(40px);
-	transition: all 0.8s ease
-}
-
-.fade-in.show {
-	opacity: 1;
-	transform: translateY(0)
 }
 
 #techstack {
@@ -2867,6 +2849,11 @@ body.dark .dark-toggle .icon {
 	color: #ffffff
 }
 
+.dark-toggle .icon-moon { display: block }
+.dark-toggle .icon-sun  { display: none }
+body.dark .dark-toggle .icon-moon { display: none }
+body.dark .dark-toggle .icon-sun  { display: block }
+
 .nav-item {
 	position: relative;
 	display: flex;
@@ -3301,6 +3288,7 @@ body.dark #techstack .tech-card p {
 	background: #ffffff;
 	box-shadow: 0 22px 54px rgba(10, 37, 64, 0.08);
 	overflow: hidden;
+	text-align: center;
 	transition: transform 0.3s ease, box-shadow 0.3s ease
 }
 
@@ -3325,9 +3313,12 @@ body.dark #techstack .tech-card p {
 	height: 42px;
 	margin-bottom: 18px;
 	border-radius: 50%;
-	background: linear-gradient(135deg, rgba(99, 91, 255, 0.12), rgba(0, 198, 255, 0.16));
-	color: #635BFF;
-	font-weight: 700
+	background: linear-gradient(135deg, #635BFF, #00C6FF);
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 15px;
+	line-height: 1;
+	box-shadow: 0 8px 20px rgba(99, 91, 255, 0.28)
 }
 
 .standard-card h3 {
@@ -4571,6 +4562,7 @@ footer .footer-text a:hover {
 	bottom: 24px;
 	left: 50%;
 	transform: translateX(-50%);
+	opacity: 1;
 	z-index: 9000;
 	width: calc(100% - 48px);
 	max-width: 680px;
@@ -4579,7 +4571,7 @@ footer .footer-text a:hover {
 	border-radius: 14px;
 	box-shadow: 0 8px 32px rgba(0,0,0,0.18);
 	padding: 18px 22px;
-	transition: opacity 0.3s, transform 0.3s
+	transition: opacity 0.3s ease, transform 0.3s ease
 }
 
 .cookie-banner[hidden] {
@@ -4724,14 +4716,8 @@ footer .footer-text a:hover {
 		margin: 0 auto
 	}
 
-	/* Center standard card numbers */
-	.standard-card {
-		text-align: center
-	}
-
 	.standard-card span {
-		display: block;
-		margin: 0 auto 12px
+		margin-bottom: 12px
 	}
 
 	/* Center about card icons */
@@ -4746,4 +4732,18 @@ footer .footer-text a:hover {
 		border-color: rgba(99, 91, 255, 0.5);
 		color: #635BFF
 	}
+}
+
+/* ============================================
+   REVEAL ANIMATIONS — must be last to win cascade
+   ============================================ */
+.reveal {
+	opacity: 0;
+	transform: translateY(28px);
+	transition: opacity 0.7s ease, transform 0.7s ease
+}
+
+.reveal.show {
+	opacity: 1;
+	transform: translateY(0)
 }

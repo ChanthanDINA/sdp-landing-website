@@ -102,13 +102,15 @@ function scrollEffects() {
     progressBar.style.width = "0%";
 
     requestAnimationFrame(() => {
-      progressBar.style.width = "100%";
+      requestAnimationFrame(() => {
+        progressBar.style.width = "100%";
+      });
     });
 
     window.setTimeout(() => {
       progressBar.classList.remove("loading");
       updateProgress();
-    }, 700);
+    }, 800);
   };
 
   animateReloadProgress();
@@ -224,20 +226,30 @@ function buttons() {
 // ANIMATIONS
 // =========================
 function animations() {
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-        }
-      });
-    },
-    { threshold: 0.15 }
+  const elements = document.querySelectorAll(
+    ".about-header, .image-hover, .insight-heading, .outcome-stat, .standard-card, .card, .lifecycle-node, .arch-container, .tech-scroll, .faq-header, .faq-item, .contact-inner, .cta"
   );
 
-  document.querySelectorAll(".about-header, .about-cards-premium, .insight-heading, .outcome-panel, .standards-grid, .lifecycle-figure, .grid, .arch-container, .tech-scroll, .cta, .card, .testimonials-header, .testimonials-grid, .faq-header, .faq-list, .contact-inner").forEach(el => {
-    el.classList.add("fade-in");
-    observer.observe(el);
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach(el => el.classList.add("show"));
+    return;
+  }
+
+  elements.forEach(el => el.classList.add("reveal"));
+
+  requestAnimationFrame(() => {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    elements.forEach(el => observer.observe(el));
   });
 }
 
@@ -441,18 +453,24 @@ function cookieConsent() {
   const banner = document.getElementById("cookieBanner");
   if (!banner) return;
 
-  if (!localStorage.getItem("cookieConsent")) {
+  let answered = false;
+  try { answered = !!localStorage.getItem("cookieConsent"); } catch (_) {}
+
+  if (!answered) {
     setTimeout(() => { banner.removeAttribute("hidden"); }, 1200);
   }
 
-  function dismiss(accepted) {
-    localStorage.setItem("cookieConsent", accepted ? "accepted" : "declined");
+  function dismiss(choice) {
+    try { localStorage.setItem("cookieConsent", choice); } catch (_) {}
     banner.classList.add("hiding");
-    setTimeout(() => { banner.setAttribute("hidden", ""); banner.classList.remove("hiding"); }, 320);
+    setTimeout(() => {
+      banner.setAttribute("hidden", "");
+      banner.classList.remove("hiding");
+    }, 400);
   }
 
-  document.getElementById("cookieAccept")?.addEventListener("click", () => dismiss(true));
-  document.getElementById("cookieDecline")?.addEventListener("click", () => dismiss(false));
+  document.getElementById("cookieAccept")?.addEventListener("click", () => dismiss("accepted"));
+  document.getElementById("cookieDecline")?.addEventListener("click", () => dismiss("declined"));
 }
 
 // =========================
