@@ -85,7 +85,19 @@
     
     <!-- Scroll Progress Bar -->
     <div id="progressBar" aria-hidden="true"></div>
-    
+    <script>
+      (function () {
+        var bar = document.getElementById('progressBar');
+        if (!bar) return;
+        function updateBar() {
+          var dH = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (dH > 0 ? (window.scrollY / dH) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', updateBar, { passive: true });
+        window.addEventListener('resize', updateBar, { passive: true });
+      })();
+    </script>
+
     <!-- Header -->
     <header class="header">
       <div class="container nav">
