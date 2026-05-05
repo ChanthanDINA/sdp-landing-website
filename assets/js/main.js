@@ -25,21 +25,7 @@ function init() {
 // =========================
 function navigation() {
   const navLinks = document.querySelectorAll(".nav-links a");
-  const samePageLinks = document.querySelectorAll("a[href^='#']");
   const sections = document.querySelectorAll("section[id]");
-
-  // Smooth scroll + immediately mark clicked link as active
-  samePageLinks.forEach(link => {
-    link.addEventListener("click", e => {
-      const href = link.getAttribute("href");
-      const target = href && href !== "#" ? document.querySelector(href) : null;
-      if (!target) return;
-
-      e.preventDefault();
-      navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === href));
-      scrollToSection(target);
-    });
-  });
 
   // Scrollspy: only update when a section is actually in view (prevents flickering mid-scroll)
   const updateActiveLink = () => {
@@ -207,22 +193,7 @@ function architectureViewer() {
 // =========================
 // BUTTONS
 // =========================
-function buttons() {
-  const btnConsult = document.getElementById("btnConsult");
-  const btnSolution = document.getElementById("btnSolution");
-
-  btnConsult?.addEventListener("click", e => {
-    e.preventDefault();
-    const contact = document.getElementById("contact");
-    if (contact) scrollToSection(contact);
-  });
-
-  btnSolution?.addEventListener("click", e => {
-    e.preventDefault();
-    const services = document.getElementById("services");
-    if (services) scrollToSection(services);
-  });
-}
+function buttons() {}
 
 // =========================
 // ANIMATIONS
