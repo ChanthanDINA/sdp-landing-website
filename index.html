@@ -229,6 +229,50 @@
           if (answer) answer.classList.add('open');
         }
       }
+
+      // Smooth scroll for all same-page anchor links
+      document.addEventListener('click', function(e) {
+        var link = e.target.closest('a[href^="#"]');
+        if (!link || e.defaultPrevented) return;
+        var href = link.getAttribute('href');
+        if (!href || href === '#') return;
+        var target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        var header = document.querySelector('.header');
+        var offset = header ? header.offsetHeight + 18 : 96;
+        var top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+      });
+
+      // Active nav link — set on click immediately, keep in sync while scrolling
+      (function () {
+        function setActive(href) {
+          document.querySelectorAll('.nav-links a').forEach(function (l) {
+            l.classList.toggle('active', l.getAttribute('href') === href);
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          var link = e.target.closest('.nav-links a[href^="#"]');
+          if (!link) return;
+          setActive(link.getAttribute('href'));
+        });
+
+        window.addEventListener('DOMContentLoaded', function () {
+          var sections = document.querySelectorAll('section[id]');
+          function sync() {
+            var cur = '';
+            sections.forEach(function (s) {
+              var r = s.getBoundingClientRect();
+              if (r.top <= 130 && r.bottom >= 130) cur = s.id;
+            });
+            if (cur) setActive('#' + cur);
+          }
+          sync();
+          window.addEventListener('scroll', sync, { passive: true });
+        });
+      })();
     </script>
 
     <!-- Skip target -->

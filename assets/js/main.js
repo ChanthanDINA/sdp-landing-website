@@ -28,35 +28,37 @@ function navigation() {
   const samePageLinks = document.querySelectorAll("a[href^='#']");
   const sections = document.querySelectorAll("section[id]");
 
-  // Smooth scroll
+  // Smooth scroll + immediately mark clicked link as active
   samePageLinks.forEach(link => {
     link.addEventListener("click", e => {
-      const target = document.querySelector(link.getAttribute("href"));
+      const href = link.getAttribute("href");
+      const target = href && href !== "#" ? document.querySelector(href) : null;
       if (!target) return;
 
       e.preventDefault();
+      navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === href));
       scrollToSection(target);
     });
   });
 
-  window.addEventListener("scroll", () => {
+  // Scrollspy: only update when a section is actually in view (prevents flickering mid-scroll)
+  const updateActiveLink = () => {
     let current = "";
-
     sections.forEach(section => {
       const rect = section.getBoundingClientRect();
-      if (rect.top <= 120 && rect.bottom >= 120) {
+      if (rect.top <= 130 && rect.bottom >= 130) {
         current = section.id;
       }
     });
+    if (current) {
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    }
+  };
 
-    navLinks.forEach(link => {
-      link.classList.remove("active");
-
-      if (link.getAttribute("href") === "#" + current) {
-        link.classList.add("active");
-      }
-    });
-  });
+  updateActiveLink();
+  window.addEventListener("scroll", updateActiveLink);
 }
 
 function getStickyHeaderOffset(targetTop) {
