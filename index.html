@@ -245,6 +245,38 @@
         window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
       });
 
+      // About image cards — click anywhere on card to expand in modal
+      window.addEventListener('DOMContentLoaded', function () {
+        var modal = document.getElementById('imageModal');
+        var modalImg = document.getElementById('modalImg');
+        if (!modal || !modalImg) return;
+
+        function openModal(src, alt) {
+          modalImg.src = src;
+          modalImg.alt = alt || '';
+          modal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+          modal.style.display = 'none';
+          document.body.style.overflow = '';
+          modalImg.removeAttribute('src');
+        }
+
+        document.querySelectorAll('.about-cards-premium .image-hover').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var img = card.querySelector('img');
+            if (img) openModal(img.src, img.alt);
+          });
+        });
+
+        modal.querySelector('.close-modal').addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
+        });
+      });
+
       // Active nav link — set on click immediately, keep in sync while scrolling
       (function () {
         function setActive(href) {
