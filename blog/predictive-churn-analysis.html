@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How to build a production-ready customer churn prediction system — from feature engineering on behavioural data to a real-time scoring API that feeds retention campaigns.">
+    <title>Predicting Customer Churn Before It Happens | Sachak Blog</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/icon/sdp_icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/blog.css">
+    <script>(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})()</script>
+  </head>
+  <body>
+    <div id="progressBar" aria-hidden="true"></div>
+    <header class="page-header" id="pageHeader">
+      <div class="container nav">
+        <a class="logo" href="../index.html"><img src="../assets/images/logo/sdp_logo.png" alt="Sachak Data Platform"></a>
+        <nav class="nav-links" id="navLinks">
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+          <a href="index.html" class="active">Blog</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"/></svg></span>
+          </button>
+          <button class="nav-hamburger" id="navHamburger" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <a class="nav-action" href="index.html">← Blog</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="article-hero">
+        <div class="hero-bg cover-ai"></div>
+        <div class="hero-grid-pattern"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+          <div class="article-hero-content">
+            <nav class="breadcrumb"><a href="../index.html">Home</a><svg class="bc-sep" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><a href="index.html">Blog</a><svg class="bc-sep" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>AI &amp; ML</span></nav>
+            <div class="hero-tag"><span class="cat-tag">🤖 AI &amp; ML</span></div>
+            <h1>Predicting Customer Churn<br>Before It Happens</h1>
+            <p class="hero-subtitle">A practical walkthrough of building a production churn prediction system — from behavioural feature engineering to a real-time scoring API that feeds your retention team's daily campaign queue.</p>
+            <div class="article-meta-bar">
+              <div class="author-chip">
+                <div class="author-avatar">ST</div>
+                <div class="author-info"><div class="author-name">Sachak Team</div><div class="author-role">AI &amp; ML</div></div>
+              </div>
+              <span class="meta-item" style="color:rgba(255,255,255,0.55)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8 min read</span>
+              <span class="meta-item" style="color:rgba(255,255,255,0.55)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>April 3, 2026</span>
+            </div>
+            <div class="article-tags">
+              <span class="article-tag">Churn Prediction</span>
+              <span class="article-tag">Machine Learning</span>
+              <span class="article-tag">Feature Engineering</span>
+              <span class="article-tag">MLOps</span>
+              <span class="article-tag">Retention</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="article-layout">
+          <article class="prose">
+
+            <p>Acquiring a new customer costs five to seven times more than retaining an existing one. Yet most retention programmes are reactive — triggered only after a customer has already cancelled or gone silent. Churn prediction flips this dynamic: score every active customer daily, surface the highest-risk segment, and give the retention team a precise, prioritised list before anyone has left. The technology is mature; the implementation details are where most projects stumble.</p>
+
+            <h2 id="cost-of-churn">The Cost of Getting This Wrong</h2>
+            <p>Two failure modes are common in churn model deployments. The first is a model that predicts everything as high-risk: precision collapses, the retention team is overwhelmed with false positives, and they stop trusting the list within two weeks. The second is the opposite — high precision but low recall, missing the majority of churners and delivering marginal lift over doing nothing. Both outcomes stem from optimising the wrong metric during training and ignoring the operational context of how predictions get used.</p>
+            <p>The right framing: churn prediction is a resource allocation problem. The retention team can contact N customers per day. The model should rank all active customers so that the top N are the ones where intervention has the highest expected value — a product of churn probability, customer lifetime value, and estimated retention campaign effectiveness.</p>
+
+            <blockquote>
+              <p>"A churn model that can't be operationalised is a research project. The question is never just 'can we predict churn?' — it's 'can we predict it early enough and accurately enough for the retention team to act on it?'"</p>
+            </blockquote>
+
+            <h2 id="building-the-dataset">Building the Training Dataset</h2>
+            <p>The label definition is the most consequential decision in the entire project. For a SaaS product, a reasonable label is: "did this customer cancel their subscription within the next 30 days?" For a bank, it might be: "did this customer's product count drop from 3+ to 1 within the next 60 days?" The window length drives how early the model fires an alert — too short and you don't have time to act; too long and the signal is too weak.</p>
+            <p>Avoid data leakage by computing features using only data available at the observation date. A common mistake: including a "days since last login" feature that was computed at extraction time rather than at the observation timestamp. Any feature that encodes information about future events — even indirectly — will produce an unrealistically high validation AUC that vanishes in production.</p>
+
+            <h2 id="feature-engineering">Feature Engineering for Behavioural Data</h2>
+            <p>The most predictive features in churn models are behavioural time-series aggregations. Sachak's standard feature set groups into four families:</p>
+            <ul>
+              <li><strong>Recency:</strong> Days since last login, days since last purchase, days since last support contact. Recency features are consistently among the top 5 by feature importance across industries.</li>
+              <li><strong>Frequency:</strong> Login count over the last 7, 14, 30, and 90 days; transaction count by category. Rolling window features capture trend — a customer who logged in 20 times last month but only 3 times this month is a different signal than one who logged in 3 times consistently.</li>
+              <li><strong>Monetary:</strong> Spend trend (last 30d vs. prior 30d), average order value, revenue concentration (is all spend in one category?).</li>
+              <li><strong>Engagement:</strong> Feature adoption breadth (how many product features has the customer used?), support ticket count and sentiment, NPS response score if available.</li>
+            </ul>
+
+            <div class="info-box">
+              <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg></div>
+              <p>Store all feature aggregations in a <strong>Feature Store</strong> (Feast or Hopsworks). This ensures training features and serving features are computed identically — the most common source of training-serving skew in production ML systems. The feature store also enables feature reuse across models: churn features overlap significantly with upsell propensity and CLV prediction.</p>
+            </div>
+
+            <h2 id="model-training">Model Training and Selection</h2>
+            <p>Gradient boosting models (XGBoost, LightGBM, CatBoost) consistently outperform other approaches on tabular churn data. They handle mixed feature types natively, are robust to missing values, and produce calibrated probability scores. The training workflow Sachak uses:</p>
+            <ul>
+              <li><strong>Time-based train/val/test splits:</strong> Train on months 1–9, validate on months 10–11, test on month 12. Never use random splits — they leak future information through shared cohort effects.</li>
+              <li><strong>Class imbalance handling:</strong> Churn rates of 2–8% are typical. Use <code>scale_pos_weight</code> in XGBoost or SMOTE in preprocessing — but evaluate on the original imbalanced distribution.</li>
+              <li><strong>Evaluation metrics:</strong> AUC-PR (precision-recall) is more informative than AUC-ROC for imbalanced classes. Also compute lift at the top decile — how much better than random is the model at identifying churners in the top 10% of scores?</li>
+              <li><strong>Threshold tuning:</strong> Select the classification threshold by maximising F-beta score on the validation set, where beta reflects the relative cost of false negatives vs. false positives for your business.</li>
+            </ul>
+
+            <h2 id="from-model-to-campaign">From Model to Retention Campaign</h2>
+            <p>An Airflow DAG runs nightly: compute features for all active customers, score them with the deployed model (served via MLflow's REST API), and write scores to the Gold-layer <code>customer_churn_scores</code> table. Superset dashboards surface the top-risk segment to the retention team each morning. CRM integration pushes the top 200 daily scores directly into the campaign queue — no manual export, no CSV email chains.</p>
+            <p>Model performance is monitored continuously: prediction distribution drift (using Evidently AI), label feedback loop (comparing predicted churn vs. actual 30-day churn for each cohort), and feature drift on the 10 most important features. When PSI (Population Stability Index) exceeds 0.2 on any critical feature, an Airflow alert triggers a model retraining run automatically.</p>
+            <p>The result: a closed loop from raw event data to retention action, with model quality maintained automatically — without data science team intervention between scheduled quarterly reviews.</p>
+
+            <div class="share-row">
+              <span class="share-label">Share</span>
+              <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://sachaks.com/blog/predictive-churn-analysis.html" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </article>
+
+          <aside class="article-sidebar">
+            <div class="toc-widget">
+              <p class="widget-label">In This Article</p>
+              <ul class="toc-list">
+                <li><a href="#cost-of-churn">The Cost of Getting This Wrong</a></li>
+                <li><a href="#building-the-dataset">Building the Training Dataset</a></li>
+                <li><a href="#feature-engineering">Feature Engineering</a></li>
+                <li><a href="#model-training">Model Training &amp; Selection</a></li>
+                <li><a href="#from-model-to-campaign">Model to Campaign</a></li>
+              </ul>
+            </div>
+            <div class="sidebar-cta">
+              <h4>Build Your Churn Model</h4>
+              <p>Sachak builds end-to-end ML systems — from raw behavioural data to production scoring APIs and retention dashboards.</p>
+              <a href="../index.html#contact">Talk to Sachak →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <section class="related-section">
+        <div class="container">
+          <div class="related-header"><p class="section-label">Continue Reading</p><h2>Related Articles</h2></div>
+          <div class="related-grid">
+            <a href="ai-powered-analytics.html" class="article-card"><div class="card-cover"><div class="cover-bg cover-ai"></div><div class="cover-grid"></div><div class="cover-badge"><span class="cat-tag" style="font-size:10px;padding:4px 10px;">🤖 AI &amp; ML</span></div></div><div class="card-body"><p class="card-cat">AI &amp; ML</p><h3 class="card-title">AI-Powered Analytics: From Data to Intelligence</h3><p class="card-excerpt">Embedding ML predictions directly into BI dashboards.</p><div class="card-footer"><span class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>7 min</span></div></div></a>
+            <a href="data-lakehouse-architecture.html" class="article-card"><div class="card-cover"><div class="cover-bg cover-arch"></div><div class="cover-grid"></div><div class="cover-badge"><span class="cat-tag" style="font-size:10px;padding:4px 10px;">🏗 Architecture</span></div></div><div class="card-body"><p class="card-cat">Architecture</p><h3 class="card-title">Data Lakehouse: Best of Both Worlds</h3><p class="card-excerpt">The foundation your ML feature store sits on.</p><div class="card-footer"><span class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>10 min</span></div></div></a>
+            <a href="real-time-data-pipelines.html" class="article-card"><div class="card-cover"><div class="cover-bg cover-de"></div><div class="cover-grid"></div><div class="cover-badge"><span class="cat-tag" style="font-size:10px;padding:4px 10px;">⚡ Data Engineering</span></div></div><div class="card-body"><p class="card-cat">Data Engineering</p><h3 class="card-title">Real-Time Data Pipelines with Kafka &amp; Flink</h3><p class="card-excerpt">The event stream that feeds your behavioural features.</p><div class="card-footer"><span class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8 min</span></div></div></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+        <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h3>Sachak</h3>
+          <p>Data Platform &amp; BI Solutions for modern businesses.</p>
+          <div class="footer-social" aria-label="Social links">
+            <a href="https://www.linkedin.com/company/sachak-data-platform/" target="_blank" rel="noopener noreferrer" aria-label="Sachak on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/Sachak-Data-Platform" target="_blank" rel="noopener noreferrer" aria-label="Sachak on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@sachak-data-platform" target="_blank" rel="noopener noreferrer" aria-label="Sachak on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0A2540"/></svg>
+            </a>
+            <a href="https://www.facebook.com/sachakdataplatform" target="_blank" rel="noopener noreferrer" aria-label="Sachak on Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.kaggle.com/dinachanthan" target="_blank" rel="noopener noreferrer" aria-label="Sachak on Kaggle">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.331z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Email: <a class="contact-link" href="mailto:info@sachaks.com">info@sachaks.com</a></p>
+          <p>Phone: <a class="contact-link" href="tel:+85586610966">+855 86 610 966</a></p>
+          <p>Phnom Penh, Cambodia</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+          <a href="../index.html#contact">Contact</a>
+          <a href="../terms.html">Terms &amp; Conditions</a>
+          <a href="../privacy.html">Privacy Statement</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sachak Data Platform. All rights reserved.</p>
+      </div>
+    </footer>
+    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top">&uarr;</button>
+    <script src="../assets/js/cookie-consent.js"></script>
+    <script>
+      const dt=document.getElementById("darkToggle"),si=d=>{dt.querySelector(".icon").innerHTML=d?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>':'<svg viewBox="0 0 24 24"><path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"/></svg>';};
+      if(localStorage.getItem("theme")==="dark"){document.body.classList.add("dark");si(true);}
+      dt.addEventListener("click",()=>{document.body.classList.toggle("dark");document.documentElement.classList.toggle("dark");const d=document.body.classList.contains("dark");localStorage.setItem("theme",d?"dark":"light");si(d);});
+      document.getElementById("navHamburger").addEventListener("click",function(){const o=document.getElementById("navLinks").classList.toggle("mobile-open");this.setAttribute("aria-expanded",o);});
+      const hdr=document.getElementById("pageHeader");
+      window.addEventListener("scroll",()=>{hdr.classList.toggle("scrolled",scrollY>40);document.getElementById("toTopBtn").classList.toggle("show",scrollY>320);const t=document.documentElement.scrollHeight-innerHeight;document.getElementById("progressBar").style.width=(scrollY/t*100)+"%";document.querySelectorAll(".prose h2[id]").forEach(h=>{const l=document.querySelector('.toc-list a[href="#'+h.id+'"]');if(!l)return;const r=h.getBoundingClientRect().top;l.classList.toggle("toc-active",r<=120&&r>-200);});},{passive:true});
+      document.getElementById("toTopBtn").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+    </script>
+  </body>
+</html>

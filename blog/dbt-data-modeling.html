@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How dbt (data build tool) is redefining analytics engineering by bringing software engineering best practices — version control, testing, documentation — to SQL transformations.">
+    <title>dbt: The Analytics Engineering Revolution | Sachak Blog</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/icon/sdp_icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/blog.css">
+    <script>(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})()</script>
+  </head>
+  <body>
+    <div id="progressBar" aria-hidden="true"></div>
+    <header class="page-header" id="pageHeader">
+      <div class="container nav">
+        <a class="logo" href="../index.html"><img src="../assets/images/logo/sdp_logo.png" alt="Sachak Data Platform"></a>
+        <nav class="nav-links" id="navLinks">
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+          <a href="index.html" class="active">Blog</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="darkToggle" class="dark-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"/></svg></span>
+          </button>
+          <button class="nav-hamburger" id="navHamburger" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <a class="nav-action" href="index.html">← Blog</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="article-hero">
+        <div class="hero-bg cover-de"></div>
+        <div class="hero-grid-pattern"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+          <div class="article-hero-content">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <svg class="bc-sep" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              <a href="index.html">Blog</a>
+              <svg class="bc-sep" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              <span>Data Engineering</span>
+            </nav>
+            <div class="hero-tag"><span class="cat-tag">⚡ Data Engineering</span></div>
+            <h1>dbt: The Analytics<br>Engineering Revolution</h1>
+            <p class="hero-subtitle">How dbt brings software engineering discipline — version control, testing, documentation, CI/CD — directly into SQL-based data transformations.</p>
+            <div class="article-meta-bar">
+              <div class="author-chip">
+                <div class="author-avatar">ST</div>
+                <div class="author-info">
+                  <div class="author-name">Sachak Team</div>
+                  <div class="author-role">Data Engineering</div>
+                </div>
+              </div>
+              <span class="meta-item" style="color:rgba(255,255,255,0.55)">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                7 min read
+              </span>
+              <span class="meta-item" style="color:rgba(255,255,255,0.55)">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                April 8, 2026
+              </span>
+            </div>
+            <div class="article-tags">
+              <span class="article-tag">dbt</span>
+              <span class="article-tag">SQL</span>
+              <span class="article-tag">Analytics Engineering</span>
+              <span class="article-tag">ELT</span>
+              <span class="article-tag">Data Modeling</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="article-layout">
+          <article class="prose">
+
+            <p>SQL has been the language of data transformation for forty years. In that time, the tooling around it barely changed: hand-written scripts, numbered files, no version control, no automated tests, no living documentation. dbt (data build tool) changed all of that — and sparked an entirely new job title: the analytics engineer.</p>
+
+            <h2 id="etl-to-elt">From ETL to ELT</h2>
+            <p>Traditional ETL pipelines extracted data, transformed it in a separate compute layer, then loaded the results. Cloud data warehouses flipped this: <strong>Extract, Load, Transform (ELT)</strong>. Load raw data first, leverage the warehouse's compute for transformation. dbt is built for this world — it lives entirely inside the warehouse and transforms data using pure SQL <code>SELECT</code> statements.</p>
+            <p>This shift has profound implications. Transformations are now version-controlled alongside application code. The warehouse handles performance optimisation. Data teams can iterate on models without maintaining ETL infrastructure.</p>
+
+            <h2 id="what-makes-dbt-different">What Makes dbt Different</h2>
+            <p>dbt is deceptively simple: you write SQL <code>SELECT</code> statements, dbt handles the <code>CREATE TABLE AS</code> or <code>CREATE VIEW AS</code> wrapper. But beneath that simplicity is a sophisticated system:</p>
+            <ul>
+              <li><strong>Dependency graph (DAG):</strong> Reference one model from another with <code>{{ ref('model_name') }}</code>. dbt builds the full execution DAG and runs models in dependency order.</li>
+              <li><strong>Materialisation strategies:</strong> Models can be views, tables, incremental (append-only), or ephemeral (CTEs). Control per model or globally.</li>
+              <li><strong>Jinja templating:</strong> Dynamic SQL via Python's Jinja engine — loops, conditionals, macros, and reusable logic across your project.</li>
+              <li><strong>Sources &amp; seeds:</strong> Define upstream raw tables as sources with freshness assertions. Load small static datasets (lookup tables, mappings) as seeds from CSV.</li>
+            </ul>
+
+            <blockquote>
+              <p>"dbt treats SQL like code — and that changes everything. Suddenly your data team has pull requests, code reviews, CI pipelines, and rollback capability."</p>
+            </blockquote>
+
+            <h2 id="tests-and-docs">Tests and Documentation</h2>
+            <p>Two features make dbt irreplaceable in production environments: <strong>schema tests</strong> and <strong>auto-generated documentation</strong>.</p>
+
+            <h3>Schema Tests</h3>
+            <p>Define data quality assertions in YAML alongside your models. dbt ships four built-in tests — <code>not_null</code>, <code>unique</code>, <code>accepted_values</code>, and <code>relationships</code> — and hundreds more via packages:</p>
+
+            <pre><code>models:
+  - name: orders
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['pending', 'shipped', 'delivered', 'cancelled']</code></pre>
+
+            <p>Run <code>dbt test</code> in CI and broken data contracts fail the build before bad data reaches analysts.</p>
+
+            <h3>Auto-Generated Docs</h3>
+            <p>Run <code>dbt docs generate</code> and <code>dbt docs serve</code> to get a full interactive documentation site: column descriptions, lineage graph from source to final model, test coverage, and model SQL — all derived from your codebase automatically.</p>
+
+            <h2 id="dbt-production">dbt in Production</h2>
+            <p>At Sachak, dbt runs in production via orchestrated Airflow DAGs. Each pipeline stage maps to a dbt selector tag:</p>
+            <ul>
+              <li><code>dbt run --select tag:bronze</code> — materialise raw staging models every 15 minutes</li>
+              <li><code>dbt run --select tag:silver</code> — clean and validate, hourly</li>
+              <li><code>dbt run --select tag:gold</code> — business aggregates, every 4 hours</li>
+              <li><code>dbt test --select tag:gold</code> — quality gate before BI tools see the data</li>
+            </ul>
+
+            <div class="info-box">
+              <div class="info-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+              <p>Use <strong>dbt Cloud</strong> for teams that want a managed scheduler, IDE, and CI/CD out of the box. Use <strong>dbt Core</strong> + Airflow for teams that need full orchestration control. Both use the same project structure and model files.</p>
+            </div>
+
+            <h2 id="dbt-sachak">dbt in the Sachak Stack</h2>
+            <p>Every Sachak data platform deployment uses dbt as the transformation layer. Models sit on top of the lakehouse (Delta Lake or Iceberg), with Airflow orchestrating the run cadence. The result: data teams that previously spent 70% of their time on pipeline maintenance now spend 70% on business logic — because the tooling handles the rest.</p>
+
+            <div class="share-row">
+              <span class="share-label">Share</span>
+              <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://sachaks.com/blog/dbt-data-modeling.html" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </article>
+
+          <aside class="article-sidebar">
+            <div class="toc-widget">
+              <p class="widget-label">In This Article</p>
+              <ul class="toc-list">
+                <li><a href="#etl-to-elt">From ETL to ELT</a></li>
+                <li><a href="#what-makes-dbt-different">What Makes dbt Different</a></li>
+                <li><a href="#tests-and-docs">Tests and Documentation</a></li>
+                <li><a href="#dbt-production">dbt in Production</a></li>
+                <li><a href="#dbt-sachak">dbt in the Sachak Stack</a></li>
+              </ul>
+            </div>
+            <div class="sidebar-cta">
+              <h4>Modernise Your Transformations</h4>
+              <p>Ready to bring software engineering discipline to your SQL pipelines?</p>
+              <a href="../index.html#contact">Talk to Sachak →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <section class="related-section">
+        <div class="container">
+          <div class="related-header">
+            <p class="section-label">Continue Reading</p>
+            <h2>Related Articles</h2>
+          </div>
+          <div class="related-grid">
+            <a href="real-time-data-pipelines.html" class="article-card">
+              <div class="card-cover"><div class="cover-bg cover-de"></div><div class="cover-grid"></div><div class="cover-badge"><span class="cat-tag" style="font-size:10px;padding:4px 10px;">⚡ Data Engineering</span></div></div>
+              <div class="card-body"><p class="card-cat">Data Engineering</p><h3 class="card-title">Real-Time Data Pipelines: From Batch to Streaming</h3><p class="card-excerpt">Event-driven pipelines with Apache Kafka and Flink.</p><div class="card-footer"><span class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8 min</span></div></div>
+            </a>
+            <a href="change-data-capture.html" class="article-card">
+              <div class="card-cover"><div class="cover-bg cover-de"></div><div class="cover-grid"></div><div class="cover-badge"><span class="cat-tag" style="font-size:10px;padding:4px 10px;">⚡ Data Engineering</span></div></div>
+              <div class="card-body"><p class="card-cat">Data Engineering</p><h3 class="card-title">Change Data Capture: Real-Time Integration</h3><p class="card-excerpt">Stream database changes into Kafka without touching application code.</p><div class="card-footer"><span class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8 min</span></div></div>
+            </a>
+            <a href="data-lakehouse-architecture.html" class="article-card">
+              <div class="card-cover"><div class="cover-bg cover-arch"></div><div class="cover-grid"></div><div class="cover-badge"><span class="cat-tag" style="font-size:10px;padding:4px 10px;">🏗 Architecture</span></div></div>
+              <div class="card-body"><p class="card-cat">Architecture</p><h3 class="card-title">Data Lakehouse: Best of Both Worlds</h3><p class="card-excerpt">Open table formats that unify lake flexibility with warehouse performance.</p><div class="card-footer"><span class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>10 min</span></div></div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+        <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h3>Sachak</h3>
+          <p>Data Platform &amp; BI Solutions for modern businesses.</p>
+          <div class="footer-social" aria-label="Social links">
+            <a href="https://www.linkedin.com/company/sachak-data-platform/" target="_blank" rel="noopener noreferrer" aria-label="Sachak on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/Sachak-Data-Platform" target="_blank" rel="noopener noreferrer" aria-label="Sachak on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@sachak-data-platform" target="_blank" rel="noopener noreferrer" aria-label="Sachak on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0A2540"/></svg>
+            </a>
+            <a href="https://www.facebook.com/sachakdataplatform" target="_blank" rel="noopener noreferrer" aria-label="Sachak on Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.kaggle.com/dinachanthan" target="_blank" rel="noopener noreferrer" aria-label="Sachak on Kaggle">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.331z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>Email: <a class="contact-link" href="mailto:info@sachaks.com">info@sachaks.com</a></p>
+          <p>Phone: <a class="contact-link" href="tel:+85586610966">+855 86 610 966</a></p>
+          <p>Phnom Penh, Cambodia</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#usecases">Use Cases</a>
+          <a href="../index.html#contact">Contact</a>
+          <a href="../terms.html">Terms &amp; Conditions</a>
+          <a href="../privacy.html">Privacy Statement</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sachak Data Platform. All rights reserved.</p>
+      </div>
+    </footer>
+    <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top">&uarr;</button>
+    <script src="../assets/js/cookie-consent.js"></script>
+    <script>
+      const dt=document.getElementById("darkToggle"),si=d=>{dt.querySelector(".icon").innerHTML=d?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>':'<svg viewBox="0 0 24 24"><path d="M21 14.7A8.5 8.5 0 0 1 9.3 3a7 7 0 1 0 11.7 11.7Z"/></svg>';};
+      if(localStorage.getItem("theme")==="dark"){document.body.classList.add("dark");si(true);}
+      dt.addEventListener("click",()=>{document.body.classList.toggle("dark");document.documentElement.classList.toggle("dark");const d=document.body.classList.contains("dark");localStorage.setItem("theme",d?"dark":"light");si(d);});
+      document.getElementById("navHamburger").addEventListener("click",function(){const o=document.getElementById("navLinks").classList.toggle("mobile-open");this.setAttribute("aria-expanded",o);});
+      const hdr=document.getElementById("pageHeader");
+      window.addEventListener("scroll",()=>{hdr.classList.toggle("scrolled",scrollY>40);document.getElementById("toTopBtn").classList.toggle("show",scrollY>320);const t=document.documentElement.scrollHeight-innerHeight;document.getElementById("progressBar").style.width=(scrollY/t*100)+"%";document.querySelectorAll(".prose h2[id]").forEach(h=>{const l=document.querySelector('.toc-list a[href="#'+h.id+'"]');if(!l)return;const r=h.getBoundingClientRect().top;l.classList.toggle("toc-active",r<=120&&r>-200);});},{passive:true});
+      document.getElementById("toTopBtn").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+    </script>
+  </body>
+</html>
