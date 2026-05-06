@@ -89,6 +89,18 @@
       (function () {
         var bar = document.getElementById('progressBar');
         if (!bar) return;
+
+        // Reload animation: sweep 0% → 100% then settle at scroll position
+        bar.style.cssText = 'width:0%;transition:none';
+        void bar.offsetWidth; // force reflow
+        bar.style.cssText = 'width:100%;transition:width 0.8s ease';
+        setTimeout(function () {
+          bar.style.cssText = '';
+          var dH = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (dH > 0 ? (window.scrollY / dH) * 100 : 0) + '%';
+        }, 900);
+
+        // Scroll tracking
         function updateBar() {
           var dH = document.documentElement.scrollHeight - window.innerHeight;
           bar.style.width = (dH > 0 ? (window.scrollY / dH) * 100 : 0) + '%';
@@ -318,6 +330,25 @@
           sync();
           window.addEventListener('scroll', sync, { passive: true });
         });
+      })();
+
+      // Navbar shrink on scroll
+      (function () {
+        var hdr = document.querySelector('.header');
+        if (!hdr) return;
+        hdr.style.transition = 'height 0.3s ease, box-shadow 0.3s ease, background 0.3s ease';
+        hdr.style.height = '80px';
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 50) {
+            hdr.style.height = '62px';
+            hdr.style.boxShadow = '0 12px 32px rgba(10,37,64,0.10)';
+            hdr.style.background = 'rgba(255,255,255,0.95)';
+          } else {
+            hdr.style.height = '80px';
+            hdr.style.boxShadow = '';
+            hdr.style.background = '';
+          }
+        }, { passive: true });
       })();
     </script>
 

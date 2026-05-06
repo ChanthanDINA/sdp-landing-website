@@ -70,55 +70,45 @@ function scrollEffects() {
   const toTopBtn = document.getElementById("toTopBtn");
   const header = document.querySelector(".header");
 
+  // Prime the transition before any scroll happens
+  if (header) {
+    header.style.transition = "height 0.3s ease, box-shadow 0.3s ease, background 0.3s ease";
+    header.style.height = "80px";
+  }
+
   const updateProgress = () => {
     const scrollTop = window.scrollY;
     const docHeight =
       document.documentElement.scrollHeight - window.innerHeight;
-
-    // Progress bar
     if (progressBar) {
       const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       progressBar.style.width = percent + "%";
     }
   };
 
-  const animateReloadProgress = () => {
-    if (!progressBar) return;
-
-    progressBar.classList.add("loading");
-    progressBar.style.width = "0%";
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        progressBar.style.width = "100%";
-      });
-    });
-
-    window.setTimeout(() => {
-      progressBar.classList.remove("loading");
-      updateProgress();
-    }, 800);
-  };
-
-  animateReloadProgress();
-
   window.addEventListener("scroll", () => {
     const scrollTop = window.scrollY;
 
     updateProgress();
 
-    // To-top button
     if (toTopBtn) {
       toTopBtn.classList.toggle("show", scrollTop > 320);
     }
 
-    // Navbar shrink
+    // Navbar shrink — inline styles win over any CSS cascade
     if (header) {
-      header.classList.toggle("scrolled", scrollTop > 50);
+      if (scrollTop > 50) {
+        header.style.height = "62px";
+        header.style.boxShadow = "0 12px 30px rgba(10,37,64,0.10)";
+        header.style.background = "rgba(255,255,255,0.95)";
+      } else {
+        header.style.height = "80px";
+        header.style.boxShadow = "none";
+        header.style.background = "";
+      }
     }
   });
 
-  // Click to top
   if (toTopBtn) {
     toTopBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -136,20 +126,32 @@ function modalImages() {
 
   if (!modal || !modalImg) return;
 
-  document.querySelectorAll(".image-hover img").forEach(img => {
-    img.addEventListener("click", () => {
-      modal.style.display = "flex";
-      modalImg.src = img.src;
-    });
-  });
-
-  closeBtn?.addEventListener("click", () => {
+  function openModal(src, alt) {
+    modalImg.src = src;
+    modalImg.alt = alt || "";
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal() {
     modal.style.display = "none";
+    document.body.style.overflow = "";
+  }
+
+  // About section images
+  document.querySelectorAll(".image-hover img").forEach(img => {
+    img.addEventListener("click", () => openModal(img.src, img.alt));
   });
 
-  modal.addEventListener("click", e => {
-    if (e.target === modal) modal.style.display = "none";
-  });
+  // Architecture diagram — same popup behaviour
+  const archImg = document.getElementById("archImage");
+  if (archImg) {
+    archImg.style.cursor = "pointer";
+    archImg.addEventListener("click", () => openModal(archImg.src, archImg.alt));
+  }
+
+  closeBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.style.display === "flex") closeModal(); });
 }
 
 // =========================

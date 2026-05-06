@@ -392,6 +392,11 @@ body.dark .section-light { background: #0f172a }
 /* ============================================
    ANIMATIONS & UTILITIES
    ============================================ */
+@keyframes loadBar {
+	from { width: 0% }
+	to   { width: 100% }
+}
+
 #progressBar {
 	position: fixed;
 	top: 0;
@@ -404,7 +409,8 @@ body.dark .section-light { background: #0f172a }
 }
 
 #progressBar.loading {
-	transition: width 0.7s ease
+	animation: loadBar 0.8s ease forwards;
+	transition: none
 }
 
 /* ============================================
@@ -2249,21 +2255,25 @@ section {
 	display: flex;
 	align-items: center;
 	height: 80px;
-	transition: all 0.3s ease;
+	transition: height 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 	backdrop-filter: blur(12px);
-	background: rgba(255, 255, 255, 0.7)
+	-webkit-backdrop-filter: blur(12px);
+	background: rgba(255, 255, 255, 0.78);
+	border-bottom: 1px solid rgba(10, 37, 64, 0.06)
 }
 
 .header.scrolled {
-	height: 60px;
-	background: rgba(255, 255, 255, 0.85);
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05)
+	height: 62px;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: 0 12px 30px rgba(10, 37, 64, 0.09)
 }
 
 .nav {
+	height: 100%;
 	display: flex;
 	justify-content: space-between;
-	align-items: center
+	align-items: center;
+	padding: 0
 }
 
 .nav-links {
