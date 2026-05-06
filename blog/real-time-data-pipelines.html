@@ -319,6 +319,16 @@ kafka-console-producer \
 
       // Header & top-btn
       const header = document.getElementById("pageHeader");
+      const progressBar = document.getElementById("progressBar");
+      progressBar.classList.add("loading");
+      progressBar.style.width = "0%";
+      requestAnimationFrame(() => requestAnimationFrame(() => { progressBar.style.width = "100%"; }));
+      setTimeout(() => {
+        progressBar.classList.remove("loading");
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = ((window.scrollY / total) * 100) + "%";
+      }, 800);
+
       window.addEventListener("scroll", () => {
         header.classList.toggle("scrolled", window.scrollY > 40);
         document.getElementById("toTopBtn").classList.toggle("show", window.scrollY > 320);

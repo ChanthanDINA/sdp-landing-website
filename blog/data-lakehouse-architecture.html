@@ -301,6 +301,16 @@ WHERE user_id = 'usr_8812';</code></pre>
       darkToggle.addEventListener("click", () => { document.body.classList.toggle("dark"); document.documentElement.classList.toggle("dark"); const isDark = document.body.classList.contains("dark"); localStorage.setItem("theme", isDark ? "dark" : "light"); setDarkIcon(isDark); });
       document.getElementById("navHamburger").addEventListener("click", function() { const open = document.getElementById("navLinks").classList.toggle("mobile-open"); this.setAttribute("aria-expanded", open); });
       const header = document.getElementById("pageHeader");
+      const progressBar = document.getElementById("progressBar");
+      progressBar.classList.add("loading");
+      progressBar.style.width = "0%";
+      requestAnimationFrame(() => requestAnimationFrame(() => { progressBar.style.width = "100%"; }));
+      setTimeout(() => {
+        progressBar.classList.remove("loading");
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = ((window.scrollY / total) * 100) + "%";
+      }, 800);
+
       window.addEventListener("scroll", () => {
         header.classList.toggle("scrolled", window.scrollY > 40);
         document.getElementById("toTopBtn").classList.toggle("show", window.scrollY > 320);

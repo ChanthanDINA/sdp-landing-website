@@ -203,6 +203,7 @@
       dt.addEventListener("click",()=>{document.body.classList.toggle("dark");document.documentElement.classList.toggle("dark");const d=document.body.classList.contains("dark");localStorage.setItem("theme",d?"dark":"light");si(d);});
       document.getElementById("navHamburger").addEventListener("click",function(){const o=document.getElementById("navLinks").classList.toggle("mobile-open");this.setAttribute("aria-expanded",o);});
       const hdr=document.getElementById("pageHeader");
+      const progressBar=document.getElementById("progressBar");progressBar.classList.add("loading");progressBar.style.width="0%";requestAnimationFrame(()=>requestAnimationFrame(()=>{progressBar.style.width="100%";}));setTimeout(()=>{progressBar.classList.remove("loading");const t=document.documentElement.scrollHeight-innerHeight;progressBar.style.width=(window.scrollY/t*100)+"%";},800);
       window.addEventListener("scroll",()=>{hdr.classList.toggle("scrolled",scrollY>40);document.getElementById("toTopBtn").classList.toggle("show",scrollY>320);const t=document.documentElement.scrollHeight-innerHeight;document.getElementById("progressBar").style.width=(scrollY/t*100)+"%";document.querySelectorAll(".prose h2[id]").forEach(h=>{const l=document.querySelector('.toc-list a[href="#'+h.id+'"]');if(!l)return;const r=h.getBoundingClientRect().top;l.classList.toggle("toc-active",r<=120&&r>-200);});},{passive:true});
       document.getElementById("toTopBtn").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
     </script>
