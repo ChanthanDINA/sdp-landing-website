@@ -350,6 +350,21 @@
           }
         }, { passive: true });
       })();
+
+      // Architecture image — open in same modal as About section
+      window.addEventListener('DOMContentLoaded', function () {
+        var archImg = document.getElementById('archImage');
+        var modal   = document.getElementById('imageModal');
+        var modalImg = document.getElementById('modalImg');
+        if (!archImg || !modal || !modalImg) return;
+
+        archImg.addEventListener('click', function () {
+          modalImg.src = archImg.src;
+          modalImg.alt = archImg.alt || '';
+          modal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        });
+      });
     </script>
 
     <!-- Skip target -->

@@ -145,7 +145,6 @@ function modalImages() {
   // Architecture diagram — same popup behaviour
   const archImg = document.getElementById("archImage");
   if (archImg) {
-    archImg.style.cursor = "pointer";
     archImg.addEventListener("click", () => openModal(archImg.src, archImg.alt));
   }
 
@@ -158,37 +157,8 @@ function modalImages() {
 // ARCHITECTURE VIEWER
 // =========================
 function architectureViewer() {
-  const archImg = document.getElementById("archImage");
-  const modal = document.getElementById("archModal");
-  const zoomImg = document.getElementById("archZoomImg");
-  const closeBtn = document.querySelector(".arch-close");
-
-  if (!archImg || !modal || !zoomImg) return;
-
-  let scale = 1;
-
-  archImg.addEventListener("click", () => {
-    modal.style.display = "flex";
-    zoomImg.src = archImg.src;
-  });
-
-  closeBtn?.addEventListener("click", () => {
-    modal.style.display = "none";
-    scale = 1;
-    zoomImg.style.transform = "scale(1)";
-  });
-
-  modal.addEventListener("click", e => {
-    if (e.target === modal) modal.style.display = "none";
-  });
-
-  // Zoom
-  zoomImg.addEventListener("wheel", e => {
-    e.preventDefault();
-    scale += e.deltaY < 0 ? 0.1 : -0.1;
-    scale = Math.min(Math.max(1, scale), 3);
-    zoomImg.style.transform = `scale(${scale})`;
-  });
+  // Click-to-open is handled by modalImages() using #imageModal.
+  // This function is kept as a no-op so the init array doesn't need changing.
 }
 
 // =========================

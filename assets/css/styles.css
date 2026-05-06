@@ -2751,7 +2751,6 @@ section {
   position: relative;
   max-width: 1000px;
   margin: 0 auto;
-  cursor: crosshair;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -2762,6 +2761,7 @@ section {
   height: auto;
   max-height: min(680px, calc(100vh - 180px));
   object-fit: contain;
+  cursor: zoom-in;
 }
 
 .hotspot {

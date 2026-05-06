@@ -731,6 +731,12 @@ h2 {
   letter-spacing: 1px;
 }
 
+.footer-col h4 {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .footer-col p,
 .footer-col a {
   margin: 7px 0;
