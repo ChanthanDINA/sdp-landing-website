@@ -438,9 +438,24 @@
         hamburger.setAttribute("aria-expanded", open);
       });
 
+      // Progress bar
+      const progressBar = document.getElementById("progressBar");
+      function updateProgress() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0) + "%";
+      }
+      // Animate bar on page load/refresh
+      if (progressBar) {
+        progressBar.classList.add("loading");
+        progressBar.style.width = "0%";
+        requestAnimationFrame(() => requestAnimationFrame(() => { progressBar.style.width = "100%"; }));
+        setTimeout(() => { progressBar.classList.remove("loading"); updateProgress(); }, 800);
+      }
+
       // Header shrink on scroll
       const header = document.getElementById("pageHeader");
       window.addEventListener("scroll", () => {
+        updateProgress();
         header.classList.toggle("scrolled", window.scrollY > 40);
         document.getElementById("toTopBtn").classList.toggle("show", window.scrollY > 320);
       }, { passive: true });

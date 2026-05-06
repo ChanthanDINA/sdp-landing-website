@@ -207,21 +207,21 @@ function animations() {
     return;
   }
 
-  elements.forEach(el => el.classList.add("reveal"));
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
 
-  requestAnimationFrame(() => {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    elements.forEach(el => observer.observe(el));
+  elements.forEach(el => {
+    el.classList.add("reveal");
+    observer.observe(el);
   });
 }
 
