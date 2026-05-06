@@ -13,8 +13,7 @@ function init() {
     buttons,
     animations,
     darkMode,
-    techMarquee,
-    cookieConsent
+    techMarquee
   ].forEach(fn => {
     try { fn(); } catch (e) { console.error("[init] " + fn.name + ":", e); }
   });
