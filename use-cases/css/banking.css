@@ -91,7 +91,8 @@ a {
 }
 
 .logo img {
-  height: 58px;
+  height: 150px;
+  margin-top: 10px;
   width: auto;
   transition: transform 0.3s ease;
 }
@@ -865,7 +866,8 @@ h2 {
   }
 
   .logo img {
-    height: 48px;
+    height: 150px;
+    margin-top: 10px;
   }
 
   .nav-action {
