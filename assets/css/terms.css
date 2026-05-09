@@ -103,7 +103,8 @@ strong { color: var(--primary-dark); font-weight: 600; }
 }
 
 .logo img {
-  height: 58px;
+  height: 150px;
+  margin-top: 10px;
   width: auto;
   transition: transform 0.3s ease;
 }
