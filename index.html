@@ -341,12 +341,10 @@
         window.addEventListener('scroll', function () {
           if (window.scrollY > 50) {
             hdr.style.height = '62px';
-            hdr.style.boxShadow = '0 12px 32px rgba(10,37,64,0.10)';
-            hdr.style.background = 'rgba(255,255,255,0.95)';
+            hdr.classList.add('scrolled');
           } else {
             hdr.style.height = '80px';
-            hdr.style.boxShadow = '';
-            hdr.style.background = '';
+            hdr.classList.remove('scrolled');
           }
         }, { passive: true });
       })();
