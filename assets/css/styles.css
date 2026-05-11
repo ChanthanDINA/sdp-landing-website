@@ -595,7 +595,7 @@ body.dark .hamburger span {
 	}
 
 	.nav-mobile-logo {
-		height: 30px;
+		height: 48px;
 		width: auto;
 		object-fit: contain
 	}
@@ -3557,7 +3557,7 @@ footer .footer-text a:hover {
 	}
 
 	.nav-mobile-logo {
-		height: 28px !important;
+		height: 48px !important;
 		width: auto !important;
 		object-fit: contain !important
 	}
