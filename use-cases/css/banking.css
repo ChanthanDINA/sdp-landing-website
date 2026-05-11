@@ -833,6 +833,11 @@ h2 {
 }
 
 @media (max-width: 992px) {
+  .logo img {
+    height: 100px;
+    margin-top: 0;
+  }
+
   .nav-links {
     display: none;
   }
@@ -866,8 +871,8 @@ h2 {
   }
 
   .logo img {
-    height: 150px;
-    margin-top: 10px;
+    height: 80px;
+    margin-top: 0;
   }
 
   .nav-action {
@@ -928,6 +933,13 @@ h2 {
 
   .track-inner {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .logo img {
+    height: 68px;
+    margin-top: 0;
   }
 }
 
