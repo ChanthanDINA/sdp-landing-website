@@ -154,13 +154,41 @@ body.dark .page-header.scrolled {
   border-radius: 8px;
   text-decoration: none;
   transition: color 0.2s, background 0.2s;
+  position: relative;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--primary);
-  background: rgba(99,91,255,0.08);
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #635BFF, #00C6FF);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-links a:hover {
+  color: #635BFF;
+  background: transparent;
   text-decoration: none;
+}
+
+.nav-links a:hover::after {
+  width: calc(100% - 28px);
+}
+
+.nav-links a.active {
+  color: #635BFF;
+  font-weight: 600;
+  background: transparent;
+  text-decoration: none;
+}
+
+.nav-links a.active::after {
+  width: calc(100% - 28px);
 }
 
 .nav-actions {
