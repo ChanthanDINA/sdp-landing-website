@@ -68,6 +68,7 @@ docker run --rm -p 8080:8080 sdp-landing-website
 │   └── css/blog.css
 │
 ├── Dockerfile                 nginx (non-root) image
+├── docker-compose.yml         One-command run, hardened runtime settings
 ├── docker/nginx.conf          Server config: caching, gzip, headers, /healthz
 └── .dockerignore
 ```
@@ -129,6 +130,24 @@ Keep `main.js` limited to progressive enhancement.
 ## Docker
 
 The image serves the site from `nginxinc/nginx-unprivileged` as a non-root user on **port 8080**.
+
+**With Compose (recommended)**
+
+```bash
+docker compose up -d --build     # → http://localhost:8080
+docker compose logs -f web
+docker compose down
+```
+
+`docker-compose.yml` runs the container hardened:
+- read-only filesystem, with a small `/tmp` tmpfs
+- all Linux capabilities dropped, plus `no-new-privileges`
+- 128 MB memory and 0.5 CPU limits
+- health check, restart policy and log rotation
+
+Environment overrides: `SDP_PORT` (host port, default `8080`) and `SDP_TAG` (image tag, default `latest`).
+
+**With plain Docker**
 
 ```bash
 docker build -t sdp-landing-website:$(git rev-parse --short HEAD) .

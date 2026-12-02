@@ -1,0 +1,48 @@
+# Sachak Data Platform — landing website
+#
+#   docker compose up -d --build     build + start   → http://localhost:8080
+#   docker compose logs -f web       follow logs
+#   docker compose down              stop + remove
+#
+# Override the host port:  SDP_PORT=80 docker compose up -d
+
+name: sdp-landing
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sdp-landing-website:${SDP_TAG:-latest}
+    container_name: sdp-landing-web
+    restart: unless-stopped
+
+    ports:
+      - "${SDP_PORT:-8080}:8080"   # nginx listens on 8080 (non-root)
+
+    # ── Hardening ─────────────────────────────────────────
+    read_only: true                # site files are immutable at runtime
+    tmpfs:
+      - /tmp:size=16m              # nginx pid + temp/cache dirs
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    # ── Resources ─────────────────────────────────────────
+    mem_limit: 128m
+    cpus: 0.5
+
+    # ── Health (mirrors the Dockerfile HEALTHCHECK) ───────
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

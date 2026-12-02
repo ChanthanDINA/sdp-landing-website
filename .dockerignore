@@ -5,6 +5,7 @@
 .vscode
 .dockerignore
 Dockerfile
+docker-compose.yml
 docker
 !docker/nginx.conf
 
