@@ -22,18 +22,42 @@ It is a static site (plain HTML, CSS and vanilla JavaScript) with no build step 
 
 ## Quick start
 
-There is nothing to install. Serve the folder with any static server, because opening files with `file://` breaks relative paths and `fetch`.
+There is nothing to install. Run every command from the project root (`sdp-landing-website/`).
+Serve the site through a web server, because opening the HTML files directly (`file://`) breaks relative paths and `fetch`.
+
+| | Option 1 — Docker Compose | Option 2 — Python |
+|---|---|---|
+| **Use for** | Checking the final result, same setup as production | Editing: changes appear on refresh |
+| **URL** | <http://localhost:8090> | <http://localhost:8000> |
+| **Needs** | Docker Desktop running | Python 3 |
+
+### Option 1 — Docker Compose (recommended)
 
 ```bash
-# Option A — Python
-python -m http.server 8000
-# → http://localhost:8000
-
-# Option B — Docker (same image as production)
-docker build -t sdp-landing-website .
-docker run --rm -p 8080:8080 sdp-landing-website
-# → http://localhost:8080
+docker compose up -d --build    # build and start → http://localhost:8090
+docker compose ps               # status (should show "healthy")
+docker compose logs -f web      # follow logs (Ctrl+C to exit)
+docker compose down             # stop and remove
 ```
+
+> The site files are copied into the image when it is built. After editing HTML, CSS or JS, run `docker compose up -d --build` again to see the change.
+
+### Option 2 — Python (live editing)
+
+```bash
+python -m http.server 8000      # → http://localhost:8000
+```
+
+Refresh the browser to see edits. Stop the server with `Ctrl+C`.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `port is already allocated` / port in use | Start on another port: `SDP_PORT=3000 docker compose up -d` (PowerShell: `$env:SDP_PORT=3000; docker compose up -d`). Port 8080 is often taken by Airflow, and 8088 by Kafka UI. |
+| Changes don't show up | Docker: rebuild with `docker compose up -d --build`. Browser: hard refresh (`Ctrl+F5`). |
+| `docker` commands fail / cannot connect | Start Docker Desktop and wait until it reports *running*. |
+| Find what is using a port (Windows) | `Get-NetTCPConnection -LocalPort 8090 -State Listen` |
 
 ---
 
@@ -151,7 +175,7 @@ Environment overrides: `SDP_PORT` (host port, default `8090`) and `SDP_TAG` (ima
 
 ```bash
 docker build -t sdp-landing-website:$(git rev-parse --short HEAD) .
-docker run -d --name sdp -p 8080:8080 sdp-landing-website:<tag>
+docker run -d --name sdp -p 8090:8080 sdp-landing-website:<tag>   # → http://localhost:8090
 ```
 
 | Concern | Behavior (`docker/nginx.conf`) |
