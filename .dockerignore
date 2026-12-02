@@ -1,0 +1,20 @@
+# Repo / tooling
+.git
+.gitignore
+.claude
+.vscode
+.dockerignore
+Dockerfile
+docker
+!docker/nginx.conf
+
+# Local data (form submissions)
+data
+
+# OS / editor
+**/.DS_Store
+**/Thumbs.db
+**/*.swp
+
+# Source files not served to visitors
+assets/images/logo/*.pdf
