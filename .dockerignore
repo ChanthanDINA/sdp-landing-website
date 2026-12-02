@@ -8,6 +8,10 @@ Dockerfile
 docker
 !docker/nginx.conf
 
+# Documentation (not served)
+README.md
+docs
+
 # Local data (form submissions)
 data
 
