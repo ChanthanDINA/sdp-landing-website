@@ -26,6 +26,7 @@
     <link rel="canonical" href="https://sachaks.com/">
 
     <link rel="icon" type="image/svg+xml" href="assets/images/icon/sdp_icon.svg">
+    <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -124,7 +125,7 @@
           <div class="nav-mobile-header">
             <img src="assets/images/logo/sdp_logo.png" alt="Sachak" class="nav-mobile-logo">
             <button class="nav-close" id="navClose" type="button" aria-label="Close menu" onclick="closeNav()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
 
@@ -140,7 +141,7 @@
               <span class="nav-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
               </span>
-              Solutions<span class="dropdown-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+              Solutions<span class="dropdown-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </a>
             <div class="submenu" aria-label="Solutions submenu">
               <a href="#services" onclick="closeNav()">Our Services</a>
@@ -153,7 +154,7 @@
               <span class="nav-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               </span>
-              Use Cases<span class="dropdown-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+              Use Cases<span class="dropdown-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </a>
             <div class="submenu" aria-label="Use cases submenu">
               <a href="use-cases/banking.html" onclick="closeNav()">Banking &amp; Finance</a>
@@ -1479,7 +1480,7 @@
               <div class="form-footer-row">
                 <button type="submit" class="btn-submit" id="btnSubmitForm">
                   Send Message
-                  <svg class="submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <svg class="submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
                 <p class="form-privacy-note">Your data is stored securely. <a href="privacy.html">Privacy Statement</a>.</p>
               </div>
@@ -1528,7 +1529,7 @@
                 toast.setAttribute('role', 'alert');
                 toast.innerHTML =
                   '<div class="form-toast-icon" aria-hidden="true">' +
-                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
                       '<circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>' +
                     '</svg></div>' +
                   '<div class="form-toast-body"><strong>Message sent!</strong>' +
@@ -1653,7 +1654,7 @@
 
     <!-- Go To Top Button -->
     <button id="toTopBtn" type="button" title="Go to top" aria-label="Go to top"
-      onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
+      onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg class="sdp-icon" style="font-size:20px" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
     <script>
       window.addEventListener('scroll', function() {
         var b = document.getElementById('toTopBtn');
@@ -1662,8 +1663,8 @@
     </script>
 
     <!-- Tippy tooltips — async, never block main.js -->
-    <script src="https://unpkg.com/@popperjs/core@2" async></script>
-    <script src="https://unpkg.com/tippy.js@6" async></script>
+    <script src="https://unpkg.com/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
+    <script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
 
     <!-- Main JS — plain script at bottom of body so DOM is already ready -->
     <script src="assets/js/main.js"></script>

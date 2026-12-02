@@ -181,7 +181,7 @@ body.dark .impact-card strong {
   border-radius: 16px;
   background: linear-gradient(145deg, rgba(100, 80, 200, 0.08) 0%, rgba(100, 80, 200, 0.02) 100%);
   border: 1px solid rgba(99, 91, 255, 0.15);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--sdp-dur-slow) var(--sdp-ease);
 }
 
 .arch-layer::before {
@@ -197,7 +197,7 @@ body.dark .impact-card strong {
 }
 
 .arch-layer:hover {
-  transform: translateY(-8px);
+  transform: translateY(var(--sdp-lift-md));
   border-color: rgba(99, 91, 255, 0.3);
   box-shadow: 
     0 12px 24px rgba(99, 91, 255, 0.15),
@@ -250,19 +250,19 @@ body.dark .impact-card strong {
 
 /* Layer-specific accent colors */
 .arch-layer:nth-child(1)::before {
-  background: linear-gradient(90deg, #00d4aa, #00b894);
+  background: linear-gradient(90deg, var(--sdp-cat-1), color-mix(in srgb, var(--sdp-cat-1) 70%, #fff));
 }
 
 .arch-layer:nth-child(2)::before {
-  background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+  background: linear-gradient(90deg, var(--sdp-cat-2), color-mix(in srgb, var(--sdp-cat-2) 70%, #fff));
 }
 
 .arch-layer:nth-child(3)::before {
-  background: linear-gradient(90deg, #fd79a8, #e84393);
+  background: linear-gradient(90deg, var(--sdp-cat-3), color-mix(in srgb, var(--sdp-cat-3) 70%, #fff));
 }
 
 .arch-layer:nth-child(4)::before {
-  background: linear-gradient(90deg, #fdcb6e, #f39c12);
+  background: linear-gradient(90deg, var(--sdp-cat-4), color-mix(in srgb, var(--sdp-cat-4) 70%, #fff));
 }
 
 /* Dark mode styles for architecture grid */
@@ -333,7 +333,7 @@ body.dark .arch-layer li strong {
 .dropdown-icon {
   display: inline-flex;
   align-items: center;
-  transition: transform 0.3s ease;
+  transition: transform var(--sdp-dur-base) var(--sdp-ease);
 }
 
 .dropdown-icon svg {
@@ -357,7 +357,7 @@ body.dark .arch-layer li strong {
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--sdp-dur-base) var(--sdp-ease);
   padding: 8px 0;
   margin-top: 8px;
   z-index: 1000;
@@ -373,9 +373,9 @@ body.dark .arch-layer li strong {
   display: block;
   padding: 10px 16px;
   font-size: 14px;
-  color: #4b5563;
+  color: var(--sdp-slate-600);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: all var(--sdp-dur-fast) var(--sdp-ease);
   border-left: 3px solid transparent;
 }
 
@@ -388,7 +388,7 @@ body.dark .arch-layer li strong {
 }
 
 .submenu a:hover {
-  background: #f9fafb;
+  background: var(--sdp-slate-50);
   color: var(--primary);
   border-left-color: var(--primary);
   padding-left: 20px;
@@ -423,7 +423,7 @@ body.dark .submenu a:hover {
     background: transparent;
     padding: 0;
     margin: 0;
-    transition: all 0.3s ease;
+    transition: all var(--sdp-dur-base) var(--sdp-ease);
   }
 
   .nav-item.has-submenu.active .submenu {
@@ -431,15 +431,15 @@ body.dark .submenu a:hover {
     visibility: visible;
     max-height: 500px;
     padding: 8px 0;
-    background: #f9fafb;
-    border-top: 1px solid #e5e7eb;
-    border-bottom: 1px solid #e5e7eb;
+    background: var(--sdp-slate-50);
+    border-top: 1px solid var(--sdp-slate-200);
+    border-bottom: 1px solid var(--sdp-slate-200);
     margin: 8px 0;
   }
 
   body.dark .nav-item.has-submenu.active .submenu {
     background: #111827;
-    border-color: #2d3748;
+    border-color: var(--sdp-slate-700);
   }
 
   .submenu a {

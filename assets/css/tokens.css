@@ -1,0 +1,163 @@
+/* ==========================================================================
+   SACHAK DATA PLATFORM — DESIGN TOKENS
+   Single source of truth for color, motion, radius, elevation and icons.
+   Loaded first on every page; page stylesheets alias their local variables
+   (--primary, --muted, --bg …) to these.
+   ========================================================================== */
+
+:root {
+	/* ── Brand ─────────────────────────────────────────────── */
+	--sdp-brand:          #635BFF;   /* primary actions, links, active states */
+	--sdp-brand-strong:   #4F46E5;   /* hover / pressed */
+	--sdp-brand-soft:     #EEF2FF;   /* tinted surfaces, chips */
+	--sdp-brand-muted:    #A5B4FC;   /* brand on dark surfaces */
+	--sdp-navy:           #0A2540;   /* headings, deep surfaces */
+	--sdp-accent:         #00C6FF;   /* data highlight — use sparingly */
+	--sdp-gradient-brand: linear-gradient(90deg, #635BFF, #00C6FF);
+
+	/* ── Neutral scale (slate — cool, pairs with navy) ─────── */
+	--sdp-slate-50:  #F8FAFC;
+	--sdp-slate-100: #F1F5F9;
+	--sdp-slate-200: #E2E8F0;
+	--sdp-slate-300: #CBD5E1;
+	--sdp-slate-400: #94A3B8;
+	--sdp-slate-500: #64748B;
+	--sdp-slate-600: #475569;
+	--sdp-slate-700: #334155;
+	--sdp-slate-800: #1E293B;
+	--sdp-slate-900: #0F172A;
+	--sdp-ink-950:   #070B14;
+
+	/* ── Semantic status ───────────────────────────────────── */
+	--sdp-success: #16A34A;
+	--sdp-warning: #D97706;
+	--sdp-danger:  #DC2626;
+	--sdp-info:    #0284C7;
+
+	/* ── Categorical (solutions, blog categories, arch layers) ─
+	   Fixed order; same meaning everywhere it appears.        */
+	--sdp-cat-1: #635BFF;  /* Data Engineering */
+	--sdp-cat-2: #0EA5E9;  /* Architecture / Big Data */
+	--sdp-cat-3: #8B5CF6;  /* AI & ML */
+	--sdp-cat-4: #10B981;  /* Analytics / BI */
+
+	/* ── Semantic surface + text (flip in dark mode) ───────── */
+	--sdp-bg:          #FFFFFF;
+	--sdp-bg-soft:     var(--sdp-slate-50);
+	--sdp-bg-section:  var(--sdp-slate-100);
+	--sdp-surface:     #FFFFFF;
+	--sdp-text:        var(--sdp-slate-800);
+	--sdp-text-strong: var(--sdp-navy);
+	--sdp-text-body:   var(--sdp-slate-600);
+	--sdp-text-muted:  var(--sdp-slate-500);
+	--sdp-border:      var(--sdp-slate-200);
+
+	/* ── Radius ────────────────────────────────────────────── */
+	--sdp-radius-xs:   6px;
+	--sdp-radius-sm:   8px;
+	--sdp-radius-md:   12px;
+	--sdp-radius-lg:   16px;
+	--sdp-radius-xl:   20px;
+	--sdp-radius-pill: 999px;
+
+	/* ── Elevation (navy-tinted, not black) ────────────────── */
+	--sdp-shadow-sm: 0 1px 3px rgba(10, 37, 64, 0.06), 0 1px 2px rgba(10, 37, 64, 0.04);
+	--sdp-shadow-md: 0 8px 24px rgba(10, 37, 64, 0.08);
+	--sdp-shadow-lg: 0 20px 48px rgba(10, 37, 64, 0.12);
+
+	/* ── Motion ────────────────────────────────────────────────
+	   Three speeds, two curves. Hover feedback = fast/base,
+	   panels & overlays = slow, scroll reveal = reveal.        */
+	--sdp-dur-fast:   150ms;
+	--sdp-dur-base:   240ms;
+	--sdp-dur-slow:   400ms;
+	--sdp-dur-reveal: 600ms;
+	--sdp-ease:       cubic-bezier(0.2, 0, 0, 1);      /* standard */
+	--sdp-ease-out:   cubic-bezier(0.16, 1, 0.3, 1);   /* entering */
+	--sdp-ease-in:    cubic-bezier(0.4, 0, 1, 1);      /* exiting  */
+	--sdp-lift-sm:    -2px;   /* buttons, chips */
+	--sdp-lift-md:    -4px;   /* cards */
+
+	/* ── Focus ─────────────────────────────────────────────── */
+	--sdp-focus-ring: 0 0 0 3px rgba(99, 91, 255, 0.35);
+
+	/* ── Icons (outline set, 24px grid) ────────────────────── */
+	--sdp-icon-sm:     16px;
+	--sdp-icon-md:     20px;
+	--sdp-icon-lg:     24px;
+	--sdp-icon-stroke: 2;
+}
+
+html.dark,
+body.dark {
+	--sdp-bg:          var(--sdp-ink-950);
+	--sdp-bg-soft:     #0B1220;
+	--sdp-bg-section:  var(--sdp-slate-900);
+	--sdp-surface:     #111827;
+	--sdp-text:        #E2E8F0;
+	--sdp-text-strong: #FFFFFF;
+	--sdp-text-body:   #CBD5E1;
+	--sdp-text-muted:  var(--sdp-slate-400);   /* 7.3:1 on ink — AA */
+	--sdp-border:      rgba(255, 255, 255, 0.08);
+
+	--sdp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+	--sdp-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+	--sdp-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+	--sdp-focus-ring: 0 0 0 3px rgba(165, 180, 252, 0.45);
+}
+
+/* ── Icon primitive ─────────────────────────────────────────
+   <svg class="sdp-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg> */
+.sdp-icon {
+	width: 1em;
+	height: 1em;
+	flex-shrink: 0;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: var(--sdp-icon-stroke);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vertical-align: -0.125em;
+}
+
+/* Icon-only buttons centre their glyph (page CSS may still override) */
+#toTopBtn {
+	display: grid;
+	place-items: center;
+}
+#toTopBtn .sdp-icon { vertical-align: 0; }
+
+/* ── Accessible focus (keyboard only) ─────────────────────── */
+:focus-visible {
+	outline: 2px solid var(--sdp-brand);
+	outline-offset: 2px;
+}
+
+/* ── Reduced motion: honour the OS setting site-wide ──────── */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto !important; }
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	/* Continuous motion stops entirely */
+	.track-inner,
+	.tech-track,
+	.hero-visual,
+	.arch-node {
+		animation: none !important;
+	}
+
+	/* Scroll-reveal content is shown immediately */
+	.reveal,
+	.reveal.show {
+		opacity: 1 !important;
+		transform: none !important;
+		animation: none !important;
+	}
+}

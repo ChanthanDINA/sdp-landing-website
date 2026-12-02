@@ -8,6 +8,7 @@
     <title>404 — Page Not Found | Sachak Data Platform</title>
 
     <link rel="icon" type="image/svg+xml" href="assets/images/icon/sdp_icon.svg">
+    <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -19,17 +20,17 @@
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
 
       :root {
-        --primary: #635BFF;
-        --text: #0f172a;
-        --text-muted: #64748b;
-        --bg: #f8fafc;
+        --primary: var(--sdp-brand);
+        --text: var(--sdp-slate-900);
+        --text-muted: var(--sdp-slate-500);
+        --bg: var(--sdp-slate-50);
         --card-bg: #fff;
-        --border: #e2e8f0
+        --border: var(--sdp-slate-200)
       }
 
       body.dark {
-        --text: #f1f5f9;
-        --text-muted: #94a3b8;
+        --text: var(--sdp-slate-100);
+        --text-muted: var(--sdp-slate-400);
         --bg: #0c1220;
         --card-bg: #141e2e;
         --border: rgba(255,255,255,0.08)
@@ -52,7 +53,7 @@
         font-family: 'Bebas Neue', sans-serif;
         font-size: clamp(100px, 20vw, 180px);
         line-height: 1;
-        background: linear-gradient(135deg, var(--primary), #a78bfa);
+        background: linear-gradient(135deg, var(--primary), var(--sdp-accent));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -163,10 +164,10 @@
     <svg class="illustration" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <circle cx="60" cy="60" r="56" stroke="#635BFF" stroke-width="2" stroke-dasharray="8 6" opacity="0.3"/>
       <circle cx="60" cy="60" r="36" fill="#635BFF" opacity="0.08"/>
-      <path d="M44 52h32M44 60h24M44 68h16" stroke="#635BFF" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M44 52h32M44 60h24M44 68h16" stroke="#635BFF" stroke-width="2" stroke-linecap="round"/>
       <circle cx="78" cy="78" r="14" fill="#0c1220" stroke="#635BFF" stroke-width="2"/>
-      <path d="M84 84l6 6" stroke="#635BFF" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M74 74l8 8" stroke="#635BFF" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+      <path d="M84 84l6 6" stroke="#635BFF" stroke-width="2" stroke-linecap="round"/>
+      <path d="M74 74l8 8" stroke="#635BFF" stroke-width="2" stroke-linecap="round" opacity="0"/>
       <circle cx="78" cy="78" r="5" fill="#635BFF" opacity="0.5"/>
     </svg>
 
