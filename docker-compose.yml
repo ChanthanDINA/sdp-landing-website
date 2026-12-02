@@ -1,6 +1,6 @@
 # Sachak Data Platform — landing website
 #
-#   docker compose up -d --build     build + start   → http://localhost:8080
+#   docker compose up -d --build     build + start   → http://localhost:8090
 #   docker compose logs -f web       follow logs
 #   docker compose down              stop + remove
 #
@@ -18,7 +18,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "${SDP_PORT:-8080}:8080"   # nginx listens on 8080 (non-root)
+      - "${SDP_PORT:-8090}:8080"   # host 8090 (8080 is often taken by Airflow etc.) → nginx 8080 (non-root)
 
     # ── Hardening ─────────────────────────────────────────
     read_only: true                # site files are immutable at runtime

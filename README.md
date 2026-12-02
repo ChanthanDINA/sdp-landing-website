@@ -134,7 +134,7 @@ The image serves the site from `nginxinc/nginx-unprivileged` as a non-root user 
 **With Compose (recommended)**
 
 ```bash
-docker compose up -d --build     # → http://localhost:8080
+docker compose up -d --build     # → http://localhost:8090
 docker compose logs -f web
 docker compose down
 ```
@@ -145,7 +145,7 @@ docker compose down
 - 128 MB memory and 0.5 CPU limits
 - health check, restart policy and log rotation
 
-Environment overrides: `SDP_PORT` (host port, default `8080`) and `SDP_TAG` (image tag, default `latest`).
+Environment overrides: `SDP_PORT` (host port, default `8090`) and `SDP_TAG` (image tag, default `latest`).
 
 **With plain Docker**
 
